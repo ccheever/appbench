@@ -1,0 +1,279 @@
+routes nav:
+  home "/" render=build
+  notfound render=build
+
+type HeroBanner = { title: string, subtitle: string, imageUrl: string, svgUrl: string, }
+type ConfigPayload = { seasonId: string, fixedClockIso: string, productCount: number, currency: string, taxRate: number, featuredCategory: string, discountCode: string, discountPct: number, categories: string[], heroBanner: HeroBanner, }
+type SpecRow = { label: string, value: string, }
+type ProductItem = { id: string, sku: string, title: string, brand: string, category: string, priceCents: number, rating: number, reviewCount: number, inStock: bool, badge: string?, summary: string, description: string, specs: SpecRow[], imageUrl: string, galleryUrls: string[], accentHex: string, }
+type ProductsPayload = { total: number, offset: number, limit: number, hasMore: bool, items: ProductItem[], }
+type CheckoutReply = { orderId: string, acceptedAt: string, promoApplied: bool, subtotalCents: number, discountCents: number, taxCents: number, totalCents: number, }
+
+source fetchConfig(nonce: string) -> ConfigPayload:
+  url "http://127.0.0.1:4747/api/v1/evercart/config"
+  header "X-AppBench-Run-Nonce" "{nonce}"
+
+source fetchProducts(nonce: string, offset: number, category: string, q: string, sort: string) -> ProductsPayload:
+  url "http://127.0.0.1:4747/api/v1/evercart/products?offset={offset}&limit=40&category={category}&q={q}&sort={sort}"
+  header "X-AppBench-Run-Nonce" "{nonce}"
+
+source fetchDetail(nonce: string, pid: string) -> ProductItem:
+  url "http://127.0.0.1:4747/api/v1/evercart/products/{pid}"
+  header "X-AppBench-Run-Nonce" "{nonce}"
+
+source doCheckout(nonce: string, productId: string, quantity: number, promoCode: string) -> CheckoutReply:
+  url "http://127.0.0.1:4747/api/v1/evercart/checkout"
+  method "POST"
+  header "X-AppBench-Run-Nonce" "{nonce}"
+  body json
+
+component App:
+  state screen = "storefront"
+  state category = "All"
+  state q = ""
+  state sort = "Featured"
+  state offset = 0
+  state pdpId = "prod_0001"
+  state pdpQty = 1
+  state galleryIdx = 0
+  state cartId = ""
+  state cartTitle = ""
+  state cartPrice = 0
+  state cartQty = 0
+  state cartOpen = false
+  state promoInput = ""
+  state promoApplied = false
+  state cartMsg = ""
+  derive rawNonce = searchParam(top(nav), "runNonce")
+  derive runNonce = rawNonce == "" ? "exact3-full" : rawNonce
+  derive showMore1 = offset >= 40
+  derive showMore2 = offset >= 80
+  derive subtotal = cartPrice * cartQty
+  derive effPct = promoApplied ? 15 : 0
+  resource cfg = fetchConfig(runNonce) as shape ConfigPayload else empty()
+  resource p0 = fetchProducts(runNonce, 0, category, q, sort) as shape ProductsPayload else empty()
+  resource p1 = fetchProducts(runNonce, 40, category, q, sort) as shape ProductsPayload else empty() when showMore1
+  resource p2 = fetchProducts(runNonce, 80, category, q, sort) as shape ProductsPayload else empty() when showMore2
+  resource pdp = fetchDetail(runNonce, pdpId) as shape ProductItem else empty() when screen == "pdp"
+  resource disc = discCents(subtotal, effPct) as shape number else empty()
+  resource afterDisc = afterDiscCents(subtotal, disc) as shape number else empty()
+  resource tax = taxCents(afterDisc, 825) as shape number else empty()
+  resource grand = grandCents(afterDisc, tax) as shape number else empty()
+  resource grandLabel = formatPrice(grand) as shape string else empty()
+  resource subLabel = formatPrice(subtotal) as shape string else empty()
+  resource discLabel = formatPrice(disc) as shape string else empty()
+  resource taxLabel = formatPrice(tax) as shape string else empty()
+  resource badgeCount = cartQtyLabel(cartQty) as shape string else empty()
+  mutation co as shape CheckoutReply
+  action setQ(v: string):
+    q = v
+    offset = 0
+  action setSort(v: string):
+    sort = v
+    offset = 0
+  action pickAll:
+    category = "All"
+    offset = 0
+  action pickAudio:
+    category = "Audio"
+    offset = 0
+  action loadMore:
+    let next = offset + 40
+    offset = next
+  action openPdp(pid: string, title: string, price: number):
+    pdpId = pid
+    pdpQty = 1
+    galleryIdx = 0
+    screen = "pdp"
+  action backStore:
+    screen = "storefront"
+  action gal0:
+    galleryIdx = 0
+  action gal1:
+    galleryIdx = 1
+  action gal2:
+    galleryIdx = 2
+  action pdpDec:
+    let next = pdpQty - 1
+    pdpQty = next < 1 ? 1 : next
+  action pdpInc:
+    let next = pdpQty + 1
+    pdpQty = next
+  action quickAdd(pid: string, title: string, price: number):
+    cartId = pid
+    cartTitle = title
+    cartPrice = price
+    let next = cartQty + 1
+    cartQty = next
+  action pdpAdd:
+    cartId = pdpId
+    let next = cartQty + pdpQty
+    cartQty = next
+  action openCart:
+    cartOpen = true
+  action closeCart:
+    cartOpen = false
+  action setPromo(v: string):
+    promoInput = v
+  action applyPromo:
+    let ok = promoInput == "WINTER15"
+    promoApplied = ok
+    cartMsg = ok ? "Promo applied" : "Invalid code"
+  action cartDec:
+    let next = cartQty - 1
+    cartQty = next < 0 ? 0 : next
+  action cartInc:
+    let next = cartQty + 1
+    cartQty = next
+  action cartRemove:
+    cartQty = 0
+    cartId = ""
+    promoApplied = false
+  action doBuy:
+    send co = doCheckout(runNonce, cartId, cartQty, promoApplied ? promoInput : "")
+  view:
+    column testId="app-root" width="100%" box-sizing="border-box":
+      if screen == "pdp":
+        column testId="screen-pdp" width="100%" box-sizing="border-box":
+          row gap=8:
+            button testId="btn-pdp-back" press=backStore aria-label="Back":
+              text "Back"
+            text "EverCart"
+            button testId="btn-open-cart" press=openCart aria-label="Open cart":
+              text "Cart"
+            text testId="cart-badge" aria-label="Cart count":
+              text badgeCount
+          column gap=8:
+            image `http://127.0.0.1:4747/assets/product/${pdp.id}/main.bmp?size=512&nonce=${runNonce}` alt="Main" width=512 height=512
+            row gap=8:
+              button testId="pdp-thumb-0" press=gal0 aria-label="Angle 1":
+                text "1"
+              button testId="pdp-thumb-1" press=gal1 aria-label="Angle 2":
+                text "2"
+              button testId="pdp-thumb-2" press=gal2 aria-label="Angle 3":
+                text "3"
+            if galleryIdx == 1:
+              image `http://127.0.0.1:4747/assets/product/${pdp.id}/angle-2.bmp?size=512&nonce=${runNonce}` alt="Angle 2" width=512 height=512
+            elif galleryIdx == 2:
+              image `http://127.0.0.1:4747/assets/product/${pdp.id}/angle-3.bmp?size=512&nonce=${runNonce}` alt="Angle 3" width=512 height=512
+            text pdp.title
+            text pdp.sku
+            text `$${pdp.priceCents}`
+            if pdp.inStock:
+              text "In Stock"
+            else:
+              text "Out of Stock"
+            text pdp.description
+            row gap=8:
+              button testId="pdp-qty-dec" press=pdpDec aria-label="Decrease":
+                text "-"
+              text testId="pdp-qty-value":
+                text `${pdpQty}`
+              button testId="pdp-qty-inc" press=pdpInc aria-label="Increase":
+                text "+"
+            button testId="btn-pdp-add-cart" press=pdpAdd aria-label="Add to cart":
+              text "Add to Cart"
+      else:
+        column testId="screen-storefront" width="100%" box-sizing="border-box":
+          row gap=8:
+            text "EverCart"
+            input value=q input=setQ aria-label="Search" testId="input-search":
+            select value=sort change=setSort aria-label="Sort" testId="select-sort":
+              option "Featured" value="Featured"
+              option "Price: Low to High" value="Price: Low to High"
+              option "Price: High to Low" value="Price: High to Low"
+              option "Rating" value="Rating"
+            button testId="btn-open-cart" press=openCart aria-label="Open cart":
+              text "Cart"
+            text testId="cart-badge" aria-label="Cart count":
+              text badgeCount
+          column testId="hero-banner":
+            text cfg.heroBanner.title
+            text cfg.heroBanner.subtitle
+            image `http://127.0.0.1:4747/assets/product/prod_0001/main.bmp?size=512&nonce=${runNonce}` alt="Hero" width=512 height=256
+          row gap=8:
+            button testId="cat-chip-all" press=pickAll aria-label="All":
+              text "All"
+            button testId="cat-chip-audio" press=pickAudio aria-label="Audio":
+              text "Audio"
+            button testId="cat-chip-keyboards" press=pickAll aria-label="Keyboards":
+              text "Keyboards"
+            button testId="cat-chip-displays" press=pickAll aria-label="Displays":
+              text "Displays"
+            button testId="cat-chip-lighting" press=pickAll aria-label="Lighting":
+              text "Lighting"
+            button testId="cat-chip-travel" press=pickAll aria-label="Travel":
+              text "Travel"
+            button testId="cat-chip-wearables" press=pickAll aria-label="Wearables":
+              text "Wearables"
+          column testId="product-grid":
+            for item in p0.items key=item.id:
+              column testId=`product-card-${item.id}`:
+                image `http://127.0.0.1:4747/assets/product/${item.id}/main.bmp?size=256&nonce=${runNonce}` alt="Product" width=256 height=256
+                text item.brand
+                text item.title
+                text `$${item.priceCents}`
+                text `${item.rating}`
+                text `${item.reviewCount}`
+                button testId=`btn-quick-add-${item.id}` press=quickAdd(item.id, item.title, item.priceCents) aria-label="Add":
+                  text "Add"
+                button press=openPdp(item.id, item.title, item.priceCents) aria-label="Open":
+                  text "View"
+            if showMore1:
+              for item in p1.items key=item.id:
+                column testId=`product-card-${item.id}`:
+                  image `http://127.0.0.1:4747/assets/product/${item.id}/main.bmp?size=256&nonce=${runNonce}` alt="Product" width=256 height=256
+                  text item.title
+                  text `$${item.priceCents}`
+                  button testId=`btn-quick-add-${item.id}` press=quickAdd(item.id, item.title, item.priceCents) aria-label="Add":
+                    text "Add"
+                  button press=openPdp(item.id, item.title, item.priceCents) aria-label="Open":
+                    text "View"
+            if showMore2:
+              for item in p2.items key=item.id:
+                column testId=`product-card-${item.id}`:
+                  image `http://127.0.0.1:4747/assets/product/${item.id}/main.bmp?size=256&nonce=${runNonce}` alt="Product" width=256 height=256
+                  text item.title
+                  text `$${item.priceCents}`
+                  button testId=`btn-quick-add-${item.id}` press=quickAdd(item.id, item.title, item.priceCents) aria-label="Add":
+                    text "Add"
+            button press=loadMore aria-label="Load more":
+              text "Load More"
+      if cartOpen:
+        column testId="drawer-cart":
+          row gap=8:
+            text "Your Cart"
+            button press=closeCart aria-label="Close":
+              text "Close"
+          if cartQty > 0:
+            column gap=4:
+              text cartTitle
+              text subLabel
+              row gap=8:
+                button press=cartDec aria-label="Dec":
+                  text "-"
+                text `${cartQty}`
+                button press=cartInc aria-label="Inc":
+                  text "+"
+                button press=cartRemove aria-label="Remove":
+                  text "Remove"
+          else:
+            text "Cart is empty"
+          row gap=8:
+            input value=promoInput input=setPromo aria-label="Promo" testId="input-promo":
+            button testId="btn-apply-promo" press=applyPromo aria-label="Apply promo":
+              text "Apply"
+          text cartMsg
+          text subLabel
+          text discLabel
+          text taxLabel
+          text testId="cart-total":
+            text grandLabel
+          button testId="btn-checkout" press=doBuy aria-label="Checkout":
+            text "Checkout"
+          match co:
+            case some(r):
+              text testId="order-confirmation-id":
+                text r.orderId
+            case none:
+              text "No order yet"

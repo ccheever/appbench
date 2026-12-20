@@ -1,0 +1,11 @@
+{
+  "name": "HeavyListNSH",
+  "id": "dev.appbench.heavylist.nsh",
+  "version": "1.0.0",
+  "build": 1,
+  "ios": {
+    "infoPlist": {
+      "CADisableMinimumFrameDurationOnPhone": true
+    }
+  }
+}

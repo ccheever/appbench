@@ -1,0 +1,8 @@
+[app]
+name = "AppBench Nilk"
+id = "dev.appbench.nilk"
+version = "0.1.0"
+build = 1
+
+[ios]
+deployment_target = "16.0"

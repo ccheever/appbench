@@ -1,0 +1,1266 @@
+{
+  "benchmark": "07-shop-choppy-lte",
+  "date": "2026-12-10",
+  "devices": {
+    "ipad": {
+      "device": "iPad Pro 12.9\" M1 (120 Hz)",
+      "maxHz": 120,
+      "frameworks": {
+        "uikit": {
+          "displayName": "UIKit",
+          "version": "iOS 26 (URLSession+AVPlayer)",
+          "profiles": {
+            "smooth": {
+              "fling": {
+                "fps": 117.3,
+                "busyMsPerFrame": 3.77,
+                "procCpuPct": 85.4,
+                "mainCpuPct": 43.4,
+                "peakMemMiB": 216.8,
+                "blanks": 0,
+                "blankSamples": 703,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "jump": {
+                "fps": 1.7,
+                "busyMsPerFrame": 394.76,
+                "procCpuPct": 166.6,
+                "mainCpuPct": 63.8,
+                "peakMemMiB": 145.5,
+                "blanks": 0,
+                "blankSamples": 30,
+                "jumpP50Ms": 10.5,
+                "jumpTimeouts": 0
+              },
+              "server": {
+                "profile": "smooth",
+                "totalRequests": 677,
+                "completedRequests": 677,
+                "cancelledByClient": 0,
+                "error503Count": 0,
+                "videoRangeRequests": 197,
+                "bytesSent": 52994464,
+                "bytesWastedOnCancelled": 0,
+                "uniqueUrls": 493,
+                "duplicateUrls": 184,
+                "p50LatencyMs": 2,
+                "p95LatencyMs": 3
+              }
+            },
+            "choppy-lte": {
+              "fling": {
+                "fps": 117.1,
+                "busyMsPerFrame": 3.83,
+                "procCpuPct": 84.5,
+                "mainCpuPct": 44.2,
+                "peakMemMiB": 199.4,
+                "blanks": 0,
+                "blankSamples": 702,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "jump": {
+                "fps": 1.7,
+                "busyMsPerFrame": 432.06,
+                "procCpuPct": 150.0,
+                "mainCpuPct": 71.2,
+                "peakMemMiB": 141.3,
+                "blanks": 0,
+                "blankSamples": 30,
+                "jumpP50Ms": 9.0,
+                "jumpTimeouts": 0
+              },
+              "server": {
+                "profile": "choppy-lte",
+                "totalRequests": 153,
+                "completedRequests": 95,
+                "cancelledByClient": 103,
+                "error503Count": 0,
+                "videoRangeRequests": 149,
+                "bytesSent": 2409681,
+                "bytesWastedOnCancelled": 1507328,
+                "uniqueUrls": 17,
+                "duplicateUrls": 136,
+                "p50LatencyMs": 180,
+                "p95LatencyMs": 1370
+              }
+            }
+          }
+        },
+        "swiftui": {
+          "displayName": "SwiftUI",
+          "version": "iOS 26 (AsyncImage+AVPlayer)",
+          "profiles": {
+            "smooth": {
+              "fling": {
+                "fps": 115.6,
+                "busyMsPerFrame": 3.84,
+                "procCpuPct": 72.0,
+                "mainCpuPct": 40.3,
+                "peakMemMiB": 64.7,
+                "blanks": 0,
+                "blankSamples": 693,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "jump": {
+                "fps": 1.7,
+                "busyMsPerFrame": 484.99,
+                "procCpuPct": 176.2,
+                "mainCpuPct": 75.7,
+                "peakMemMiB": 58.5,
+                "blanks": 0,
+                "blankSamples": 30,
+                "jumpP50Ms": 25.5,
+                "jumpTimeouts": 0
+              },
+              "server": {
+                "profile": "smooth",
+                "totalRequests": 1366,
+                "completedRequests": 1363,
+                "cancelledByClient": 3,
+                "error503Count": 0,
+                "videoRangeRequests": 204,
+                "bytesSent": 80316642,
+                "bytesWastedOnCancelled": 0,
+                "uniqueUrls": 538,
+                "duplicateUrls": 828,
+                "p50LatencyMs": 2,
+                "p95LatencyMs": 3
+              }
+            },
+            "choppy-lte": {
+              "fling": {
+                "fps": 118.6,
+                "busyMsPerFrame": 3.03,
+                "procCpuPct": 51.5,
+                "mainCpuPct": 34.6,
+                "peakMemMiB": 45.0,
+                "blanks": 0,
+                "blankSamples": 711,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "jump": {
+                "fps": 1.7,
+                "busyMsPerFrame": 328.07,
+                "procCpuPct": 76.3,
+                "mainCpuPct": 55.0,
+                "peakMemMiB": 40.3,
+                "blanks": 0,
+                "blankSamples": 30,
+                "jumpP50Ms": 24.3,
+                "jumpTimeouts": 0
+              },
+              "server": {
+                "profile": "choppy-lte",
+                "totalRequests": 1589,
+                "completedRequests": 225,
+                "cancelledByClient": 1438,
+                "error503Count": 9,
+                "videoRangeRequests": 166,
+                "bytesSent": 8647997,
+                "bytesWastedOnCancelled": 2392064,
+                "uniqueUrls": 515,
+                "duplicateUrls": 1074,
+                "p50LatencyMs": 194,
+                "p95LatencyMs": 1032
+              }
+            }
+          }
+        },
+        "exact3": {
+          "displayName": "Exact3",
+          "version": "PR #392 (priority fetch gate + detached flights)",
+          "profiles": {
+            "smooth": {
+              "fling": {
+                "fps": 119.9,
+                "busyMsPerFrame": 2.68,
+                "procCpuPct": 71.4,
+                "mainCpuPct": 32.3,
+                "peakMemMiB": 95.6,
+                "blanks": 0,
+                "blankSamples": 719,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "jump": {
+                "fps": 117.4,
+                "busyMsPerFrame": 6.0,
+                "procCpuPct": 242.6,
+                "mainCpuPct": 65.8,
+                "peakMemMiB": 134.9,
+                "blanks": 47,
+                "blankSamples": 77,
+                "jumpP50Ms": 49.7,
+                "jumpTimeouts": 0
+              },
+              "server": {
+                "profile": "smooth",
+                "totalRequests": 325,
+                "completedRequests": 325,
+                "cancelledByClient": 0,
+                "error503Count": 0,
+                "videoRangeRequests": 0,
+                "bytesSent": 12158204,
+                "bytesWastedOnCancelled": 0,
+                "uniqueUrls": 325,
+                "duplicateUrls": 0,
+                "p50LatencyMs": 2,
+                "p95LatencyMs": 3
+              }
+            },
+            "choppy-lte": {
+              "fling": {
+                "fps": 120.0,
+                "busyMsPerFrame": 2.53,
+                "procCpuPct": 62.6,
+                "mainCpuPct": 30.5,
+                "peakMemMiB": 79.1,
+                "blanks": 231,
+                "blankSamples": 720,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "jump": {
+                "fps": 119.7,
+                "busyMsPerFrame": 4.01,
+                "procCpuPct": 59.1,
+                "mainCpuPct": 47.7,
+                "peakMemMiB": 151.5,
+                "blanks": 1365,
+                "blankSamples": 1395,
+                "jumpP50Ms": 733.9,
+                "jumpTimeouts": 0
+              },
+              "server": {
+                "profile": "choppy-lte",
+                "totalRequests": 576,
+                "completedRequests": 475,
+                "cancelledByClient": 96,
+                "error503Count": 28,
+                "videoRangeRequests": 0,
+                "bytesSent": 18255710,
+                "bytesWastedOnCancelled": 32768,
+                "uniqueUrls": 537,
+                "duplicateUrls": 39,
+                "p50LatencyMs": 202,
+                "p95LatencyMs": 1088
+              }
+            }
+          }
+        },
+        "nitroui": {
+          "displayName": "NitroUI",
+          "version": "0.5.0 (ImageLoader+fetch)",
+          "profiles": {
+            "smooth": {
+              "fling": {
+                "fps": 113.2,
+                "busyMsPerFrame": 4.09,
+                "procCpuPct": 86.2,
+                "mainCpuPct": 45.8,
+                "peakMemMiB": 404.1,
+                "blanks": 36,
+                "blankSamples": 678,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "jump": {
+                "fps": 3.2,
+                "busyMsPerFrame": 241.9,
+                "procCpuPct": 161.8,
+                "mainCpuPct": 77.0,
+                "peakMemMiB": 150.1,
+                "blanks": 36,
+                "blankSamples": 66,
+                "jumpP50Ms": 51.4,
+                "jumpTimeouts": 0
+              },
+              "server": {
+                "profile": "smooth",
+                "totalRequests": 473,
+                "completedRequests": 473,
+                "cancelledByClient": 0,
+                "error503Count": 0,
+                "videoRangeRequests": 0,
+                "bytesSent": 17363485,
+                "bytesWastedOnCancelled": 0,
+                "uniqueUrls": 473,
+                "duplicateUrls": 0,
+                "p50LatencyMs": 2,
+                "p95LatencyMs": 3
+              }
+            },
+            "choppy-lte": {
+              "fling": {
+                "fps": 115.3,
+                "busyMsPerFrame": 3.6,
+                "procCpuPct": 70.3,
+                "mainCpuPct": 41.2,
+                "peakMemMiB": 228.0,
+                "blanks": 221,
+                "blankSamples": 691,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "jump": {
+                "fps": 54.7,
+                "busyMsPerFrame": 12.26,
+                "procCpuPct": 93.8,
+                "mainCpuPct": 66.7,
+                "peakMemMiB": 124.1,
+                "blanks": 1275,
+                "blankSamples": 1302,
+                "jumpP50Ms": 750.3,
+                "jumpTimeouts": 0
+              },
+              "server": {
+                "profile": "choppy-lte",
+                "totalRequests": 289,
+                "completedRequests": 268,
+                "cancelledByClient": 0,
+                "error503Count": 15,
+                "videoRangeRequests": 0,
+                "bytesSent": 9853432,
+                "bytesWastedOnCancelled": 0,
+                "uniqueUrls": 277,
+                "duplicateUrls": 12,
+                "p50LatencyMs": 202,
+                "p95LatencyMs": 685
+              }
+            }
+          }
+        },
+        "one": {
+          "displayName": "One",
+          "version": "3.2.4 (VirtualList+prefetch)",
+          "profiles": {
+            "smooth": {
+              "fling": {
+                "fps": 120.0,
+                "busyMsPerFrame": 2.78,
+                "procCpuPct": 71.3,
+                "mainCpuPct": 33.5,
+                "peakMemMiB": 194.7,
+                "blanks": 24,
+                "blankSamples": 719,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "jump": {
+                "fps": 8.1,
+                "busyMsPerFrame": 96.81,
+                "procCpuPct": 401.9,
+                "mainCpuPct": 78.0,
+                "peakMemMiB": 247.5,
+                "blanks": 154,
+                "blankSamples": 184,
+                "jumpP50Ms": 135.1,
+                "jumpTimeouts": 0
+              },
+              "server": {
+                "profile": "smooth",
+                "totalRequests": 235,
+                "completedRequests": 235,
+                "cancelledByClient": 0,
+                "error503Count": 0,
+                "videoRangeRequests": 0,
+                "bytesSent": 8631896,
+                "bytesWastedOnCancelled": 0,
+                "uniqueUrls": 235,
+                "duplicateUrls": 0,
+                "p50LatencyMs": 2,
+                "p95LatencyMs": 3
+              }
+            },
+            "choppy-lte": {
+              "fling": {
+                "fps": 120.0,
+                "busyMsPerFrame": 2.64,
+                "procCpuPct": 56.4,
+                "mainCpuPct": 31.9,
+                "peakMemMiB": 194.3,
+                "blanks": 311,
+                "blankSamples": 720,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "jump": {
+                "fps": 120.0,
+                "busyMsPerFrame": 3.24,
+                "procCpuPct": 55.2,
+                "mainCpuPct": 39.4,
+                "peakMemMiB": 127.8,
+                "blanks": 2886,
+                "blankSamples": 2892,
+                "jumpP50Ms": 87.0,
+                "jumpTimeouts": 0
+              },
+              "server": {
+                "profile": "choppy-lte",
+                "totalRequests": 415,
+                "completedRequests": 380,
+                "cancelledByClient": 14,
+                "error503Count": 21,
+                "videoRangeRequests": 0,
+                "bytesSent": 14088459,
+                "bytesWastedOnCancelled": 229376,
+                "uniqueUrls": 397,
+                "duplicateUrls": 18,
+                "p50LatencyMs": 198,
+                "p95LatencyMs": 731
+              }
+            }
+          }
+        },
+        "expo": {
+          "displayName": "Expo (RN)",
+          "version": "58.1.2 (LegendList+expo-image)",
+          "profiles": {
+            "smooth": {
+              "fling": {
+                "fps": 119.2,
+                "busyMsPerFrame": 3.83,
+                "procCpuPct": 99.8,
+                "mainCpuPct": 45.3,
+                "peakMemMiB": 455.4,
+                "blanks": 0,
+                "blankSamples": 715,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "jump": {
+                "fps": 2.3,
+                "busyMsPerFrame": 375.28,
+                "procCpuPct": 247.8,
+                "mainCpuPct": 85.5,
+                "peakMemMiB": 147.9,
+                "blanks": 15,
+                "blankSamples": 45,
+                "jumpP50Ms": 30.2,
+                "jumpTimeouts": 0
+              },
+              "server": {
+                "profile": "smooth",
+                "totalRequests": 516,
+                "completedRequests": 514,
+                "cancelledByClient": 2,
+                "error503Count": 0,
+                "videoRangeRequests": 0,
+                "bytesSent": 18933341,
+                "bytesWastedOnCancelled": 0,
+                "uniqueUrls": 512,
+                "duplicateUrls": 4,
+                "p50LatencyMs": 2,
+                "p95LatencyMs": 3
+              }
+            },
+            "choppy-lte": {
+              "fling": {
+                "fps": 119.2,
+                "busyMsPerFrame": 3.84,
+                "procCpuPct": 94.3,
+                "mainCpuPct": 45.3,
+                "peakMemMiB": 479.9,
+                "blanks": 0,
+                "blankSamples": 715,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "jump": {
+                "fps": 2.4,
+                "busyMsPerFrame": 361.24,
+                "procCpuPct": 194.6,
+                "mainCpuPct": 85.9,
+                "peakMemMiB": 233.4,
+                "blanks": 16,
+                "blankSamples": 46,
+                "jumpP50Ms": 29.7,
+                "jumpTimeouts": 0
+              },
+              "server": {
+                "profile": "choppy-lte",
+                "totalRequests": 0,
+                "completedRequests": 0,
+                "cancelledByClient": 0,
+                "error503Count": 0,
+                "videoRangeRequests": 0,
+                "bytesSent": 0,
+                "bytesWastedOnCancelled": 0,
+                "uniqueUrls": 0,
+                "duplicateUrls": 0,
+                "p50LatencyMs": 0,
+                "p95LatencyMs": 0
+              }
+            }
+          }
+        },
+        "whisker": {
+          "displayName": "Whisker",
+          "version": "0.18.1 (whisker-image)",
+          "profiles": {
+            "smooth": {
+              "fling": {
+                "fps": 118.9,
+                "busyMsPerFrame": 3.1,
+                "procCpuPct": 44.3,
+                "mainCpuPct": 37.1,
+                "peakMemMiB": 23.8,
+                "blanks": 713,
+                "blankSamples": 713,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "jump": {
+                "fps": 120.0,
+                "busyMsPerFrame": 3.2,
+                "procCpuPct": 48.7,
+                "mainCpuPct": 47.9,
+                "peakMemMiB": 25.2,
+                "blanks": 3569,
+                "blankSamples": 3569,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "server": {
+                "profile": "smooth",
+                "totalRequests": 0,
+                "completedRequests": 0,
+                "cancelledByClient": 0,
+                "error503Count": 0,
+                "videoRangeRequests": 0,
+                "bytesSent": 0,
+                "bytesWastedOnCancelled": 0,
+                "uniqueUrls": 0,
+                "duplicateUrls": 0,
+                "p50LatencyMs": 0,
+                "p95LatencyMs": 0
+              }
+            },
+            "choppy-lte": {
+              "fling": {
+                "fps": 118.7,
+                "busyMsPerFrame": 3.09,
+                "procCpuPct": 44.0,
+                "mainCpuPct": 36.8,
+                "peakMemMiB": 23.9,
+                "blanks": 712,
+                "blankSamples": 712,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "jump": {
+                "fps": 120.0,
+                "busyMsPerFrame": 3.22,
+                "procCpuPct": 49.0,
+                "mainCpuPct": 48.1,
+                "peakMemMiB": 26.2,
+                "blanks": 3569,
+                "blankSamples": 3569,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "server": {
+                "profile": "choppy-lte",
+                "totalRequests": 0,
+                "completedRequests": 0,
+                "cancelledByClient": 0,
+                "error503Count": 0,
+                "videoRangeRequests": 0,
+                "bytesSent": 0,
+                "bytesWastedOnCancelled": 0,
+                "uniqueUrls": 0,
+                "duplicateUrls": 0,
+                "p50LatencyMs": 0,
+                "p95LatencyMs": 0
+              }
+            }
+          }
+        },
+        "nsh": {
+          "displayName": "NSH",
+          "version": "0.9.0",
+          "profiles": {
+            "smooth": {
+              "fling": {
+                "error": "no scroll view with contentSize > 20000 found"
+              },
+              "jump": {
+                "error": "no scroll view with contentSize > 20000 found"
+              },
+              "server": {
+                "profile": "smooth",
+                "totalRequests": 0,
+                "completedRequests": 0,
+                "cancelledByClient": 0,
+                "error503Count": 0,
+                "videoRangeRequests": 0,
+                "bytesSent": 0,
+                "bytesWastedOnCancelled": 0,
+                "uniqueUrls": 0,
+                "duplicateUrls": 0,
+                "p50LatencyMs": 0,
+                "p95LatencyMs": 0
+              }
+            },
+            "choppy-lte": {
+              "fling": {
+                "error": "no scroll view with contentSize > 20000 found"
+              },
+              "jump": {
+                "error": "no scroll view with contentSize > 20000 found"
+              },
+              "server": {
+                "profile": "choppy-lte",
+                "totalRequests": 0,
+                "completedRequests": 0,
+                "cancelledByClient": 0,
+                "error503Count": 0,
+                "videoRangeRequests": 0,
+                "bytesSent": 0,
+                "bytesWastedOnCancelled": 0,
+                "uniqueUrls": 0,
+                "duplicateUrls": 0,
+                "p50LatencyMs": 0,
+                "p95LatencyMs": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "se": {
+      "device": "iPhone SE 2nd gen Red A13 (60 Hz)",
+      "maxHz": 60,
+      "frameworks": {
+        "uikit": {
+          "displayName": "UIKit",
+          "version": "iOS 26 (URLSession+AVPlayer)",
+          "profiles": {
+            "smooth": {
+              "fling": {
+                "fps": 59.9,
+                "busyMsPerFrame": 5.17,
+                "procCpuPct": 63.3,
+                "mainCpuPct": 29.4,
+                "peakMemMiB": 200.8,
+                "blanks": 35,
+                "blankSamples": 359,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "jump": {
+                "fps": 2.5,
+                "busyMsPerFrame": 223.04,
+                "procCpuPct": 124.0,
+                "mainCpuPct": 53.7,
+                "peakMemMiB": 95.5,
+                "blanks": 20,
+                "blankSamples": 50,
+                "jumpP50Ms": 62.2,
+                "jumpTimeouts": 0
+              },
+              "server": {
+                "profile": "smooth",
+                "totalRequests": 681,
+                "completedRequests": 680,
+                "cancelledByClient": 1,
+                "error503Count": 0,
+                "videoRangeRequests": 197,
+                "bytesSent": 52644759,
+                "bytesWastedOnCancelled": 0,
+                "uniqueUrls": 497,
+                "duplicateUrls": 184,
+                "p50LatencyMs": 3,
+                "p95LatencyMs": 3
+              }
+            },
+            "choppy-lte": {
+              "fling": {
+                "fps": 59.9,
+                "busyMsPerFrame": 5.2,
+                "procCpuPct": 59.7,
+                "mainCpuPct": 29.5,
+                "peakMemMiB": 191.3,
+                "blanks": 29,
+                "blankSamples": 359,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "jump": {
+                "fps": 2.3,
+                "busyMsPerFrame": 263.68,
+                "procCpuPct": 112.9,
+                "mainCpuPct": 53.5,
+                "peakMemMiB": 97.6,
+                "blanks": 15,
+                "blankSamples": 45,
+                "jumpP50Ms": 49.6,
+                "jumpTimeouts": 0
+              },
+              "server": {
+                "profile": "choppy-lte",
+                "totalRequests": 159,
+                "completedRequests": 102,
+                "cancelledByClient": 57,
+                "error503Count": 0,
+                "videoRangeRequests": 159,
+                "bytesSent": 1907537,
+                "bytesWastedOnCancelled": 851968,
+                "uniqueUrls": 13,
+                "duplicateUrls": 146,
+                "p50LatencyMs": 179,
+                "p95LatencyMs": 1327
+              }
+            }
+          }
+        },
+        "swiftui": {
+          "displayName": "SwiftUI",
+          "version": "iOS 26 (AsyncImage+AVPlayer)",
+          "profiles": {
+            "smooth": {
+              "fling": {
+                "fps": 59.5,
+                "busyMsPerFrame": 7.54,
+                "procCpuPct": 91.5,
+                "mainCpuPct": 40.5,
+                "peakMemMiB": 37.3,
+                "blanks": 77,
+                "blankSamples": 357,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "jump": {
+                "fps": 3.0,
+                "busyMsPerFrame": 212.86,
+                "procCpuPct": 110.3,
+                "mainCpuPct": 56.1,
+                "peakMemMiB": 36.8,
+                "blanks": 31,
+                "blankSamples": 61,
+                "jumpP50Ms": 88.4,
+                "jumpTimeouts": 0
+              },
+              "server": {
+                "profile": "smooth",
+                "totalRequests": 1339,
+                "completedRequests": 1336,
+                "cancelledByClient": 3,
+                "error503Count": 0,
+                "videoRangeRequests": 199,
+                "bytesSent": 78678266,
+                "bytesWastedOnCancelled": 0,
+                "uniqueUrls": 516,
+                "duplicateUrls": 823,
+                "p50LatencyMs": 2,
+                "p95LatencyMs": 3
+              }
+            },
+            "choppy-lte": {
+              "fling": {
+                "fps": 59.9,
+                "busyMsPerFrame": 5.35,
+                "procCpuPct": 58.3,
+                "mainCpuPct": 30.2,
+                "peakMemMiB": 37.0,
+                "blanks": 274,
+                "blankSamples": 359,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "jump": {
+                "fps": 2.8,
+                "busyMsPerFrame": 203.55,
+                "procCpuPct": 90.5,
+                "mainCpuPct": 47.2,
+                "peakMemMiB": 36.8,
+                "blanks": 26,
+                "blankSamples": 56,
+                "jumpP50Ms": 91.4,
+                "jumpTimeouts": 0
+              },
+              "server": {
+                "profile": "choppy-lte",
+                "totalRequests": 1581,
+                "completedRequests": 189,
+                "cancelledByClient": 1382,
+                "error503Count": 11,
+                "videoRangeRequests": 166,
+                "bytesSent": 7438672,
+                "bytesWastedOnCancelled": 802816,
+                "uniqueUrls": 470,
+                "duplicateUrls": 1111,
+                "p50LatencyMs": 200,
+                "p95LatencyMs": 1279
+              }
+            }
+          }
+        },
+        "exact3": {
+          "displayName": "Exact3",
+          "version": "PR #392 (priority fetch gate + detached flights)",
+          "profiles": {
+            "smooth": {
+              "fling": {
+                "fps": 60.0,
+                "busyMsPerFrame": 4.43,
+                "procCpuPct": 101.5,
+                "mainCpuPct": 26.6,
+                "peakMemMiB": 38.9,
+                "blanks": 15,
+                "blankSamples": 360,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "jump": {
+                "fps": 60.0,
+                "busyMsPerFrame": 4.88,
+                "procCpuPct": 140.2,
+                "mainCpuPct": 26.4,
+                "peakMemMiB": 51.6,
+                "blanks": 37,
+                "blankSamples": 67,
+                "jumpP50Ms": 79.6,
+                "jumpTimeouts": 0
+              },
+              "server": {
+                "profile": "smooth",
+                "totalRequests": 354,
+                "completedRequests": 354,
+                "cancelledByClient": 0,
+                "error503Count": 0,
+                "videoRangeRequests": 0,
+                "bytesSent": 12859350,
+                "bytesWastedOnCancelled": 0,
+                "uniqueUrls": 354,
+                "duplicateUrls": 0,
+                "p50LatencyMs": 3,
+                "p95LatencyMs": 3
+              }
+            },
+            "choppy-lte": {
+              "fling": {
+                "fps": 60.0,
+                "busyMsPerFrame": 4.74,
+                "procCpuPct": 84.8,
+                "mainCpuPct": 28.0,
+                "peakMemMiB": 39.0,
+                "blanks": 129,
+                "blankSamples": 360,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "jump": {
+                "fps": 60.0,
+                "busyMsPerFrame": 4.67,
+                "procCpuPct": 54.0,
+                "mainCpuPct": 27.5,
+                "peakMemMiB": 66.2,
+                "blanks": 435,
+                "blankSamples": 465,
+                "jumpP50Ms": 614.9,
+                "jumpTimeouts": 0
+              },
+              "server": {
+                "profile": "choppy-lte",
+                "totalRequests": 1158,
+                "completedRequests": 287,
+                "cancelledByClient": 854,
+                "error503Count": 17,
+                "videoRangeRequests": 0,
+                "bytesSent": 10328512,
+                "bytesWastedOnCancelled": 16384,
+                "uniqueUrls": 617,
+                "duplicateUrls": 541,
+                "p50LatencyMs": 193,
+                "p95LatencyMs": 622
+              }
+            }
+          }
+        },
+        "nitroui": {
+          "displayName": "NitroUI",
+          "version": "0.5.0 (ImageLoader+fetch)",
+          "profiles": {
+            "smooth": {
+              "fling": {
+                "fps": 60.0,
+                "busyMsPerFrame": 5.28,
+                "procCpuPct": 53.6,
+                "mainCpuPct": 31.6,
+                "peakMemMiB": 215.2,
+                "blanks": 43,
+                "blankSamples": 360,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "jump": {
+                "fps": 3.0,
+                "busyMsPerFrame": 83.69,
+                "procCpuPct": 116.0,
+                "mainCpuPct": 25.4,
+                "peakMemMiB": 64.4,
+                "blanks": 31,
+                "blankSamples": 61,
+                "jumpP50Ms": 71.3,
+                "jumpTimeouts": 0
+              },
+              "server": {
+                "profile": "smooth",
+                "totalRequests": 453,
+                "completedRequests": 453,
+                "cancelledByClient": 0,
+                "error503Count": 0,
+                "videoRangeRequests": 0,
+                "bytesSent": 16589431,
+                "bytesWastedOnCancelled": 0,
+                "uniqueUrls": 453,
+                "duplicateUrls": 0,
+                "p50LatencyMs": 3,
+                "p95LatencyMs": 3
+              }
+            },
+            "choppy-lte": {
+              "fling": {
+                "fps": 60.0,
+                "busyMsPerFrame": 4.75,
+                "procCpuPct": 46.7,
+                "mainCpuPct": 28.5,
+                "peakMemMiB": 139.6,
+                "blanks": 123,
+                "blankSamples": 360,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "jump": {
+                "fps": 26.2,
+                "busyMsPerFrame": 12.81,
+                "procCpuPct": 48.6,
+                "mainCpuPct": 33.7,
+                "peakMemMiB": 64.4,
+                "blanks": 587,
+                "blankSamples": 617,
+                "jumpP50Ms": 689.2,
+                "jumpTimeouts": 0
+              },
+              "server": {
+                "profile": "choppy-lte",
+                "totalRequests": 268,
+                "completedRequests": 249,
+                "cancelledByClient": 0,
+                "error503Count": 13,
+                "videoRangeRequests": 0,
+                "bytesSent": 9249374,
+                "bytesWastedOnCancelled": 0,
+                "uniqueUrls": 257,
+                "duplicateUrls": 11,
+                "p50LatencyMs": 205,
+                "p95LatencyMs": 778
+              }
+            }
+          }
+        },
+        "one": {
+          "displayName": "One",
+          "version": "3.2.4 (VirtualList+prefetch)",
+          "profiles": {
+            "smooth": {
+              "fling": {
+                "fps": 60.0,
+                "busyMsPerFrame": 4.38,
+                "procCpuPct": 91.8,
+                "mainCpuPct": 26.3,
+                "peakMemMiB": 90.8,
+                "blanks": 49,
+                "blankSamples": 360,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "jump": {
+                "fps": 6.2,
+                "busyMsPerFrame": 99.28,
+                "procCpuPct": 347.5,
+                "mainCpuPct": 58.7,
+                "peakMemMiB": 106.1,
+                "blanks": 109,
+                "blankSamples": 139,
+                "jumpP50Ms": 183.2,
+                "jumpTimeouts": 0
+              },
+              "server": {
+                "profile": "smooth",
+                "totalRequests": 245,
+                "completedRequests": 245,
+                "cancelledByClient": 0,
+                "error503Count": 0,
+                "videoRangeRequests": 0,
+                "bytesSent": 9156468,
+                "bytesWastedOnCancelled": 0,
+                "uniqueUrls": 245,
+                "duplicateUrls": 0,
+                "p50LatencyMs": 3,
+                "p95LatencyMs": 3
+              }
+            },
+            "choppy-lte": {
+              "fling": {
+                "fps": 60.0,
+                "busyMsPerFrame": 4.19,
+                "procCpuPct": 70.1,
+                "mainCpuPct": 25.0,
+                "peakMemMiB": 94.6,
+                "blanks": 135,
+                "blankSamples": 360,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "jump": {
+                "fps": 60.0,
+                "busyMsPerFrame": 4.77,
+                "procCpuPct": 59.2,
+                "mainCpuPct": 29.2,
+                "peakMemMiB": 98.9,
+                "blanks": 1448,
+                "blankSamples": 1454,
+                "jumpP50Ms": 157.4,
+                "jumpTimeouts": 0
+              },
+              "server": {
+                "profile": "choppy-lte",
+                "totalRequests": 362,
+                "completedRequests": 336,
+                "cancelledByClient": 2,
+                "error503Count": 18,
+                "videoRangeRequests": 0,
+                "bytesSent": 12439505,
+                "bytesWastedOnCancelled": 114688,
+                "uniqueUrls": 354,
+                "duplicateUrls": 8,
+                "p50LatencyMs": 197,
+                "p95LatencyMs": 1506
+              }
+            }
+          }
+        },
+        "expo": {
+          "displayName": "Expo (RN)",
+          "version": "58.1.2 (LegendList+expo-image)",
+          "profiles": {
+            "smooth": {
+              "fling": {
+                "fps": 59.1,
+                "busyMsPerFrame": 7.71,
+                "procCpuPct": 90.9,
+                "mainCpuPct": 45.0,
+                "peakMemMiB": 398.3,
+                "blanks": 22,
+                "blankSamples": 354,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "jump": {
+                "fps": 2.2,
+                "busyMsPerFrame": 321.89,
+                "procCpuPct": 171.4,
+                "mainCpuPct": 68.5,
+                "peakMemMiB": 115.8,
+                "blanks": 11,
+                "blankSamples": 41,
+                "jumpP50Ms": 40.9,
+                "jumpTimeouts": 0
+              },
+              "server": {
+                "profile": "smooth",
+                "totalRequests": 538,
+                "completedRequests": 531,
+                "cancelledByClient": 7,
+                "error503Count": 0,
+                "videoRangeRequests": 0,
+                "bytesSent": 19506704,
+                "bytesWastedOnCancelled": 0,
+                "uniqueUrls": 503,
+                "duplicateUrls": 35,
+                "p50LatencyMs": 3,
+                "p95LatencyMs": 3
+              }
+            },
+            "choppy-lte": {
+              "fling": {
+                "fps": 59.5,
+                "busyMsPerFrame": 7.73,
+                "procCpuPct": 82.1,
+                "mainCpuPct": 45.4,
+                "peakMemMiB": 455.1,
+                "blanks": 24,
+                "blankSamples": 356,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "jump": {
+                "fps": 2.2,
+                "busyMsPerFrame": 348.9,
+                "procCpuPct": 143.5,
+                "mainCpuPct": 75.7,
+                "peakMemMiB": 185.9,
+                "blanks": 11,
+                "blankSamples": 41,
+                "jumpP50Ms": 44.9,
+                "jumpTimeouts": 0
+              },
+              "server": {
+                "profile": "choppy-lte",
+                "totalRequests": 6,
+                "completedRequests": 0,
+                "cancelledByClient": 6,
+                "error503Count": 0,
+                "videoRangeRequests": 0,
+                "bytesSent": 0,
+                "bytesWastedOnCancelled": 0,
+                "uniqueUrls": 3,
+                "duplicateUrls": 3,
+                "p50LatencyMs": 0,
+                "p95LatencyMs": 0
+              }
+            }
+          }
+        },
+        "whisker": {
+          "displayName": "Whisker",
+          "version": "0.18.1 (whisker-image)",
+          "profiles": {
+            "smooth": {
+              "fling": {
+                "fps": 60.0,
+                "busyMsPerFrame": 5.39,
+                "procCpuPct": 45.1,
+                "mainCpuPct": 32.2,
+                "peakMemMiB": 13.4,
+                "blanks": 360,
+                "blankSamples": 360,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "jump": {
+                "fps": 60.0,
+                "busyMsPerFrame": 5.38,
+                "procCpuPct": 41.8,
+                "mainCpuPct": 40.4,
+                "peakMemMiB": 14.6,
+                "blanks": 1788,
+                "blankSamples": 1788,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "server": {
+                "profile": "smooth",
+                "totalRequests": 0,
+                "completedRequests": 0,
+                "cancelledByClient": 0,
+                "error503Count": 0,
+                "videoRangeRequests": 0,
+                "bytesSent": 0,
+                "bytesWastedOnCancelled": 0,
+                "uniqueUrls": 0,
+                "duplicateUrls": 0,
+                "p50LatencyMs": 0,
+                "p95LatencyMs": 0
+              }
+            },
+            "choppy-lte": {
+              "fling": {
+                "fps": 60.0,
+                "busyMsPerFrame": 5.03,
+                "procCpuPct": 43.1,
+                "mainCpuPct": 30.0,
+                "peakMemMiB": 15.9,
+                "blanks": 360,
+                "blankSamples": 360,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "jump": {
+                "fps": 60.0,
+                "busyMsPerFrame": 5.29,
+                "procCpuPct": 41.2,
+                "mainCpuPct": 39.8,
+                "peakMemMiB": 14.0,
+                "blanks": 1791,
+                "blankSamples": 1791,
+                "jumpP50Ms": null,
+                "jumpTimeouts": 0
+              },
+              "server": {
+                "profile": "choppy-lte",
+                "totalRequests": 0,
+                "completedRequests": 0,
+                "cancelledByClient": 0,
+                "error503Count": 0,
+                "videoRangeRequests": 0,
+                "bytesSent": 0,
+                "bytesWastedOnCancelled": 0,
+                "uniqueUrls": 0,
+                "duplicateUrls": 0,
+                "p50LatencyMs": 0,
+                "p95LatencyMs": 0
+              }
+            }
+          }
+        },
+        "nsh": {
+          "displayName": "NSH",
+          "version": "0.9.0",
+          "profiles": {
+            "smooth": {
+              "fling": {
+                "error": "no scroll view with contentSize > 20000 found"
+              },
+              "jump": {
+                "error": "no scroll view with contentSize > 20000 found"
+              },
+              "server": {
+                "profile": "smooth",
+                "totalRequests": 0,
+                "completedRequests": 0,
+                "cancelledByClient": 0,
+                "error503Count": 0,
+                "videoRangeRequests": 0,
+                "bytesSent": 0,
+                "bytesWastedOnCancelled": 0,
+                "uniqueUrls": 0,
+                "duplicateUrls": 0,
+                "p50LatencyMs": 0,
+                "p95LatencyMs": 0
+              }
+            },
+            "choppy-lte": {
+              "fling": {
+                "error": "no scroll view with contentSize > 20000 found"
+              },
+              "jump": {
+                "error": "no scroll view with contentSize > 20000 found"
+              },
+              "server": {
+                "profile": "choppy-lte",
+                "totalRequests": 0,
+                "completedRequests": 0,
+                "cancelledByClient": 0,
+                "error503Count": 0,
+                "videoRangeRequests": 0,
+                "bytesSent": 0,
+                "bytesWastedOnCancelled": 0,
+                "uniqueUrls": 0,
+                "duplicateUrls": 0,
+                "p50LatencyMs": 0,
+                "p95LatencyMs": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

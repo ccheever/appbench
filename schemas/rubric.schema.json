@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appbench.dev/schemas/rubric.schema.json",
+  "title": "AppBench App Spec Rubric",
+  "type": "object",
+  "required": ["appId", "specVersion", "wave", "layerAWeight", "layerBWeight", "testIds", "criteria"],
+  "properties": {
+    "appId": { "type": "string" },
+    "specVersion": { "type": "string" },
+    "wave": { "type": "integer", "enum": [1, 2] },
+    "layerAWeight": { "type": "number" },
+    "layerBWeight": { "type": "number" },
+    "testIds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "role", "description"],
+        "properties": {
+          "id": { "type": "string" },
+          "role": { "type": "string" },
+          "description": { "type": "string" },
+          "required": { "type": "boolean" }
+        }
+      }
+    },
+    "criteria": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "layer", "priority", "points", "description"],
+        "properties": {
+          "id": { "type": "string" },
+          "layer": { "type": "string", "enum": ["A", "B"] },
+          "priority": { "type": "string", "enum": ["P0", "P1", "P2"] },
+          "points": { "type": "number", "minimum": 0 },
+          "description": { "type": "string" },
+          "verificationHint": { "type": "string" }
+        }
+      }
+    }
+  }
+}

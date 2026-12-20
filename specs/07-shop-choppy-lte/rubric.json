@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/rubric.schema.json",
+  "appId": "07-shop-choppy-lte",
+  "specVersion": "1.0.0",
+  "wave": 2,
+  "layerAWeight": 0.6,
+  "layerBWeight": 0.4,
+  "testIds": [
+    { "id": "shop-feed", "role": "list", "description": "Primary 500-product virtualized e-commerce feed scroll view", "required": true },
+    { "id": "product-p0", "role": "container", "description": "First product card in the catalog", "required": true }
+  ],
+  "criteria": [
+    {
+      "id": "SC-A01",
+      "layer": "A",
+      "priority": "P0",
+      "points": 20,
+      "description": "Fetches the 500-product catalog and product images/videos over HTTP from the local fixture server without crashing on smooth or choppy-lte profiles.",
+      "verificationHint": "Primary UIScrollView contentHeight >= 20,000 pt and server audit records catalog + media requests."
+    },
+    {
+      "id": "SC-A02",
+      "layer": "A",
+      "priority": "P0",
+      "points": 20,
+      "description": "Completes full 24 s fling and 10 random jumps under both smooth and choppy-lte profiles with zero crashes, freezes, or 503-induced wedges.",
+      "verificationHint": "probe.dylib fling and jump scenarios exit cleanly on both profiles."
+    },
+    {
+      "id": "SC-A03",
+      "layer": "A",
+      "priority": "P0",
+      "points": 20,
+      "description": "Renders product hero image/video, 3 thumbnail swatches, brand/title/price/rating, and interactive Add to Bag state.",
+      "verificationHint": "Visual and structural verification of product card layout."
+    },
+    {
+      "id": "SC-B01",
+      "layer": "B",
+      "priority": "P1",
+      "points": 20,
+      "description": "Maintains locked 120 / 60 fps during choppy-lte burst arrivals without main-thread decode hitches.",
+      "verificationHint": "Compare smooth vs choppy-lte FPS, busyMsPerFrame, and mainCpuPct."
+    },
+    {
+      "id": "SC-B02",
+      "layer": "B",
+      "priority": "P1",
+      "points": 20,
+      "description": "Minimizes wasted bandwidth and blank frames via request cancellation, viewport prioritization, and caching.",
+      "verificationHint": "Compare server-side cancelledByClient, bytesSent, duplicateUrls, and client blank-frame counts."
+    }
+  ]
+}

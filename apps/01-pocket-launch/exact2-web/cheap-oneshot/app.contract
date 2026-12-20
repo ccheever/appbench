@@ -1,0 +1,154 @@
+routes nav
+  home "/"
+
+shape StatusItem
+  id: string
+  service: string
+  region: string
+  state: string
+  latencyMs: number
+  uptimePct: number
+  updatedAt: string
+
+shape StatusSummary
+  operational: number
+  degraded: number
+  maintenance: number
+
+shape StatusPayload
+  generatedAt: string
+  seasonId: string
+  summary: StatusSummary
+  items: StatusItem[]
+
+component App
+  derive baseUrl = searchParam(top(nav), "fixtureBaseUrl")
+  derive runNonce = searchParam(top(nav), "runNonce")
+  state tab = "overview"
+  state region = "All" persist
+  state pingCount = 0
+  state darkMode = false persist
+  state compact = false persist
+  state refreshTick = 0
+  state logSeq = 0
+  state logItems = []
+  resource status = loadStatus(baseUrl, runNonce, refreshTick) as shape StatusPayload else empty()
+  derive filtered = region == "All" ? status.items : status.items.filter(item => item.region == region)
+  derive operational = status.summary.operational
+  derive degraded = status.summary.degraded
+  derive maintenance = status.summary.maintenance
+  derive seasonId = status.seasonId == "" ? "…" : status.seasonId
+  derive generatedAt = status.generatedAt == "" ? "…" : status.generatedAt
+  derive fixtureUrl = baseUrl == "" ? "http://127.0.0.1:4747" : baseUrl
+  derive isLoading = status.generatedAt == ""
+  action selectTab(t: string)
+    tab = t
+    logSeq = logSeq + 1
+    logItems = logItems.concat([{ id: logSeq, text: `Tab -> ${t}` }])
+  action setRegion(r: string)
+    region = r
+    logSeq = logSeq + 1
+    logItems = logItems.concat([{ id: logSeq, text: `Filter -> ${r}` }])
+  action doRefresh
+    refreshTick = refreshTick + 1
+    logSeq = logSeq + 1
+    logItems = logItems.concat([{ id: logSeq, text: "Manual refresh" }])
+  action doPing
+    pingCount = pingCount + 1
+    logSeq = logSeq + 1
+    logItems = logItems.concat([{ id: logSeq, text: `Ping check ${pingCount}` }])
+  action toggleTheme
+    darkMode = not darkMode
+    logSeq = logSeq + 1
+    logItems = logItems.concat([{ id: logSeq, text: darkMode ? "Theme -> dark" : "Theme -> light" }])
+  action toggleDensity
+    compact = not compact
+    logSeq = logSeq + 1
+    logItems = logItems.concat([{ id: logSeq, text: compact ? "Density -> compact" : "Density -> comfortable" }])
+  view
+    main testId="app-root" navigationKey=`${top(nav).id}` width="100%" height="100%"
+      for e in stack(nav) key=e.id
+        column navigationKey=`${e.id}` navigationScroll="content" position="absolute" inset=0 display="flex" flex-direction="column" background-color=(darkMode ? "#0f172a" : "#f8fafc") color=(darkMode ? "#f8fafc" : "#0f172a")
+          row display="flex" gap=8 padding=12 background-color=(darkMode ? "#1e293b" : "#ffffff") border-bottom="1px solid #cbd5e1"
+            button press=selectTab("overview") testId="tab-overview" min-height=44 min-width=44 padding=10 border-radius=8 background-color=(tab == "overview" ? "#2563eb" : "transparent") color=(tab == "overview" ? "#ffffff" : (darkMode ? "#f8fafc" : "#0f172a"))
+              text "Overview"
+            button press=selectTab("activity") testId="tab-activity" min-height=44 min-width=44 padding=10 border-radius=8 background-color=(tab == "activity" ? "#2563eb" : "transparent") color=(tab == "activity" ? "#ffffff" : (darkMode ? "#f8fafc" : "#0f172a"))
+              text "Activity"
+            button press=selectTab("settings") testId="tab-settings" min-height=44 min-width=44 padding=10 border-radius=8 background-color=(tab == "settings" ? "#2563eb" : "transparent") color=(tab == "settings" ? "#ffffff" : (darkMode ? "#f8fafc" : "#0f172a"))
+              text "Settings"
+          scroll id="content" flex=1 min-height=0 padding=16
+            if tab == "overview"
+              column gap=12
+                text "PocketLaunch" font-size=24 font-weight=700
+                text `Updated ${generatedAt}` font-size=12 opacity=0.7
+                row display="flex" gap=8
+                  column flex=1 padding=12 border-radius=10 background-color=(darkMode ? "#1e293b" : "#ffffff")
+                    text "Operational" font-size=12
+                    text `${operational}` testId="kpi-operational" font-size=22 font-weight=700
+                  column flex=1 padding=12 border-radius=10 background-color=(darkMode ? "#1e293b" : "#ffffff")
+                    text "Degraded" font-size=12
+                    text `${degraded}` testId="kpi-degraded" font-size=22 font-weight=700
+                  column flex=1 padding=12 border-radius=10 background-color=(darkMode ? "#1e293b" : "#ffffff")
+                    text "Maintenance" font-size=12
+                    text `${maintenance}` testId="kpi-maintenance" font-size=22 font-weight=700
+                row display="flex" gap=8 flex-wrap="wrap"
+                  button press=setRegion("All") testId="filter-region-all" min-height=44 padding=10 border-radius=16 background-color=(region == "All" ? "#2563eb" : (darkMode ? "#1e293b" : "#e2e8f0")) color=(region == "All" ? "#ffffff" : (darkMode ? "#f8fafc" : "#0f172a"))
+                    text "All"
+                  button press=setRegion("us-west-2") testId="filter-region-us-west-2" min-height=44 padding=10 border-radius=16 background-color=(region == "us-west-2" ? "#2563eb" : (darkMode ? "#1e293b" : "#e2e8f0")) color=(region == "us-west-2" ? "#ffffff" : (darkMode ? "#f8fafc" : "#0f172a"))
+                    text "us-west-2"
+                  button press=setRegion("us-east-1") testId="filter-region-us-east-1" min-height=44 padding=10 border-radius=16 background-color=(region == "us-east-1" ? "#2563eb" : (darkMode ? "#1e293b" : "#e2e8f0")) color=(region == "us-east-1" ? "#ffffff" : (darkMode ? "#f8fafc" : "#0f172a"))
+                    text "us-east-1"
+                  button press=setRegion("eu-central-1") testId="filter-region-eu-central-1" min-height=44 padding=10 border-radius=16 background-color=(region == "eu-central-1" ? "#2563eb" : (darkMode ? "#1e293b" : "#e2e8f0")) color=(region == "eu-central-1" ? "#ffffff" : (darkMode ? "#f8fafc" : "#0f172a"))
+                    text "eu-central-1"
+                  button press=setRegion("ap-northeast-1") testId="filter-region-ap-northeast-1" min-height=44 padding=10 border-radius=16 background-color=(region == "ap-northeast-1" ? "#2563eb" : (darkMode ? "#1e293b" : "#e2e8f0")) color=(region == "ap-northeast-1" ? "#ffffff" : (darkMode ? "#f8fafc" : "#0f172a"))
+                    text "ap-northeast-1"
+                button press=doRefresh testId="btn-refresh" min-height=44 padding=12 border-radius=8 background-color="#2563eb" color="#ffffff"
+                  text "Refresh"
+                if isLoading
+                  text "Loading status…" font-size=14
+                column testId="service-list" role="list" gap=8
+                  for item in filtered key=item.id
+                    column testId=`service-row-${item.id}` role="listitem" padding=(compact ? 6 : 12) border-radius=10 background-color=(darkMode ? "#1e293b" : "#ffffff") gap=6
+                      row display="flex" gap=8 align-items="center"
+                        text item.service font-weight=600
+                        text item.region font-size=12
+                        text item.state font-size=12 padding=4 border-radius=6 background-color=(item.state == "operational" ? "#16a34a" : (item.state == "degraded" ? "#b45309" : "#475569")) color="#ffffff"
+                      row display="flex" gap=12 font-size=13
+                        text `${item.latencyMs} ms`
+                        text `${item.uptimePct}%`
+                        text item.updatedAt
+            else if tab == "activity"
+              column gap=12
+                text "Activity" font-size=20 font-weight=700
+                button press=doPing testId="btn-ping-check" min-height=44 padding=12 border-radius=8 background-color="#2563eb" color="#ffffff"
+                  text "Ping Check"
+                text `${pingCount}` testId="ping-count" font-size=22 font-weight=700
+                column gap=6
+                  for entry in logItems key=entry.id
+                    text entry.text font-size=13
+                  if pingCount == 0
+                    text "No activity yet. Tap Ping Check." font-size=13 opacity=0.7
+            else
+              column gap=12
+                text "Settings" font-size=20 font-weight=700
+                button press=toggleTheme testId="toggle-theme" min-height=44 padding=12 border-radius=8 background-color=(darkMode ? "#1e293b" : "#ffffff") color=(darkMode ? "#f8fafc" : "#0f172a")
+                  text darkMode ? "Theme: Dark" : "Theme: Light"
+                button press=toggleDensity testId="toggle-density" min-height=44 padding=12 border-radius=8 background-color=(darkMode ? "#1e293b" : "#ffffff") color=(darkMode ? "#f8fafc" : "#0f172a")
+                  text compact ? "Density: Compact" : "Density: Comfortable"
+                column testId="select-default-region" gap=8 padding=12 border-radius=10 background-color=(darkMode ? "#1e293b" : "#ffffff")
+                  text "Default region" font-weight=600
+                  row display="flex" gap=8 flex-wrap="wrap"
+                    button press=setRegion("All") min-height=44 padding=8 border-radius=8 background-color=(region == "All" ? "#2563eb" : "#e2e8f0") color=(region == "All" ? "#ffffff" : "#0f172a")
+                      text "All"
+                    button press=setRegion("us-west-2") min-height=44 padding=8 border-radius=8 background-color=(region == "us-west-2" ? "#2563eb" : "#e2e8f0") color=(region == "us-west-2" ? "#ffffff" : "#0f172a")
+                      text "us-west-2"
+                    button press=setRegion("us-east-1") min-height=44 padding=8 border-radius=8 background-color=(region == "us-east-1" ? "#2563eb" : "#e2e8f0") color=(region == "us-east-1" ? "#ffffff" : "#0f172a")
+                      text "us-east-1"
+                    button press=setRegion("eu-central-1") min-height=44 padding=8 border-radius=8 background-color=(region == "eu-central-1" ? "#2563eb" : "#e2e8f0") color=(region == "eu-central-1" ? "#ffffff" : "#0f172a")
+                      text "eu-central-1"
+                    button press=setRegion("ap-northeast-1") min-height=44 padding=8 border-radius=8 background-color=(region == "ap-northeast-1" ? "#2563eb" : "#e2e8f0") color=(region == "ap-northeast-1" ? "#ffffff" : "#0f172a")
+                      text "ap-northeast-1"
+                column gap=4 padding=12 border-radius=10 background-color=(darkMode ? "#1e293b" : "#ffffff")
+                  text "About / Build Info" font-weight=600
+                  text `${seasonId}` testId="about-season" font-size=14
+                  text fixtureUrl font-size=12 opacity=0.7

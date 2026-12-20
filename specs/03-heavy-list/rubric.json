@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/rubric.schema.json",
+  "appId": "03-heavy-list",
+  "specVersion": "1.0.0",
+  "wave": 2,
+  "layerAWeight": 0.6,
+  "layerBWeight": 0.4,
+  "testIds": [
+    { "id": "messages", "role": "list", "description": "Primary 10,000-row virtualized feed scroll view", "required": true },
+    { "id": "row-m0", "role": "container", "description": "First feed row", "required": true }
+  ],
+  "criteria": [
+    {
+      "id": "HL-A01",
+      "layer": "A",
+      "priority": "P0",
+      "points": 20,
+      "description": "Launches cleanly with all 10,000 deterministic messages and 104 bundled JPEGs; primary UIScrollView contentHeight > 1,000,000 pt.",
+      "verificationHint": "External probe detects one primary UIScrollView with contentHeight >= 1,000,000 pt and zero crashes."
+    },
+    {
+      "id": "HL-A02",
+      "layer": "A",
+      "priority": "P0",
+      "points": 20,
+      "description": "Completes full 24 s fling (±1k..24k pt/s) and 28 s speed ladder (±3k..96k pt/s) without crash, jetsam OOM, or freeze.",
+      "verificationHint": "All fling and ladder segments finish with travel% >= 95%."
+    },
+    {
+      "id": "HL-A03",
+      "layer": "A",
+      "priority": "P0",
+      "points": 20,
+      "description": "Completes 10 absolute random jumps across the 10,000-row range with 0 timeouts.",
+      "verificationHint": "Jump probe reports timeouts == 0."
+    },
+    {
+      "id": "HL-B01",
+      "layer": "B",
+      "priority": "P1",
+      "points": 20,
+      "description": "Renders circular avatars, optional quote cards, body text, 1-2 photo grids, link preview cards, and interactive reaction chips faithfully.",
+      "verificationHint": "Visual audit confirms full row fidelity across variable heights."
+    },
+    {
+      "id": "HL-B02",
+      "layer": "B",
+      "priority": "P1",
+      "points": 20,
+      "description": "Zero blank bands during ±1k..24k pt/s fling and bounded physical memory footprint.",
+      "verificationHint": "sample=4 blank pixel check reports 0 blank frames and bounded phys_footprint."
+    }
+  ]
+}

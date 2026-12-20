@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "tauri",
+  "displayName": "Tauri v2",
+  "category": "desktop-web-shell",
+  "admissionState": "tracked",
+  "pilotEligible": true,
+  "multiProcessAccountingRequired": true,
+  "upstreamRepoUrl": "https://github.com/tauri-apps/tauri",
+  "packageIdentity": "@tauri-apps/cli",
+  "licenseAudit": {
+    "spdx": "MIT OR Apache-2.0",
+    "allowsBenchmarkPublication": true,
+    "allowsReceiptRedistribution": true,
+    "status": "clear",
+    "notes": "Full process-tree accounting including WKWebView/WebView2 helpers."
+  },
+  "platforms": [
+    "macos",
+    "windows",
+    "linux",
+    "ios",
+    "android"
+  ],
+  "architecture": "Rust host + OS system WebView (WKWebView / WebView2 / WebKitGTK); React + Vite baseline",
+  "pinnedRelease": {
+    "version": "PENDING_PHASE0_PIN",
+    "channel": "tagged-release",
+    "commitSha": null,
+    "verifiedAt": null
+  },
+  "starter": {
+    "path": "frameworks/tauri/starter",
+    "plumbingOnlyAudited": false,
+    "buildCommands": {
+      "macos": "bunx tauri build"
+    }
+  },
+  "docs": {
+    "sources": [
+      "https://v2.tauri.app"
+    ],
+    "skillPath": null
+  }
+}

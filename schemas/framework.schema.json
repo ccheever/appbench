@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appbench.dev/schemas/framework.schema.json",
+  "title": "AppBench Framework Manifest",
+  "type": "object",
+  "required": [
+    "id",
+    "displayName",
+    "category",
+    "admissionState",
+    "licenseAudit",
+    "platforms",
+    "architecture",
+    "pinnedRelease",
+    "starter",
+    "docs"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "displayName": { "type": "string", "minLength": 1 },
+    "category": {
+      "type": "string",
+      "enum": [
+        "exact3",
+        "native-baseline",
+        "cross-platform-established",
+        "desktop-web-shell",
+        "desktop-native-gpu",
+        "emerging-direct-rival",
+        "web-reference"
+      ]
+    },
+    "admissionState": {
+      "type": "string",
+      "enum": ["candidate", "tracked", "license-blocked", "retired"]
+    },
+    "pilotEligible": { "type": "boolean" },
+    "multiProcessAccountingRequired": { "type": "boolean" },
+    "upstreamRepoUrl": { "type": ["string", "null"] },
+    "packageIdentity": { "type": ["string", "null"] },
+    "licenseAudit": {
+      "type": "object",
+      "required": ["spdx", "allowsBenchmarkPublication", "allowsReceiptRedistribution", "status"],
+      "properties": {
+        "spdx": { "type": ["string", "null"] },
+        "allowsBenchmarkPublication": { "type": ["boolean", "null"] },
+        "allowsReceiptRedistribution": { "type": ["boolean", "null"] },
+        "status": { "type": "string", "enum": ["clear", "pending", "blocked"] },
+        "notes": { "type": "string" }
+      }
+    },
+    "platforms": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["ios", "android", "macos", "windows", "linux", "web"]
+      }
+    },
+    "architecture": { "type": "string", "minLength": 1 },
+    "pinnedRelease": {
+      "type": "object",
+      "required": ["version", "channel"],
+      "properties": {
+        "version": { "type": ["string", "null"] },
+        "channel": { "type": "string", "enum": ["tagged-release", "pinned-commit", "os-sdk", "unverified"] },
+        "commitSha": { "type": ["string", "null"] },
+        "verifiedAt": { "type": ["string", "null"] }
+      }
+    },
+    "starter": {
+      "type": "object",
+      "required": ["path", "plumbingOnlyAudited", "buildCommands"],
+      "properties": {
+        "path": { "type": ["string", "null"] },
+        "plumbingOnlyAudited": { "type": "boolean" },
+        "buildCommands": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "docs": {
+      "type": "object",
+      "required": ["sources"],
+      "properties": {
+        "sources": { "type": "array", "items": { "type": "string" } },
+        "skillPath": { "type": ["string", "null"] }
+      }
+    },
+    "notes": { "type": "string" }
+  }
+}

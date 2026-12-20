@@ -1,0 +1,42 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "swiftcrossui",
+  "displayName": "SwiftCrossUI",
+  "category": "emerging-direct-rival",
+  "admissionState": "candidate",
+  "pilotEligible": false,
+  "multiProcessAccountingRequired": false,
+  "upstreamRepoUrl": "https://github.com/stackotter/swift-cross-ui",
+  "packageIdentity": "swift-cross-ui",
+  "licenseAudit": {
+    "spdx": "MIT",
+    "allowsBenchmarkPublication": true,
+    "allowsReceiptRedistribution": true,
+    "status": "clear",
+    "notes": "Pure Swift declarative cross-platform over AppKit/UIKit/GTK/WinUI."
+  },
+  "platforms": [
+    "macos",
+    "linux",
+    "windows",
+    "ios"
+  ],
+  "architecture": "Pure Swift declarative UI over native platform backends",
+  "pinnedRelease": {
+    "version": null,
+    "channel": "pinned-commit",
+    "commitSha": null,
+    "verifiedAt": null
+  },
+  "starter": {
+    "path": null,
+    "plumbingOnlyAudited": false,
+    "buildCommands": {}
+  },
+  "docs": {
+    "sources": [
+      "https://github.com/stackotter/swift-cross-ui"
+    ],
+    "skillPath": null
+  }
+}

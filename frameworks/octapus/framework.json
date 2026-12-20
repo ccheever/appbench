@@ -1,0 +1,35 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "octapus",
+  "displayName": "Octapus / Octopus (Watchlist — Identity Verification Required)",
+  "category": "emerging-direct-rival",
+  "admissionState": "candidate",
+  "pilotEligible": false,
+  "multiProcessAccountingRequired": false,
+  "upstreamRepoUrl": null,
+  "packageIdentity": null,
+  "licenseAudit": {
+    "spdx": null,
+    "allowsBenchmarkPublication": null,
+    "allowsReceiptRedistribution": null,
+    "status": "pending",
+    "notes": "HOLD: Crowded name; human must supply canonical repo URL, package ID, license, and build command."
+  },
+  "platforms": [],
+  "architecture": "PENDING_PHASE0_IDENTITY_VERIFICATION",
+  "pinnedRelease": {
+    "version": null,
+    "channel": "unverified",
+    "commitSha": null,
+    "verifiedAt": null
+  },
+  "starter": {
+    "path": null,
+    "plumbingOnlyAudited": false,
+    "buildCommands": {}
+  },
+  "docs": {
+    "sources": [],
+    "skillPath": null
+  }
+}

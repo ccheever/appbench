@@ -1,0 +1,19 @@
+{
+  "name": "AppBench Exact3 Full",
+  "short_name": "AppBench",
+  "lang": "en",
+  "id": "dev.appbench.exact3.full",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff",
+  "app": {
+    "id": "dev.appbench.exact3.full",
+    "name": "AppBench"
+  },
+  "host": {
+    "ios": { "minimumOS": "17.0", "deviceFamily": ["iphone"] },
+    "macos": { "minimumOS": "14.0", "window": { "width": 1080, "height": 720 } }
+  },
+  "deploy": { "store": { "ios": "0", "macos": "0" } }
+}

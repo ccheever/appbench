@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "webf",
+  "displayName": "WebF (OpenWebF)",
+  "category": "emerging-direct-rival",
+  "admissionState": "candidate",
+  "pilotEligible": false,
+  "multiProcessAccountingRequired": false,
+  "upstreamRepoUrl": "https://github.com/openwebf/webf",
+  "packageIdentity": "webf",
+  "licenseAudit": {
+    "spdx": "Apache-2.0",
+    "allowsBenchmarkPublication": true,
+    "allowsReceiptRedistribution": true,
+    "status": "clear",
+    "notes": "HTML/CSS + JS engine rendered on Flutter/Impeller."
+  },
+  "platforms": [
+    "ios",
+    "android",
+    "macos",
+    "windows",
+    "linux"
+  ],
+  "architecture": "W3C HTML/CSS + QuickJS/JS rendered via Flutter/Impeller",
+  "pinnedRelease": {
+    "version": null,
+    "channel": "tagged-release",
+    "commitSha": null,
+    "verifiedAt": null
+  },
+  "starter": {
+    "path": null,
+    "plumbingOnlyAudited": false,
+    "buildCommands": {}
+  },
+  "docs": {
+    "sources": [
+      "https://openwebf.com/en/docs/"
+    ],
+    "skillPath": null
+  }
+}

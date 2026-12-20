@@ -1,0 +1,75 @@
+// Shop Choppy-LTE Benchmark (07-shop-choppy-lte) — Exact3 Contract (Slate v1).
+// Fetches 500 products, hero JPEGs, 3 swatch thumbnails per card, and product
+// videos over live HTTP from the local Smooth / Choppy-LTE fixture server.
+
+type ShopProduct = {
+  id: string,
+  index: number,
+  brand: string,
+  title: string,
+  category: string,
+  price: number,
+  origPrice: number,
+  rating: string,
+  reviews: number,
+  badge: string,
+  heroImage: string,
+  t1: string,
+  t2: string,
+  t3: string,
+  hasVideo: bool,
+  videoUrl: string,
+}
+
+type ShopChunk = {
+  rows: ShopProduct[100],
+}
+
+source loadChunk(n: number) -> ShopChunk:
+  url "https://bench.local/shop/{n}"
+
+component App:
+  state bagCount = 0
+  state lastAdded = ""
+
+  resource c0 = loadChunk(0)
+  resource c1 = loadChunk(1)
+  resource c2 = loadChunk(2)
+  resource c3 = loadChunk(3)
+  resource c4 = loadChunk(4)
+
+  derive products = c0.rows.concat(c1.rows).concat(c2.rows).concat(c3.rows).concat(c4.rows)
+
+  action addToBag(id: string):
+    bagCount = bagCount + 1
+    lastAdded = id
+
+  view:
+    column width="100%" height="100%" background-color="#FFFFFF":
+      row height=44 padding-left=16 padding-right=16 align-items="center" justify-content="space-between" border-bottom="1px solid #E5E5EA":
+        text "Shop Choppy-LTE (Exact3)" font-size=17 font-weight=600 color="#000000"
+        text `Bag: ${bagCount}` font-size=13 color="#8E8E93"
+
+      list id="shop-feed" virtualized=true listStyle="none" estimated-item-height=412 testId="shop-feed" flex=1 min-height=0 width="100%" background-color="#FFFFFF":
+        for p in products key=p.id:
+          column width="100%" box-sizing="border-box" padding-top=14 padding-bottom=14 padding-left=16 padding-right=16 border-bottom="1px solid #E5E5EA" background-color="#FFFFFF" gap=8:
+            column position="relative" border-radius=12 overflow="hidden" background-color="#F0F0F4":
+              image p.heroImage width="100%" height=240 object-fit="cover" alt=""
+              if p.hasVideo || p.badge != "":
+                row position="absolute" left=10 top=10 padding-top=4 padding-bottom=4 padding-left=8 padding-right=8 border-radius=6 background-color="#111827D9":
+                  text (p.hasVideo ? "▶ VIDEO" : p.badge) font-size=11 font-weight=700 color="#FFFFFF"
+
+            row gap=6:
+              image p.t1 flex=1 height=64 border-radius=8 object-fit="cover" background-color="#F0F0F4" alt=""
+              image p.t2 flex=1 height=64 border-radius=8 object-fit="cover" background-color="#F0F0F4" alt=""
+              image p.t3 flex=1 height=64 border-radius=8 object-fit="cover" background-color="#F0F0F4" alt=""
+
+            row align-items="center" gap=10:
+              column flex=1 min-width=0 gap=2:
+                text `${p.brand} · ${p.category}` font-size=12 font-weight=600 color="#73737A"
+                text p.title font-size=16 font-weight=600 color="#000000"
+                row gap=10 align-items="center":
+                  text (p.origPrice > p.price ? `$${p.price} (was $${p.origPrice})` : `$${p.price}`) font-size=15 font-weight=700 color="#000000"
+                  text `★ ${p.rating} (${p.reviews})` font-size=13 color="#66666D"
+              button press=addToBag(p.id) width=102 height=36 border-radius=8 background-color="#111827" align-items="center" justify-content="center":
+                text (lastAdded == p.id ? "In Bag ✓" : "Add to Bag") font-size=13 font-weight=600 color="#FFFFFF"

@@ -1,0 +1,11 @@
+{
+  "name": "BallsNSH",
+  "id": "dev.appbench.balls.nsh",
+  "version": "1.0.0",
+  "build": 1,
+  "ios": {
+    "infoPlist": {
+      "CADisableMinimumFrameDurationOnPhone": true
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "bench",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+  "dependencies": {
+    "typegpu": "^0.12.12"
+  }
+}

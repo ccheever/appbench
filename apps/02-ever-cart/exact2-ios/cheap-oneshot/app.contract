@@ -1,0 +1,254 @@
+routes nav
+  home "/"
+
+shape HeroBanner
+  title: string
+  subtitle: string
+  imageUrl: string
+  svgUrl: string
+
+shape StoreConfig
+  seasonId: string
+  fixedClockIso: string
+  productCount: number
+  currency: string
+  taxRate: number
+  featuredCategory: string
+  discountCode: string
+  discountPct: number
+  categories: string[]
+  heroBanner: HeroBanner
+
+shape Spec
+  label: string
+  value: string
+
+shape ProductItem
+  id: string
+  sku: string
+  title: string
+  brand: string
+  category: string
+  priceCents: number
+  rating: number
+  reviewCount: number
+  inStock: bool
+  badge: string
+  summary: string
+  description: string
+  specs: Spec[]
+  imageUrl: string
+  galleryUrls: string[]
+  accentHex: string
+
+shape ProductPage
+  total: number
+  offset: number
+  limit: number
+  hasMore: bool
+  items: ProductItem[]
+
+shape CheckoutResult
+  orderId: string
+  acceptedAt: string
+  promoApplied: bool
+  subtotalCents: number
+  discountCents: number
+  taxCents: number
+  totalCents: number
+
+component App
+  derive baseUrl = searchParam(top(nav), "fixtureBaseUrl")
+  derive runNonce = searchParam(top(nav), "runNonce")
+  derive effectiveBase = baseUrl == "" ? "http://127.0.0.1:4747" : baseUrl
+  derive effectiveNonce = runNonce == "" ? "dev-local" : runNonce
+  state category = "All"
+  state query = ""
+  state sort = "Featured"
+  state pageCount = 1
+  state selectedId = ""
+  state galleryIdx = 0
+  state pdpQty = 1
+  state cartOpen = false
+  state promoInput = ""
+  state promoApplied = false
+  state cartList = []
+  resource config = loadConfig(effectiveBase, effectiveNonce) as shape StoreConfig else empty()
+  resource page0 = loadProducts(effectiveBase, effectiveNonce, 0, category, query, sort) as shape ProductPage else empty()
+  derive gate1 = pageCount >= 2 ? effectiveBase : ""
+  resource page1 = loadProducts(gate1, effectiveNonce, 40, category, query, sort) as shape ProductPage else empty()
+  derive gate2 = pageCount >= 3 ? effectiveBase : ""
+  resource page2 = loadProducts(gate2, effectiveNonce, 80, category, query, sort) as shape ProductPage else empty()
+  derive gate3 = pageCount >= 4 ? effectiveBase : ""
+  resource page3 = loadProducts(gate3, effectiveNonce, 120, category, query, sort) as shape ProductPage else empty()
+  derive gate4 = pageCount >= 5 ? effectiveBase : ""
+  resource page4 = loadProducts(gate4, effectiveNonce, 160, category, query, sort) as shape ProductPage else empty()
+  derive gate5 = pageCount >= 6 ? effectiveBase : ""
+  resource page5 = loadProducts(gate5, effectiveNonce, 200, category, query, sort) as shape ProductPage else empty()
+  derive pdpBase = selectedId == "" ? "" : effectiveBase
+  resource pdp = loadProduct(pdpBase, effectiveNonce, selectedId) as shape ProductItem else empty()
+  derive allItems = page0.items.concat(pageCount >= 2 ? page1.items : []).concat(pageCount >= 3 ? page2.items : []).concat(pageCount >= 4 ? page3.items : []).concat(pageCount >= 5 ? page4.items : []).concat(pageCount >= 6 ? page5.items : [])
+  derive subtotalCents = sum(cartList.map(i => i.priceCents))
+  derive discountCents = promoApplied ? round(subtotalCents * config.discountPct / 100) : 0
+  derive taxCents = round((subtotalCents - discountCents) * config.taxRate)
+  derive grandTotal = subtotalCents - discountCents + taxCents
+  derive cartDistinct = cartList.filter((v, i) => cartList.map(x => x.id).indexOf(v.id) == i)
+  derive checkoutPayload = cartDistinct.map(l => `${l.id}:${cartList.filter(x => x.id == l.id).length}`).join(",")
+  derive gallerySrc = galleryIdx == 1 ? `${effectiveBase}/assets/product/${selectedId}/angle-2.bmp?size=512&nonce=${effectiveNonce}` : galleryIdx == 2 ? `${effectiveBase}/assets/product/${selectedId}/angle-3.bmp?size=512&nonce=${effectiveNonce}` : `${effectiveBase}/assets/product/${selectedId}/main.bmp?size=512&nonce=${effectiveNonce}`
+  mutation checkoutRes as shape CheckoutResult
+  action setCategory(c: string)
+    category = c
+    pageCount = 1
+  action setQuery(q: string)
+    query = q
+    pageCount = 1
+  action setSort(s: string)
+    sort = s
+    pageCount = 1
+  action loadMore
+    if pageCount < 6
+      pageCount = pageCount + 1
+  action openPdp(id: string)
+    selectedId = id
+    galleryIdx = 0
+    pdpQty = 1
+  action closePdp
+    selectedId = ""
+  action setGallery(i: number)
+    galleryIdx = i
+  action decPdp
+    if pdpQty > 1
+      pdpQty = pdpQty - 1
+  action incPdp
+    pdpQty = pdpQty + 1
+  action quickAdd(id: string)
+    cartList = cartList.concat(allItems.filter(p => p.id == id))
+  action incLine(id: string)
+    cartList = cartList.concat(allItems.filter(p => p.id == id))
+  action decLine(id: string)
+    cartList = cartList.filter((v, i) => i != cartList.map(x => x.id).indexOf(id))
+  action removeLine(id: string)
+    cartList = cartList.filter(x => x.id != id)
+  action pdpAdd
+    cartList = cartList.concat(pdpQty >= 1 ? [pdp] : []).concat(pdpQty >= 2 ? [pdp] : []).concat(pdpQty >= 3 ? [pdp] : []).concat(pdpQty >= 4 ? [pdp] : []).concat(pdpQty >= 5 ? [pdp] : []).concat(pdpQty >= 6 ? [pdp] : []).concat(pdpQty >= 7 ? [pdp] : []).concat(pdpQty >= 8 ? [pdp] : []).concat(pdpQty >= 9 ? [pdp] : []).concat(pdpQty >= 10 ? [pdp] : [])
+  action openCart
+    cartOpen = true
+  action closeCart
+    cartOpen = false
+  action setPromo(v: string)
+    promoInput = v
+  action applyPromo
+    promoApplied = promoInput == config.discountCode
+  action doCheckout
+    send checkoutRes = doCheckout(effectiveBase, effectiveNonce, checkoutPayload, promoApplied ? promoInput : "")
+  view
+    main testId="app-root" navigationKey=`${top(nav).id}` width="100%" height="100%"
+      for e in stack(nav) key=e.id
+        column navigationKey=`${e.id}` navigationScroll="content" position="absolute" inset=0 display="flex" flex-direction="column" background-color="#f8fafc" color="#0f172a"
+          row padding=12 gap=8 align-items="center" background-color="#ffffff"
+            text "EverCart" font-weight=800 font-size=20
+            input value=query input=setQuery change=setQuery testId="input-search" placeholder="Search products" flex=1 background-color="#f1f5f9" padding=8 border-radius=8
+            select value=sort change=setSort testId="select-sort" padding=8 background-color="#f1f5f9" border-radius=8
+              option value="Featured"
+                text "Featured"
+              option value="Price: Low to High"
+                text "Price: Low to High"
+              option value="Price: High to Low"
+                text "Price: High to Low"
+              option value="Rating"
+                text "Rating"
+            button press=openCart testId="btn-open-cart" padding=8 background-color="#0f172a" color="#ffffff" border-radius=8
+              text "Cart"
+            text `${cartList.length}` testId="cart-badge" background-color="#dc2626" color="#ffffff" padding=4 border-radius=12
+          scroll id="content" flex=1 min-height=0 padding=12
+            if selectedId == ""
+              column testId="screen-storefront" gap=12
+                column testId="hero-banner" gap=4 padding=16 background-color="#1e293b" color="#ffffff" border-radius=12
+                  text config.heroBanner.title font-weight=800 font-size=22
+                  text config.heroBanner.subtitle font-size=14
+                  image src=`${effectiveBase}${config.heroBanner.imageUrl}?nonce=${effectiveNonce}` width="100%" aspect-ratio="2" object-fit="cover" border-radius=8
+                row gap=8
+                  for cat in config.categories key=cat
+                    button press=setCategory(cat) testId=`cat-chip-${cat.toLowerCase()}` padding=8 border-radius=16 background-color=(category == cat ? "#0f172a" : "#e2e8f0") color=(category == cat ? "#ffffff" : "#0f172a")
+                      text cat
+                column testId="product-grid" role="list" gap=8
+                  for item in allItems key=item.id
+                    column testId=`product-card-${item.id}` role="listitem" press=openPdp(item.id) gap=4 padding=8 background-color="#ffffff" border-radius=10
+                      image src=`${effectiveBase}/assets/product/${item.id}/main.bmp?size=256&nonce=${effectiveNonce}` width="100%" aspect-ratio="1" object-fit="cover" border-radius=8 background-color="#e2e8f0"
+                      if item.badge != ""
+                        text item.badge font-size=11 font-weight=700 color="#2563eb"
+                      text item.brand font-size=12 color="#64748b"
+                      text item.title font-size=14 font-weight=600
+                      text `$${(item.priceCents / 100).toFixed(2)}` font-weight=800
+                      text `${item.rating} (${item.reviewCount})` font-size=12 color="#64748b"
+                      button press=quickAdd(item.id) testId=`btn-quick-add-${item.id}` padding=8 background-color="#2563eb" color="#ffffff" border-radius=8
+                        text "Add"
+                  if page0.hasMore
+                    button press=loadMore testId="btn-load-more" padding=12 background-color="#e2e8f0" border-radius=8
+                      text "Load more"
+            else
+              column testId="screen-pdp" gap=12 background-color="#ffffff" padding=12 border-radius=12
+                button press=closePdp testId="btn-pdp-back" padding=8 background-color="#e2e8f0" border-radius=8
+                  text "Back"
+                image src=gallerySrc width="100%" aspect-ratio="1" object-fit="cover" border-radius=10 background-color="#e2e8f0"
+                row gap=8
+                  button press=setGallery(0) testId="pdp-thumb-0" padding=4 background-color=(galleryIdx == 0 ? "#bfdbfe" : "#f1f5f9") border-radius=8
+                    image src=`${effectiveBase}/assets/product/${selectedId}/main.bmp?size=256&nonce=${effectiveNonce}` width=64 height=64 object-fit="cover" border-radius=6
+                  button press=setGallery(1) testId="pdp-thumb-1" padding=4 background-color=(galleryIdx == 1 ? "#bfdbfe" : "#f1f5f9") border-radius=8
+                    image src=`${effectiveBase}/assets/product/${selectedId}/angle-2.bmp?size=256&nonce=${effectiveNonce}` width=64 height=64 object-fit="cover" border-radius=6
+                  button press=setGallery(2) testId="pdp-thumb-2" padding=4 background-color=(galleryIdx == 2 ? "#bfdbfe" : "#f1f5f9") border-radius=8
+                    image src=`${effectiveBase}/assets/product/${selectedId}/angle-3.bmp?size=256&nonce=${effectiveNonce}` width=64 height=64 object-fit="cover" border-radius=6
+                text pdp.title font-size=20 font-weight=800
+                text pdp.sku font-size=12 color="#64748b"
+                text `$${(pdp.priceCents / 100).toFixed(2)}` font-size=18 font-weight=800
+                if pdp.inStock
+                  text "In Stock" color="#16a34a"
+                else
+                  text "Out of Stock" color="#dc2626"
+                text pdp.description font-size=14
+                column gap=4
+                  for s in pdp.specs key=s.label
+                    row gap=8
+                      text s.label font-weight=700 font-size=12
+                      text s.value font-size=12
+                row gap=8 align-items="center"
+                  button press=decPdp testId="pdp-qty-dec" padding=8 background-color="#e2e8f0" border-radius=8
+                    text "-"
+                  text `${pdpQty}` testId="pdp-qty-value" font-weight=700
+                  button press=incPdp testId="pdp-qty-inc" padding=8 background-color="#e2e8f0" border-radius=8
+                    text "+"
+                  button press=pdpAdd testId="btn-pdp-add-cart" padding=12 background-color="#2563eb" color="#ffffff" border-radius=8
+                    text "Add to Cart"
+          if cartOpen
+            column testId="drawer-cart" role="dialog" position="absolute" right=0 top=0 bottom=0 width="92%" max-width=420 background-color="#ffffff" padding=16 gap=10
+              row gap=8 align-items="center"
+                text "Cart" font-size=18 font-weight=800
+                button press=closeCart testId="btn-close-cart" padding=8 background-color="#e2e8f0" border-radius=8
+                  text "Close"
+              column gap=8
+                for l in cartDistinct key=l.id
+                  row gap=8 align-items="center" padding=8 background-color="#f8fafc" border-radius=8
+                    image src=`${effectiveBase}/assets/product/${l.id}/main.bmp?size=256&nonce=${effectiveNonce}` width=48 height=48 object-fit="cover" border-radius=6 background-color="#e2e8f0"
+                    column flex=1 gap=2
+                      text l.title font-size=13 font-weight=600
+                      text `$${(l.priceCents / 100).toFixed(2)}` font-size=12
+                    button press=decLine(l.id) testId=`btn-dec-${l.id}` padding=6 background-color="#e2e8f0" border-radius=6
+                      text "-"
+                    text `${cartList.filter(x => x.id == l.id).length}` testId=`qty-${l.id}` font-weight=700
+                    button press=incLine(l.id) testId=`btn-inc-${l.id}` padding=6 background-color="#e2e8f0" border-radius=6
+                      text "+"
+                    button press=removeLine(l.id) testId=`btn-remove-${l.id}` padding=6 background-color="#fee2e2" border-radius=6
+                      text "Remove"
+              row gap=8
+                input value=promoInput input=setPromo change=setPromo testId="input-promo" placeholder="Promo code" flex=1 padding=8 background-color="#f1f5f9" border-radius=8
+                button press=applyPromo testId="btn-apply-promo" padding=8 background-color="#0f172a" color="#ffffff" border-radius=8
+                  text "Apply"
+              text `Subtotal $${(subtotalCents / 100).toFixed(2)}` testId="cart-subtotal" font-size=14
+              if promoApplied
+                text `Discount -$${(discountCents / 100).toFixed(2)}` testId="cart-discount" font-size=14 color="#16a34a"
+              text `Tax $${(taxCents / 100).toFixed(2)}` testId="cart-tax" font-size=14
+              text `$${(grandTotal / 100).toFixed(2)}` testId="cart-total" font-size=18 font-weight=800
+              button press=doCheckout testId="btn-checkout" padding=12 background-color="#2563eb" color="#ffffff" border-radius=8
+                text "Checkout"
+              if checkoutRes.orderId != ""
+                text checkoutRes.orderId testId="order-confirmation-id" font-weight=700 color="#16a34a"

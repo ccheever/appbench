@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schemas/rubric.schema.json",
+  "appId": "04-extra-heavy",
+  "specVersion": "1.0.0",
+  "wave": 2,
+  "layerAWeight": 0.6,
+  "layerBWeight": 0.4,
+  "testIds": [
+    { "id": "xheavy-feed", "role": "list", "description": "Primary 3,000-row 19-kind virtualized feed", "required": true }
+  ],
+  "criteria": [
+    {
+      "id": "XH-A01",
+      "layer": "A",
+      "priority": "P0",
+      "points": 20,
+      "description": "Launches cleanly with all 3,000 deterministic rows from feed.json and bundled media assets.",
+      "verificationHint": "Primary UIScrollView detected with contentHeight >= 20,000 pt and zero crashes."
+    },
+    {
+      "id": "XH-A02",
+      "layer": "A",
+      "priority": "P0",
+      "points": 20,
+      "description": "Completes full 24 s fling (±1k..24k pt/s) and 28 s speed ladder (±3k..96k pt/s) without crash or OOM.",
+      "verificationHint": "Fling and ladder scenarios finish with travel% >= 95%."
+    },
+    {
+      "id": "XH-A03",
+      "layer": "A",
+      "priority": "P0",
+      "points": 20,
+      "description": "Completes 10 random absolute jumps across the 3,000-row heterogeneous feed with 0 timeouts.",
+      "verificationHint": "Jump scenario reports 0 timeouts."
+    },
+    {
+      "id": "XH-B01",
+      "layer": "B",
+      "priority": "P1",
+      "points": 20,
+      "description": "Faithfully renders heterogeneous row kinds including photos, rich text/markdown/code/RTL, custom typography, live 1 Hz widgets, carousels, and nested virtualized lists.",
+      "verificationHint": "Documented native kind coverage (kindsNative / 19) and visual fidelity."
+    },
+    {
+      "id": "XH-B02",
+      "layer": "B",
+      "priority": "P1",
+      "points": 20,
+      "description": "Low blank-frame rate during fast scrolling and bounded physical memory footprint across media-heavy rows.",
+      "verificationHint": "sample=4 blank-frame count and peak phys_footprint."
+    }
+  ]
+}

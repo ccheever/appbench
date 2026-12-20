@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "exact2",
+  "displayName": "Exact2 (expo/exact HEAD)",
+  "category": "exact3",
+  "admissionState": "tracked",
+  "pilotEligible": true,
+  "multiProcessAccountingRequired": false,
+  "upstreamRepoUrl": "https://github.com/expo/exact",
+  "packageIdentity": "exact2",
+  "licenseAudit": {
+    "spdx": "MIT",
+    "allowsBenchmarkPublication": true,
+    "allowsReceiptRedistribution": true,
+    "status": "clear",
+    "notes": "Exact2 pinned to HEAD of expo/exact (Contract + TS/Hermes/Rust, real DOM on web, UIKit on iOS, AppKit on macOS)."
+  },
+  "platforms": [
+    "ios",
+    "android",
+    "macos",
+    "windows",
+    "linux",
+    "web"
+  ],
+  "architecture": "Contract UI + TypeScript (app.ts on Hermes native / browser ESM on web) + Rust Taffy/CSS layout + native UIKit/AppKit/real DOM",
+  "pinnedRelease": {
+    "version": "exact2 (expo/exact@a0533f60)",
+    "channel": "pinned-commit",
+    "commitSha": "a0533f604",
+    "verifiedAt": "2026-12-10"
+  },
+  "starter": {
+    "path": "frameworks/exact2/starter",
+    "plumbingOnlyAudited": true,
+    "buildCommands": {
+      "web": "bun exact.mjs web-build --out dist",
+      "ios": "bun exact.mjs ios --release --no-install",
+      "macos": "bun exact.mjs mac --release --bundle"
+    }
+  },
+  "docs": {
+    "sources": [
+      "docs/start-here.md",
+      "docs/contract-for-agents.md",
+      "docs/patterns/rest/"
+    ],
+    "skillPath": null
+  }
+}

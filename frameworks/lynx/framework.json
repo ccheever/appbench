@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "lynx",
+  "displayName": "Lynx (ByteDance)",
+  "category": "emerging-direct-rival",
+  "admissionState": "tracked",
+  "pilotEligible": true,
+  "multiProcessAccountingRequired": false,
+  "upstreamRepoUrl": "https://github.com/lynx-family/lynx",
+  "packageIdentity": "@lynx-js/react@0.129.6",
+  "licenseAudit": {
+    "spdx": "Apache-2.0",
+    "allowsBenchmarkPublication": true,
+    "allowsReceiptRedistribution": true,
+    "status": "clear",
+    "notes": "Verified Lynx 0.129.6 + Rspeedy 0.19.2 + @lynx-js/web-core 0.28.0 dual-thread web runtime."
+  },
+  "platforms": [
+    "ios",
+    "android",
+    "web"
+  ],
+  "architecture": "Dual-thread PrimJS/WebWorker + C++/Wasm element/layout engine + custom elements",
+  "pinnedRelease": {
+    "version": "0.129.6 (web-core 0.28.0 / rspeedy 0.19.2)",
+    "channel": "tagged-release",
+    "commitSha": null,
+    "verifiedAt": "2026-12-10"
+  },
+  "starter": {
+    "path": "frameworks/lynx/starter",
+    "plumbingOnlyAudited": true,
+    "buildCommands": {
+      "web": "rspeedy build"
+    }
+  },
+  "docs": {
+    "sources": [
+      "https://lynxjs.org/guide/start/quick-start.html"
+    ],
+    "skillPath": null
+  }
+}

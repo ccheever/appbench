@@ -1,0 +1,8 @@
+{
+  "name": "AppBenchNSH",
+  "id": "dev.appbench.nsh.starter",
+  "version": "1.0.0",
+  "build": 1,
+  "ios": { "infoPlist": { "NSAppTransportSecurity": { "NSAllowsLocalNetworking": true } } },
+  "android": { "usesCleartextTraffic": true }
+}

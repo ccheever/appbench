@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "makepad",
+  "displayName": "Makepad",
+  "category": "desktop-native-gpu",
+  "admissionState": "candidate",
+  "pilotEligible": false,
+  "multiProcessAccountingRequired": false,
+  "upstreamRepoUrl": "https://github.com/makepad/makepad",
+  "packageIdentity": "makepad-widgets",
+  "licenseAudit": {
+    "spdx": "MIT OR Apache-2.0",
+    "allowsBenchmarkPublication": true,
+    "allowsReceiptRedistribution": true,
+    "status": "clear",
+    "notes": "Wave 2 pure-Rust shader UI ceiling."
+  },
+  "platforms": [
+    "macos",
+    "windows",
+    "linux",
+    "ios",
+    "android",
+    "web"
+  ],
+  "architecture": "Pure-Rust custom GPU shader-driven UI engine",
+  "pinnedRelease": {
+    "version": null,
+    "channel": "pinned-commit",
+    "commitSha": null,
+    "verifiedAt": null
+  },
+  "starter": {
+    "path": null,
+    "plumbingOnlyAudited": false,
+    "buildCommands": {}
+  },
+  "docs": {
+    "sources": [
+      "https://github.com/makepad/makepad"
+    ],
+    "skillPath": null
+  }
+}

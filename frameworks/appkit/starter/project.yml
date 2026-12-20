@@ -1,0 +1,21 @@
+name: AppBenchAppKit
+options:
+  bundleIdPrefix: dev.appbench
+  deploymentTarget:
+    macOS: "14.0"
+targets:
+  AppBenchAppKit:
+    type: application
+    platform: macOS
+    sources:
+      - Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.appbench.appkit.starter
+        INFOPLIST_FILE: Sources/Info.plist
+        SWIFT_VERSION: "5.10"
+      configs:
+        Release:
+          SWIFT_OPTIMIZATION_LEVEL: -O
+          SWIFT_COMPILATION_MODE: wholemodule
+          STRIP_INSTALLED_PRODUCT: YES

@@ -1,0 +1,211 @@
+routes nav:
+  home "/" render=build
+  notfound render=build
+
+type Summary = { operational: number, degraded: number, maintenance: number, }
+type StatusItem = { id: string, service: string, region: string, state: string, latencyMs: number, uptimePct: number, updatedAt: string, }
+type StatusPayload = { generatedAt: string, seasonId: string, summary: Summary, items: StatusItem[], }
+type RowView = { id: string, service: string, region: string, stateLabel: string, latencyLabel: string, uptimeLabel: string, updatedLabel: string, }
+type RowList = { rows: RowView[], count: number, total: number, label: string, generatedLabel: string, }
+type LogEntry = { id: string, seq: string, kind: string, detail: string, }
+type ActivityView = { entries: LogEntry[], total: number, }
+
+source fetchStatus(nonce: string, tick: string) -> StatusPayload:
+  url "http://127.0.0.1:4747/api/v1/pocket/status?refresh={tick}"
+  header "X-AppBench-Run-Nonce" "{nonce}"
+
+component App:
+  state darkMode = false persist
+  state compact = false persist
+  state region = "all" persist
+  state defaultRegion = "all" persist
+  state tab = "overview"
+  state tick = 0
+  state pingCount = 0
+  state logText = "launch:Session started"
+
+  derive rawNonce = searchParam(top(nav), "runNonce")
+  derive runNonce = rawNonce == "" ? "exact3-full" : rawNonce
+  derive tickStr = `${tick}`
+  derive bg = darkMode ? "#0b1220" : "#f1f5f9"
+  derive cardBg = darkMode ? "#152033" : "#ffffff"
+  derive border = darkMode ? "#2a3a55" : "#e2e8f0"
+  derive fg = darkMode ? "#f1f5f9" : "#0f172a"
+  derive muted = darkMode ? "#b4c0d4" : "#475569"
+  derive accent = darkMode ? "#60a5fa" : "#1d4ed8"
+  derive accentFg = darkMode ? "#0b1220" : "#ffffff"
+  derive shadow = darkMode ? "none" : "0 1px 2px rgba(15,23,42,0.06)"
+  derive rowPad = compact ? 8 : 18
+  derive rowGap = compact ? 6 : 12
+
+  resource status = fetchStatus(runNonce, tickStr) as shape StatusPayload else empty()
+  resource view = buildRows(status, region) as shape RowList else empty()
+  resource activity = activityView(logText) as shape ActivityView else empty()
+
+  derive loading = status.seasonId == ""
+
+  action goOverview:
+    tab = "overview"
+    logText = `${logText}|tab:Switched to Overview`
+
+  action goActivity:
+    tab = "activity"
+    logText = `${logText}|tab:Switched to Activity`
+
+  action goSettings:
+    tab = "settings"
+    logText = `${logText}|tab:Switched to Settings`
+
+  action filterAll:
+    region = "all"
+    logText = `${logText}|filter:Region filter set to All`
+
+  action filterUsWest2:
+    region = "us-west-2"
+    logText = `${logText}|filter:Region filter set to us-west-2`
+
+  action filterUsEast1:
+    region = "us-east-1"
+    logText = `${logText}|filter:Region filter set to us-east-1`
+
+  action filterEuCentral1:
+    region = "eu-central-1"
+    logText = `${logText}|filter:Region filter set to eu-central-1`
+
+  action filterApNortheast1:
+    region = "ap-northeast-1"
+    logText = `${logText}|filter:Region filter set to ap-northeast-1`
+
+  action refresh:
+    let next = tick + 1
+    tick = next
+    logText = `${logText}|refresh:Manual refresh #${next}`
+
+  action ping:
+    let next = pingCount + 1
+    pingCount = next
+    logText = `${logText}|ping:Ping check #${next}`
+
+  action toggleTheme:
+    let next = !darkMode
+    let label = next ? "Dark" : "Light"
+    darkMode = next
+    logText = `${logText}|theme:Theme set to ${label}`
+
+  action toggleDensity:
+    let next = !compact
+    let label = next ? "Compact" : "Comfortable"
+    compact = next
+    logText = `${logText}|density:Density set to ${label}`
+
+  action setDefaultRegion(v: string):
+    defaultRegion = v
+    region = v
+    logText = `${logText}|filter:Default region set to ${v}`
+
+  view:
+    column testId="app-root" width="100%" min-height="100vh" padding=16 box-sizing="border-box" background-color=bg color=fg font-family="system-ui, -apple-system, Segoe UI, sans-serif":
+      column width="100%" max-width=880 margin="0 auto" gap=16 box-sizing="border-box":
+        row gap=12 align-items="center" justify-content="space-between" flex-wrap="wrap":
+          column gap=2:
+            text "PocketLaunch" font-size=28 font-weight=800 color=fg
+            text "Live service status" font-size=14 color=muted
+          text (darkMode ? "Dark" : "Light") font-size=12 font-weight=700 padding="4px 10px" border-radius=999 background-color=cardBg color=muted border-width=1 border-style="solid" border-color=border
+
+        row gap=8 padding=6 border-radius=14 background-color=cardBg border-width=1 border-style="solid" border-color=border box-shadow=shadow box-sizing="border-box" width="100%":
+          button "Overview" testId="tab-overview" press=goOverview flex=1 min-height=44 border-radius=10 border="none" cursor="pointer" font-size=15 font-weight=700 background-color=(tab == "overview" ? accent : cardBg) color=(tab == "overview" ? accentFg : fg)
+          button "Activity" testId="tab-activity" press=goActivity flex=1 min-height=44 border-radius=10 border="none" cursor="pointer" font-size=15 font-weight=700 background-color=(tab == "activity" ? accent : cardBg) color=(tab == "activity" ? accentFg : fg)
+          button "Settings" testId="tab-settings" press=goSettings flex=1 min-height=44 border-radius=10 border="none" cursor="pointer" font-size=15 font-weight=700 background-color=(tab == "settings" ? accent : cardBg) color=(tab == "settings" ? accentFg : fg)
+
+        if tab == "overview":
+          column gap=16:
+            if loading:
+              text "Loading status…" testId="loading-indicator" font-size=14 font-weight=600 color=muted padding=12 border-radius=12 background-color=cardBg border-width=1 border-style="solid" border-color=border
+            row gap=12 flex-wrap="wrap":
+              column flex=1 min-width=140 gap=4 padding=16 border-radius=14 background-color=cardBg border-width=1 border-style="solid" border-color=border box-shadow=shadow box-sizing="border-box":
+                text "Operational" font-size=13 font-weight=600 color=muted
+                text (loading ? "—" : `${status.summary.operational}`) testId="kpi-operational" font-size=32 font-weight=800 color=(darkMode ? "#86efac" : "#15803d")
+              column flex=1 min-width=140 gap=4 padding=16 border-radius=14 background-color=cardBg border-width=1 border-style="solid" border-color=border box-shadow=shadow box-sizing="border-box":
+                text "Degraded" font-size=13 font-weight=600 color=muted
+                text (loading ? "—" : `${status.summary.degraded}`) testId="kpi-degraded" font-size=32 font-weight=800 color=(darkMode ? "#fcd34d" : "#b45309")
+              column flex=1 min-width=140 gap=4 padding=16 border-radius=14 background-color=cardBg border-width=1 border-style="solid" border-color=border box-shadow=shadow box-sizing="border-box":
+                text "Maintenance" font-size=13 font-weight=600 color=muted
+                text (loading ? "—" : `${status.summary.maintenance}`) testId="kpi-maintenance" font-size=32 font-weight=800 color=(darkMode ? "#93c5fd" : "#1d4ed8")
+
+            row gap=8 flex-wrap="wrap" align-items="center":
+              button "All" testId="filter-region-all" press=filterAll min-height=44 padding="0 16px" border-radius=999 cursor="pointer" font-weight=600 border-width=1 border-style="solid" border-color=border background-color=(region == "all" ? accent : cardBg) color=(region == "all" ? accentFg : fg)
+              button "us-west-2" testId="filter-region-us-west-2" press=filterUsWest2 min-height=44 padding="0 16px" border-radius=999 cursor="pointer" font-weight=600 border-width=1 border-style="solid" border-color=border background-color=(region == "us-west-2" ? accent : cardBg) color=(region == "us-west-2" ? accentFg : fg)
+              button "us-east-1" testId="filter-region-us-east-1" press=filterUsEast1 min-height=44 padding="0 16px" border-radius=999 cursor="pointer" font-weight=600 border-width=1 border-style="solid" border-color=border background-color=(region == "us-east-1" ? accent : cardBg) color=(region == "us-east-1" ? accentFg : fg)
+              button "eu-central-1" testId="filter-region-eu-central-1" press=filterEuCentral1 min-height=44 padding="0 16px" border-radius=999 cursor="pointer" font-weight=600 border-width=1 border-style="solid" border-color=border background-color=(region == "eu-central-1" ? accent : cardBg) color=(region == "eu-central-1" ? accentFg : fg)
+              button "ap-northeast-1" testId="filter-region-ap-northeast-1" press=filterApNortheast1 min-height=44 padding="0 16px" border-radius=999 cursor="pointer" font-weight=600 border-width=1 border-style="solid" border-color=border background-color=(region == "ap-northeast-1" ? accent : cardBg) color=(region == "ap-northeast-1" ? accentFg : fg)
+
+            row gap=12 align-items="center" justify-content="space-between" flex-wrap="wrap":
+              column gap=2:
+                text (loading ? "Loading services…" : view.label) font-size=15 font-weight=700 color=fg
+                text (loading ? "Awaiting server timestamp…" : view.generatedLabel) font-size=12 color=muted
+              button (loading ? "Loading…" : "↻ Refresh") testId="btn-refresh" press=refresh min-height=44 padding="0 18px" border-radius=10 border="none" cursor="pointer" font-weight=700 background-color=accent color=accentFg
+            column testId="service-list" gap=rowGap max-height="60vh" overflow-y="auto" box-sizing="border-box" width="100%":
+              if loading:
+                text "Fetching /api/v1/pocket/status…" font-size=14 color=muted padding=16
+              elif view.count == 0:
+                text "No services match this region." font-size=14 color=muted padding=16
+              for r in view.rows key=r.id:
+                column testId=(`service-row-${r.id}`) gap=8 padding=rowPad border-radius=12 background-color=cardBg border-width=1 border-style="solid" border-color=border box-shadow=shadow box-sizing="border-box" width="100%":
+                  row gap=8 align-items="center" justify-content="space-between" flex-wrap="wrap":
+                    text r.service font-size=16 font-weight=700 color=fg overflow-wrap="anywhere"
+                    text r.stateLabel font-size=12 font-weight=700 padding="4px 10px" border-radius=999 text-transform="capitalize" background-color=(r.stateLabel == "operational" ? (darkMode ? "#14532d" : "#dcfce7") : (r.stateLabel == "degraded" ? (darkMode ? "#78350f" : "#fef3c7") : (r.stateLabel == "maintenance" ? (darkMode ? "#1e3a8a" : "#dbeafe") : (darkMode ? "#334155" : "#e2e8f0")))) color=(r.stateLabel == "operational" ? (darkMode ? "#bbf7d0" : "#166534") : (r.stateLabel == "degraded" ? (darkMode ? "#fde68a" : "#92400e") : (r.stateLabel == "maintenance" ? (darkMode ? "#bfdbfe" : "#1e40af") : (darkMode ? "#e2e8f0" : "#334155"))))
+                  row gap=12 align-items="center" flex-wrap="wrap":
+                    text r.region font-size=12 font-weight=600 padding="2px 8px" border-radius=6 background-color=bg color=muted border-width=1 border-style="solid" border-color=border
+                    text r.latencyLabel font-size=14 color=fg
+                    text r.uptimeLabel font-size=14 color=fg
+                    text r.updatedLabel font-size=12 color=muted
+
+        elif tab == "activity":
+          column gap=16:
+            row gap=16 align-items="center" justify-content="space-between" flex-wrap="wrap" padding=16 border-radius=14 background-color=cardBg border-width=1 border-style="solid" border-color=border box-shadow=shadow box-sizing="border-box" width="100%":
+              column gap=4:
+                text "Ping checks" font-size=13 font-weight=600 color=muted
+                text `${pingCount}` testId="ping-count" font-size=36 font-weight=800 color=fg
+              button "Ping Check" testId="btn-ping-check" press=ping min-height=48 padding="0 22px" border-radius=12 border="none" cursor="pointer" font-size=16 font-weight=700 background-color=accent color=accentFg
+            text `Session activity · ${activity.total} events` font-size=17 font-weight=700 color=fg
+            column testId="activity-log" gap=8:
+              for e in activity.entries key=e.id:
+                row gap=12 align-items="center" padding=12 border-radius=10 background-color=cardBg border-width=1 border-style="solid" border-color=border box-sizing="border-box" width="100%":
+                  text e.seq font-size=12 font-weight=700 color=muted min-width=32
+                  text e.kind font-size=11 font-weight=700 padding="2px 8px" border-radius=6 background-color=bg color=accent text-transform="uppercase"
+                  text e.detail font-size=14 color=fg overflow-wrap="anywhere"
+
+        else:
+          column gap=16:
+            column gap=0 border-radius=14 background-color=cardBg border-width=1 border-style="solid" border-color=border box-shadow=shadow box-sizing="border-box" width="100%":
+              row gap=12 padding=16 align-items="center" justify-content="space-between" flex-wrap="wrap":
+                column gap=2:
+                  text "Theme" font-size=16 font-weight=700 color=fg
+                  text "Light or dark appearance" font-size=13 color=muted
+                button (darkMode ? "Dark ●" : "Light ○") testId="toggle-theme" aria-label="Toggle dark theme" press=toggleTheme min-height=44 min-width=110 padding="0 16px" border-radius=999 cursor="pointer" font-weight=700 border-width=1 border-style="solid" border-color=border background-color=(darkMode ? accent : bg) color=(darkMode ? accentFg : fg)
+              row gap=12 padding=16 align-items="center" justify-content="space-between" flex-wrap="wrap" border-top-width=1 border-top-style="solid" border-top-color=border:
+                column gap=2:
+                  text "Row density" font-size=16 font-weight=700 color=fg
+                  text "Adjusts service row padding" font-size=13 color=muted
+                button (compact ? "Compact" : "Comfortable") testId="toggle-density" aria-label="Toggle row density" press=toggleDensity min-height=44 min-width=130 padding="0 16px" border-radius=999 cursor="pointer" font-weight=700 border-width=1 border-style="solid" border-color=border background-color=(compact ? accent : bg) color=(compact ? accentFg : fg)
+              row gap=12 padding=16 align-items="center" justify-content="space-between" flex-wrap="wrap" border-top-width=1 border-top-style="solid" border-top-color=border:
+                column gap=2:
+                  text "Default region" font-size=16 font-weight=700 color=fg
+                  text "Applied to the Overview filter" font-size=13 color=muted
+                select value=defaultRegion change=setDefaultRegion aria-label="Default region" testId="select-default-region" min-height=44 padding="0 12px" border-radius=10 font-size=15 background-color=bg color=fg border-width=1 border-style="solid" border-color=border:
+                  option "All regions" value="all"
+                  option "us-west-2" value="us-west-2"
+                  option "us-east-1" value="us-east-1"
+                  option "eu-central-1" value="eu-central-1"
+                  option "ap-northeast-1" value="ap-northeast-1"
+            column gap=10 padding=16 border-radius=14 background-color=cardBg border-width=1 border-style="solid" border-color=border box-shadow=shadow box-sizing="border-box" width="100%":
+              text "About / Build Info" font-size=16 font-weight=700 color=fg
+              row gap=8 justify-content="space-between" flex-wrap="wrap":
+                text "AppBench Season" font-size=14 color=muted
+                text (loading ? "Loading…" : status.seasonId) testId="about-season" font-size=14 font-weight=700 color=fg
+              row gap=8 justify-content="space-between" flex-wrap="wrap":
+                text "Fixture URL" font-size=14 color=muted
+                text "http://127.0.0.1:4747" font-size=14 font-weight=700 color=fg overflow-wrap="anywhere"
+              row gap=8 justify-content="space-between" flex-wrap="wrap":
+                text "Run nonce" font-size=14 color=muted
+                text runNonce font-size=14 font-weight=700 color=fg overflow-wrap="anywhere"

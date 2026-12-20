@@ -1,0 +1,22 @@
+name: AppBenchUIKit
+options:
+  bundleIdPrefix: dev.appbench
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  AppBenchUIKit:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.appbench.uikit.starter
+        INFOPLIST_FILE: Sources/Info.plist
+        SWIFT_VERSION: "5.10"
+        ENABLE_BITCODE: NO
+      configs:
+        Release:
+          SWIFT_OPTIMIZATION_LEVEL: -O
+          SWIFT_COMPILATION_MODE: wholemodule
+          STRIP_INSTALLED_PRODUCT: YES

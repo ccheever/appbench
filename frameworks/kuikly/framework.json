@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "kuikly",
+  "displayName": "Kuikly (Tencent)",
+  "category": "emerging-direct-rival",
+  "admissionState": "candidate",
+  "pilotEligible": false,
+  "multiProcessAccountingRequired": false,
+  "upstreamRepoUrl": "https://github.com/Tencent-TDS/KuiklyUI",
+  "packageIdentity": "com.tencent.kuikly",
+  "licenseAudit": {
+    "spdx": "Apache-2.0",
+    "allowsBenchmarkPublication": true,
+    "allowsReceiptRedistribution": true,
+    "status": "clear",
+    "notes": "Native-view KMP DSL."
+  },
+  "platforms": [
+    "ios",
+    "android",
+    "web"
+  ],
+  "architecture": "Kotlin Multiplatform DSL rendering to native platform views",
+  "pinnedRelease": {
+    "version": null,
+    "channel": "tagged-release",
+    "commitSha": null,
+    "verifiedAt": null
+  },
+  "starter": {
+    "path": null,
+    "plumbingOnlyAudited": false,
+    "buildCommands": {}
+  },
+  "docs": {
+    "sources": [
+      "https://github.com/Tencent-TDS/KuiklyUI"
+    ],
+    "skillPath": null
+  }
+}

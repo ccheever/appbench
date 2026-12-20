@@ -1,0 +1,142 @@
+routes nav:
+  home "/" render=build
+  notfound render=build
+
+type Summary = { operational: number, degraded: number, maintenance: number, }
+type SvcItem = { id: string, service: string, region: string, state: string, latencyMs: number, uptimePct: number, updatedAt: string, }
+type StatusPayload = { generatedAt: string, seasonId: string, summary: Summary, items: SvcItem[], }
+
+source fetchStatus(nonce: string, tick: number) -> StatusPayload:
+  url "http://127.0.0.1:4747/api/v1/pocket/status"
+  header "X-AppBench-Run-Nonce" "{nonce}"
+
+component App:
+  state darkMode = false persist
+  state compact = false persist
+  state defaultRegion = "All" persist
+  state regionFilter = "All" persist
+  state activeTab = "overview"
+  state pingCount = 0
+  state refreshTick = 0
+  state logLines = "" persist
+  derive rawNonce = searchParam(top(nav), "runNonce")
+  derive runNonce = rawNonce == "" ? "exact3-full" : rawNonce
+  derive bg = darkMode ? "#0f172a" : "#f8fafc"
+  derive card = darkMode ? "#1e293b" : "#ffffff"
+  derive fg = darkMode ? "#f1f5f9" : "#0f172a"
+  derive sub = darkMode ? "#cbd5e1" : "#475569"
+  derive rowPad = compact ? 6 : 14
+  resource status = fetchStatus(runNonce, refreshTick) as shape StatusPayload else empty()
+  action goOverview:
+    activeTab = "overview"
+  action goActivity:
+    activeTab = "activity"
+  action goSettings:
+    activeTab = "settings"
+  action doRefresh:
+    let next = refreshTick + 1
+    refreshTick = next
+  action doPing:
+    let next = pingCount + 1
+    pingCount = next
+  action doTheme:
+    let next = !darkMode
+    darkMode = next
+  action doDensity:
+    let next = !compact
+    compact = next
+  action pickAll:
+    regionFilter = "All"
+  action pickWest:
+    regionFilter = "us-west-2"
+  action pickEast:
+    regionFilter = "us-east-1"
+  action pickEu:
+    regionFilter = "eu-central-1"
+  action pickAp:
+    regionFilter = "ap-northeast-1"
+  action setDefaultRegion(v: string):
+    defaultRegion = v
+  view:
+    column testId="app-root" background-color=(bg) width="100%" box-sizing="border-box" padding=16 gap=12:
+      text "PocketLaunch" color=(fg) font-size=24 font-weight=700:
+      row gap=8:
+        button testId="tab-overview" press=goOverview background-color=(activeTab == "overview" ? "#2563eb" : card) color=(activeTab == "overview" ? "#ffffff" : fg) border-radius=8 padding=10:
+          text "Overview" color=(activeTab == "overview" ? "#ffffff" : fg):
+        button testId="tab-activity" press=goActivity background-color=(activeTab == "activity" ? "#2563eb" : card) color=(activeTab == "activity" ? "#ffffff" : fg) border-radius=8 padding=10:
+          text "Activity" color=(activeTab == "activity" ? "#ffffff" : fg):
+        button testId="tab-settings" press=goSettings background-color=(activeTab == "settings" ? "#2563eb" : card) color=(activeTab == "settings" ? "#ffffff" : fg) border-radius=8 padding=10:
+          text "Settings" color=(activeTab == "settings" ? "#ffffff" : fg):
+      if activeTab == "overview":
+        column gap=10:
+          row gap=8:
+            column testId="kpi-operational" background-color=(card) border-radius=10 padding=12 gap=2:
+              text "Operational" color=(sub) font-size=12:
+              text `${status.summary.operational}` color=(fg) font-size=20 font-weight=700:
+            column testId="kpi-degraded" background-color=(card) border-radius=10 padding=12 gap=2:
+              text "Degraded" color=(sub) font-size=12:
+              text `${status.summary.degraded}` color=(fg) font-size=20 font-weight=700:
+            column testId="kpi-maintenance" background-color=(card) border-radius=10 padding=12 gap=2:
+              text "Maintenance" color=(sub) font-size=12:
+              text `${status.summary.maintenance}` color=(fg) font-size=20 font-weight=700:
+          row gap=8:
+            button testId="filter-region-all" press=pickAll background-color=(regionFilter == "All" ? "#2563eb" : card) color=(regionFilter == "All" ? "#ffffff" : fg) border-radius=16 padding=10:
+              text "All" color=(regionFilter == "All" ? "#ffffff" : fg):
+            button testId="filter-region-us-west-2" press=pickWest background-color=(regionFilter == "us-west-2" ? "#2563eb" : card) color=(regionFilter == "us-west-2" ? "#ffffff" : fg) border-radius=16 padding=10:
+              text "us-west-2" color=(regionFilter == "us-west-2" ? "#ffffff" : fg):
+            button testId="filter-region-us-east-1" press=pickEast background-color=(regionFilter == "us-east-1" ? "#2563eb" : card) color=(regionFilter == "us-east-1" ? "#ffffff" : fg) border-radius=16 padding=10:
+              text "us-east-1" color=(regionFilter == "us-east-1" ? "#ffffff" : fg):
+            button testId="filter-region-eu-central-1" press=pickEu background-color=(regionFilter == "eu-central-1" ? "#2563eb" : card) color=(regionFilter == "eu-central-1" ? "#ffffff" : fg) border-radius=16 padding=10:
+              text "eu-central-1" color=(regionFilter == "eu-central-1" ? "#ffffff" : fg):
+            button testId="filter-region-ap-northeast-1" press=pickAp background-color=(regionFilter == "ap-northeast-1" ? "#2563eb" : card) color=(regionFilter == "ap-northeast-1" ? "#ffffff" : fg) border-radius=16 padding=10:
+              text "ap-northeast-1" color=(regionFilter == "ap-northeast-1" ? "#ffffff" : fg):
+          row gap=8:
+            button testId="btn-refresh" press=doRefresh background-color="#2563eb" color="#ffffff" border-radius=8 padding=12:
+              text "Refresh" color="#ffffff":
+            text `${status.generatedAt}` color=(sub) font-size=12:
+          column testId="service-list" gap=8:
+            for svc in status.items key=svc.id:
+              if regionFilter == "All" || svc.region == regionFilter:
+                column background-color=(card) border-radius=10 padding=(rowPad) gap=4:
+                  text `${svc.service}` color=(fg) font-size=16 font-weight=600:
+                  row gap=6:
+                    text `${svc.region}` color=(sub) font-size=12:
+                    text `${svc.state}` background-color=(svc.state == "operational" ? "#dcfce7" : svc.state == "degraded" ? "#fef9c3" : "#fee2e2") color=(svc.state == "operational" ? "#166534" : svc.state == "degraded" ? "#854d0e" : "#991b1b") border-radius=10 padding=6 font-size=12:
+                  row gap=8:
+                    text `${svc.latencyMs} ms` color=(sub) font-size=13:
+                    text `${svc.uptimePct}%` color=(sub) font-size=13:
+                  text `${svc.updatedAt}` color=(sub) font-size=11:
+      elif activeTab == "activity":
+        column gap=10:
+          text "Activity" color=(fg) font-size=20 font-weight=700:
+          row gap=8:
+            button testId="btn-ping-check" press=doPing background-color="#2563eb" color="#ffffff" border-radius=8 padding=12:
+              text "Ping Check" color="#ffffff":
+            column testId="ping-count" background-color=(card) border-radius=10 padding=12:
+              text `${pingCount}` color=(fg) font-size=20 font-weight=700:
+          column background-color=(card) border-radius=10 padding=12 gap=6:
+            text "Interaction log" color=(fg) font-size=14 font-weight=600:
+            text `${logLines}` color=(sub) font-size=13:
+      else:
+        column gap=10:
+          text "Settings" color=(fg) font-size=20 font-weight=700:
+          row gap=8:
+            text "Theme" color=(fg) font-size=14:
+            button testId="toggle-theme" press=doTheme background-color=(card) color=(fg) border-radius=8 padding=12:
+              text (darkMode ? "Dark" : "Light") color=(fg):
+          row gap=8:
+            text "Density" color=(fg) font-size=14:
+            button testId="toggle-density" press=doDensity background-color=(card) color=(fg) border-radius=8 padding=12:
+              text (compact ? "Compact" : "Comfortable") color=(fg):
+          column gap=4:
+            text "Default region" color=(fg) font-size=14:
+            select value=defaultRegion input=setDefaultRegion aria-label="Default region" testId="select-default-region":
+              option "All" value="All":
+              option "us-west-2" value="us-west-2":
+              option "us-east-1" value="us-east-1":
+              option "eu-central-1" value="eu-central-1":
+              option "ap-northeast-1" value="ap-northeast-1":
+          column background-color=(card) border-radius=10 padding=12 gap=4:
+            text "About / Build Info" color=(fg) font-size=14 font-weight=600:
+            text `${status.seasonId}` testId="about-season" color=(fg) font-size=13:
+            text "http://127.0.0.1:4747" color=(sub) font-size=12:

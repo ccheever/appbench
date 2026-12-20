@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "valdi",
+  "displayName": "Valdi (Snap)",
+  "category": "emerging-direct-rival",
+  "admissionState": "candidate",
+  "pilotEligible": false,
+  "multiProcessAccountingRequired": false,
+  "upstreamRepoUrl": "https://github.com/Snapchat/Valdi",
+  "packageIdentity": "valdi",
+  "licenseAudit": {
+    "spdx": "PENDING_PHASE0_VERIFY",
+    "allowsBenchmarkPublication": null,
+    "allowsReceiptRedistribution": null,
+    "status": "pending",
+    "notes": "Confirm open-source repo license and CLI Release build during Phase 0."
+  },
+  "platforms": [
+    "ios",
+    "android",
+    "macos"
+  ],
+  "architecture": "TypeScript/TSX compiled directly to native platform views with C++ layout/core",
+  "pinnedRelease": {
+    "version": null,
+    "channel": "tagged-release",
+    "commitSha": null,
+    "verifiedAt": null
+  },
+  "starter": {
+    "path": null,
+    "plumbingOnlyAudited": false,
+    "buildCommands": {}
+  },
+  "docs": {
+    "sources": [
+      "https://github.com/Snapchat/Valdi"
+    ],
+    "skillPath": null
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "ShopExpo",
+    "slug": "shop-expo",
+    "version": "1.0.0",
+    "ios": {
+      "bundleIdentifier": "dev.appbench.shop.expo",
+      "supportsTablet": true,
+      "infoPlist": {
+        "CADisableMinimumFrameDurationOnPhone": true,
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true
+        }
+      }
+    }
+  }
+}

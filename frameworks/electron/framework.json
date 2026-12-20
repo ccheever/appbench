@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "electron",
+  "displayName": "Electron",
+  "category": "desktop-web-shell",
+  "admissionState": "tracked",
+  "pilotEligible": true,
+  "multiProcessAccountingRequired": true,
+  "upstreamRepoUrl": "https://github.com/electron/electron",
+  "packageIdentity": "electron",
+  "licenseAudit": {
+    "spdx": "MIT",
+    "allowsBenchmarkPublication": true,
+    "allowsReceiptRedistribution": true,
+    "status": "clear",
+    "notes": "Full process-tree memory & CPU aggregation mandatory (main + renderer + GPU + helpers)."
+  },
+  "platforms": [
+    "macos",
+    "windows",
+    "linux"
+  ],
+  "architecture": "Bundled Chromium + Node.js (multi-process); React + Vite starter baseline for Tiers 1-2",
+  "pinnedRelease": {
+    "version": "35.0.0",
+    "channel": "tagged-release",
+    "commitSha": null,
+    "verifiedAt": "2026-12-09"
+  },
+  "starter": {
+    "path": "frameworks/electron/starter",
+    "plumbingOnlyAudited": true,
+    "buildCommands": {
+      "macos": "bun run build:mac"
+    }
+  },
+  "docs": {
+    "sources": [
+      "https://www.electronjs.org/docs/latest"
+    ],
+    "skillPath": null
+  }
+}

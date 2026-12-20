@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "one-v3",
+  "displayName": "One Framework (One v3)",
+  "category": "emerging-direct-rival",
+  "admissionState": "tracked",
+  "pilotEligible": true,
+  "multiProcessAccountingRequired": false,
+  "upstreamRepoUrl": "https://onestack.dev",
+  "packageIdentity": "one",
+  "licenseAudit": {
+    "spdx": "PENDING_PHASE0_VERIFY",
+    "allowsBenchmarkPublication": null,
+    "allowsReceiptRedistribution": null,
+    "status": "pending",
+    "notes": "Verify One v3 CLI binary EULA & redistribution rules before moving to frozen public Season 1 run."
+  },
+  "platforms": [
+    "ios",
+    "android",
+    "macos",
+    "linux",
+    "web"
+  ],
+  "architecture": "Bun AOT + custom 58.8 KB main-thread React reconciler + C++20 HTML/CSS core + native controls",
+  "pinnedRelease": {
+    "version": "3.2.3",
+    "channel": "tagged-release",
+    "commitSha": null,
+    "verifiedAt": "2026-12-09"
+  },
+  "starter": {
+    "path": "frameworks/one-v3/starter",
+    "plumbingOnlyAudited": true,
+    "buildCommands": {
+      "web": "one build",
+      "macos": "one build --target macos",
+      "ios": "one build --target ios-simulator"
+    }
+  },
+  "docs": {
+    "sources": [
+      "https://onestack.dev/skill.md",
+      "https://onestack.dev/docs/runtime.md"
+    ],
+    "skillPath": null
+  }
+}

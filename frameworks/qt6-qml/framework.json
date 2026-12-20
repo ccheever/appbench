@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "qt6-qml",
+  "displayName": "Qt 6 (Qt Quick / QML)",
+  "category": "desktop-native-gpu",
+  "admissionState": "candidate",
+  "pilotEligible": false,
+  "multiProcessAccountingRequired": false,
+  "upstreamRepoUrl": "https://code.qt.io/cgit/qt/qtdeclarative.git/",
+  "packageIdentity": "qt6-qtdeclarative",
+  "licenseAudit": {
+    "spdx": "LGPL-3.0-only OR GPL-3.0-only OR Commercial",
+    "allowsBenchmarkPublication": null,
+    "allowsReceiptRedistribution": null,
+    "status": "pending",
+    "notes": "MUST verify LGPL-3.0 OSS distribution terms vs commercial EULA benchmark clauses before admitting to Tracked."
+  },
+  "platforms": [
+    "macos",
+    "windows",
+    "linux",
+    "ios",
+    "android"
+  ],
+  "architecture": "C++ + QML + RHI GPU scene graph",
+  "pinnedRelease": {
+    "version": null,
+    "channel": "tagged-release",
+    "commitSha": null,
+    "verifiedAt": null
+  },
+  "starter": {
+    "path": null,
+    "plumbingOnlyAudited": false,
+    "buildCommands": {}
+  },
+  "docs": {
+    "sources": [
+      "https://doc.qt.io/qt-6/qtquick-index.html"
+    ],
+    "skillPath": null
+  }
+}

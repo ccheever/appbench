@@ -1,0 +1,151 @@
+type Summary = { operational: number, degraded: number, maintenance: number, }
+type ServiceItem = { id: string, service: string, region: string, state: string, latencyMs: number, uptimePct: number, updatedAt: string, }
+type StatusPayload = { generatedAt: string, seasonId: string, summary: Summary, items: ServiceItem[], }
+
+source fetchStatus(nonce: string, tick: number) -> StatusPayload:
+  url "http://127.0.0.1:4747/api/v1/pocket/status"
+  header "X-AppBench-Run-Nonce" "{nonce}"
+
+routes nav:
+  home "/" render=build
+  notfound render=build
+
+component App:
+  state activeTab = "overview"
+  state regionFilter = "all"
+  state defaultRegion = "all" persist
+  state darkMode = false persist
+  state compact = false persist
+  state pingCount = 0
+  state refreshTick = 0
+  state activityLog = ""
+  derive rawNonce = searchParam(top(nav), "runNonce")
+  derive runNonce = rawNonce == "" ? "exact3-full" : rawNonce
+  derive bg = darkMode ? "#0f172a" : "#f8fafc"
+  derive card = darkMode ? "#1e293b" : "#ffffff"
+  derive ink = darkMode ? "#f1f5f9" : "#0f172a"
+  derive sub = darkMode ? "#cbd5e1" : "#475569"
+  resource status = fetchStatus(runNonce, refreshTick) as shape StatusPayload else empty()
+  action showOverview:
+    activeTab = "overview"
+    activityLog = `${activityLog} tab:overview;`
+  action showActivity:
+    activeTab = "activity"
+    activityLog = `${activityLog} tab:activity;`
+  action showSettings:
+    activeTab = "settings"
+    activityLog = `${activityLog} tab:settings;`
+  action filterAll:
+    regionFilter = "all"
+    activityLog = `${activityLog} filter:all;`
+  action filterWest:
+    regionFilter = "us-west-2"
+    activityLog = `${activityLog} filter:us-west-2;`
+  action filterEast:
+    regionFilter = "us-east-1"
+    activityLog = `${activityLog} filter:us-east-1;`
+  action filterEu:
+    regionFilter = "eu-central-1"
+    activityLog = `${activityLog} filter:eu-central-1;`
+  action filterAp:
+    regionFilter = "ap-northeast-1"
+    activityLog = `${activityLog} filter:ap-northeast-1;`
+  action doRefresh:
+    let next = refreshTick + 1
+    refreshTick = next
+    activityLog = `${activityLog} refresh:${next};`
+  action doPing:
+    let next = pingCount + 1
+    pingCount = next
+    activityLog = `${activityLog} ping:${next};`
+  action toggleTheme:
+    let next = !darkMode
+    darkMode = next
+    activityLog = `${activityLog} theme;`
+  action toggleDensity:
+    let next = !compact
+    compact = next
+    activityLog = `${activityLog} density;`
+  action pickRegion(v: string):
+    defaultRegion = v
+    regionFilter = v
+    activityLog = `${activityLog} region:${v};`
+  view:
+    column testId="app-root" background-color=(bg) width="100%" box-sizing="border-box" padding=16 gap=12 min-height="100vh":
+      text "PocketLaunch" font-size=24 font-weight="700" color=(ink)
+      row gap=8:
+        button testId="tab-overview" press=showOverview background-color=(activeTab == "overview" ? "#2563eb" : card) color=(activeTab == "overview" ? "#ffffff" : ink) padding=12 border-radius=8 min-width=44 min-height=44:
+          text "Overview" color=(activeTab == "overview" ? "#ffffff" : ink)
+        button testId="tab-activity" press=showActivity background-color=(activeTab == "activity" ? "#2563eb" : card) color=(activeTab == "activity" ? "#ffffff" : ink) padding=12 border-radius=8 min-width=44 min-height=44:
+          text "Activity" color=(activeTab == "activity" ? "#ffffff" : ink)
+        button testId="tab-settings" press=showSettings background-color=(activeTab == "settings" ? "#2563eb" : card) color=(activeTab == "settings" ? "#ffffff" : ink) padding=12 border-radius=8 min-width=44 min-height=44:
+          text "Settings" color=(activeTab == "settings" ? "#ffffff" : ink)
+      if activeTab == "overview":
+        column gap=8:
+          row gap=8:
+            column testId="kpi-operational" background-color=(card) padding=12 border-radius=10:
+              text "Operational" font-size=12 color=(sub)
+              text `${status.summary.operational}` font-size=22 font-weight="700" color=(ink)
+            column testId="kpi-degraded" background-color=(card) padding=12 border-radius=10:
+              text "Degraded" font-size=12 color=(sub)
+              text `${status.summary.degraded}` font-size=22 font-weight="700" color=(ink)
+            column testId="kpi-maintenance" background-color=(card) padding=12 border-radius=10:
+              text "Maintenance" font-size=12 color=(sub)
+              text `${status.summary.maintenance}` font-size=22 font-weight="700" color=(ink)
+          row gap=8:
+            button testId="filter-region-all" press=filterAll background-color=(regionFilter == "all" ? "#2563eb" : card) color=(regionFilter == "all" ? "#ffffff" : ink) padding=10 border-radius=16 min-width=44 min-height=44:
+              text "All" color=(regionFilter == "all" ? "#ffffff" : ink)
+            button testId="filter-region-us-west-2" press=filterWest background-color=(regionFilter == "us-west-2" ? "#2563eb" : card) color=(regionFilter == "us-west-2" ? "#ffffff" : ink) padding=10 border-radius=16 min-width=44 min-height=44:
+              text "us-west-2" color=(regionFilter == "us-west-2" ? "#ffffff" : ink)
+            button testId="filter-region-us-east-1" press=filterEast background-color=(card) color=(ink) padding=10 border-radius=16 min-width=44 min-height=44:
+              text "us-east-1" color=(ink)
+            button testId="filter-region-eu-central-1" press=filterEu background-color=(card) color=(ink) padding=10 border-radius=16 min-width=44 min-height=44:
+              text "eu-central-1" color=(ink)
+            button testId="filter-region-ap-northeast-1" press=filterAp background-color=(card) color=(ink) padding=10 border-radius=16 min-width=44 min-height=44:
+              text "ap-northeast-1" color=(ink)
+          button testId="btn-refresh" press=doRefresh background-color="#2563eb" color="#ffffff" padding=12 border-radius=8 min-width=44 min-height=44:
+            text "Refresh" color="#ffffff"
+          text "Loading status..." font-size=12 color=(sub)
+          text `${status.generatedAt}` font-size=12 color=(sub)
+          column testId="service-list" gap=8:
+            for item in status.items key=item.id:
+              if regionFilter == "all" || item.region == regionFilter:
+                column testId=`service-row-${item.id}` background-color=(card) padding=(compact ? 6 : 14) border-radius=10 gap=4:
+                  text `${item.service}` font-size=16 font-weight="600" color=(ink)
+                  text `${item.region}` font-size=12 color=(sub)
+                  text `${item.state}` font-size=12 color=(item.state == "operational" ? "#15803d" : item.state == "degraded" ? "#b45309" : "#6d28d9") background-color=(item.state == "operational" ? "#dcfce7" : item.state == "degraded" ? "#fef3c7" : "#ede9fe") padding=6 border-radius=6
+                  text `${item.latencyMs} ms` font-size=13 color=(ink)
+                  text `${item.uptimePct}%` font-size=13 color=(ink)
+                  text `${item.updatedAt}` font-size=11 color=(sub)
+      elif activeTab == "activity":
+        column gap=10:
+          text "Activity" font-size=20 font-weight="700" color=(ink)
+          button testId="btn-ping-check" press=doPing background-color="#2563eb" color="#ffffff" padding=12 border-radius=8 min-width=44 min-height=44:
+            text "Ping Check" color="#ffffff"
+          column testId="ping-count" background-color=(card) padding=12 border-radius=10:
+            text `${pingCount}` font-size=22 font-weight="700" color=(ink)
+          column background-color=(card) padding=12 border-radius=10 gap=4:
+            text "Interaction log" font-size=14 font-weight="600" color=(ink)
+            text `${activityLog}` font-size=12 color=(sub)
+      else:
+        column gap=10:
+          text "Settings" font-size=20 font-weight="700" color=(ink)
+          button testId="toggle-theme" press=toggleTheme background-color=(card) color=(ink) padding=12 border-radius=8 min-width=44 min-height=44:
+            text `${darkMode ? "Dark mode: on" : "Light mode: on"}` color=(ink)
+          button testId="toggle-density" press=toggleDensity background-color=(card) color=(ink) padding=12 border-radius=8 min-width=44 min-height=44:
+            text `${compact ? "Density: compact" : "Density: comfortable"}` color=(ink)
+          select value=defaultRegion select=pickRegion aria-label="Default region":
+            option "All" value="all"
+            option "us-west-2" value="us-west-2"
+            option "us-east-1" value="us-east-1"
+            option "eu-central-1" value="eu-central-1"
+            option "ap-northeast-1" value="ap-northeast-1"
+          column testId="select-default-region" background-color=(card) padding=12 border-radius=10 gap=4:
+            text "Default region" font-size=14 font-weight="600" color=(ink)
+            text `${defaultRegion}` font-size=13 color=(sub)
+          column background-color=(card) padding=12 border-radius=10 gap=4:
+            text "About / Build Info" font-size=14 font-weight="600" color=(ink)
+            column testId="about-season" gap=2:
+              text `${status.seasonId}` font-size=13 color=(ink)
+            text "http://127.0.0.1:4747" font-size=12 color=(sub)
+            text `${status.generatedAt}` font-size=12 color=(sub)

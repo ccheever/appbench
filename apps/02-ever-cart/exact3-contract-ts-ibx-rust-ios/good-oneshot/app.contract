@@ -1,0 +1,278 @@
+routes nav:
+  home "/" render=build
+  notfound render=build
+
+type Hero = { title: string, subtitle: string, imageUrl: string, svgUrl: string, }
+type Config = { seasonId: string, fixedClockIso: string, productCount: number, currency: string, taxRate: number, featuredCategory: string, discountCode: string, discountPct: number, categories: string[], heroBanner: Hero, }
+type Spec = { label: string, value: string, }
+type Product = { id: string, sku: string, title: string, brand: string, category: string, priceCents: number, rating: number, reviewCount: number, inStock: bool, badge: string?, summary: string, description: string, specs: Spec[], imageUrl: string, galleryUrls: string[], accentHex: string, }
+type ProductList = { total: number, offset: number, limit: number, hasMore: bool, items: Product[], }
+type Card = { id: string, title: string, brand: string, priceCents: number, priceLabel: string, ratingLabel: string, badge: string, hasBadge: bool, imageUrl: string, cardTestId: string, addTestId: string, }
+type GridRow = { key: string, cards: Card[], single: bool, }
+type Catalog = { rows: GridRow[], count: number, hasMore: bool, countLabel: string, }
+type Chip = { name: string, testId: string, active: bool, }
+type ChipList = { chips: Chip[], }
+type CartLine = { id: string, title: string, priceCents: number, qty: number, }
+type CartRow = { id: string, title: string, qty: number, qtyLabel: string, unitLabel: string, lineLabel: string, thumbUrl: string, decTestId: string, incTestId: string, removeTestId: string, }
+type CartSummary = { count: number, countLabel: string, subtotalLabel: string, discountLabel: string, discountTitle: string, taxLabel: string, totalLabel: string, rows: CartRow[], isEmpty: bool, promoApplied: bool, promoCode: string, promoMessage: string, hasPromoMessage: bool, }
+type Pdp = { title: string, brand: string, sku: string, priceLabel: string, ratingLabel: string, stockLabel: string, inStock: bool, description: string, specs: Spec[], imageUrl: string, thumb0: string, thumb1: string, thumb2: string, }
+type CheckoutItem = { productId: string, quantity: number, }
+type CheckoutReply = { orderId: string, acceptedAt: string, promoApplied: bool, subtotalCents: number, discountCents: number, taxCents: number, totalCents: number, }
+
+source fetchConfig(nonce: string) -> Config:
+  url "http://127.0.0.1:4747/api/v1/evercart/config"
+  header "X-AppBench-Run-Nonce" "{nonce}"
+
+source fetchProducts(nonce: string, offset: number, category: string, q: string, sort: string) -> ProductList:
+  url "http://127.0.0.1:4747/api/v1/evercart/products?offset={offset}&limit=40&category={category}&q={q}&sort={sort}"
+  header "X-AppBench-Run-Nonce" "{nonce}"
+
+source fetchProduct(nonce: string, id: string) -> Product:
+  url "http://127.0.0.1:4747/api/v1/evercart/products/{id}"
+  header "X-AppBench-Run-Nonce" "{nonce}"
+
+source postCheckout(nonce: string, items: CheckoutItem[], promoCode: string) -> CheckoutReply:
+  url "http://127.0.0.1:4747/api/v1/evercart/checkout"
+  method "POST"
+  header "X-AppBench-Run-Nonce" "{nonce}"
+  body json
+
+component App:
+  state q = ""
+  state sort = "featured"
+  state category = "All"
+  state pageCount = 1
+  state selectedId = ""
+  state selTitle = ""
+  state selBrand = ""
+  state selPrice = 0
+  state galleryIdx = 0
+  state qty = 1
+  state cart: CartLine[256] = []
+  state cartOpen = false
+  state promoInput = ""
+  state appliedCode = ""
+  state addedMessage = ""
+
+  derive rawNonce = searchParam(top(nav), "runNonce")
+  derive runNonce = rawNonce == "" ? "exact3-full" : rawNonce
+  derive bg = "light-dark(#f4f6fb, #0b1120)"
+  derive surface = "light-dark(#ffffff, #151e32)"
+  derive ink = "light-dark(#0f172a, #f1f5f9)"
+  derive muted = "light-dark(#475569, #94a3b8)"
+  derive line = "light-dark(#e2e8f0, #26324a)"
+  derive placeholder = "light-dark(#e8edf5, #1e293b)"
+  derive accent = "light-dark(#2563eb, #60a5fa)"
+  derive onAccent = "light-dark(#ffffff, #0b1120)"
+  derive good = "light-dark(#15803d, #4ade80)"
+  derive bad = "light-dark(#b91c1c, #f87171)"
+  derive badgeBg = "light-dark(#f59e0b, #fbbf24)"
+  derive badgeInk = "light-dark(#1c1917, #1c1917)"
+  derive okBg = "light-dark(#dcfce7, #14532d)"
+  derive okInk = "light-dark(#14532d, #dcfce7)"
+  derive heroInk = "light-dark(#ffffff, #ffffff)"
+  derive heroShade = "light-dark(rgba(2,6,23,0.6), rgba(2,6,23,0.7))"
+  derive scrim = "light-dark(rgba(2,6,23,0.5), rgba(0,0,0,0.65))"
+
+  resource config = fetchConfig(runNonce) as shape Config else empty()
+  resource p0 = fetchProducts(runNonce, 0, category, q, sort) as shape ProductList else empty()
+  resource p1 = fetchProducts(runNonce, 40, category, q, sort) as shape ProductList else empty() when pageCount > 1
+  resource p2 = fetchProducts(runNonce, 80, category, q, sort) as shape ProductList else empty() when pageCount > 2
+  resource p3 = fetchProducts(runNonce, 120, category, q, sort) as shape ProductList else empty() when pageCount > 3
+  resource p4 = fetchProducts(runNonce, 160, category, q, sort) as shape ProductList else empty() when pageCount > 4
+  resource p5 = fetchProducts(runNonce, 200, category, q, sort) as shape ProductList else empty() when pageCount > 5
+  resource p6 = fetchProducts(runNonce, 240, category, q, sort) as shape ProductList else empty() when pageCount > 6
+  resource p7 = fetchProducts(runNonce, 280, category, q, sort) as shape ProductList else empty() when pageCount > 7
+  resource p8 = fetchProducts(runNonce, 320, category, q, sort) as shape ProductList else empty() when pageCount > 8
+  resource p9 = fetchProducts(runNonce, 360, category, q, sort) as shape ProductList else empty() when pageCount > 9
+  resource p10 = fetchProducts(runNonce, 400, category, q, sort) as shape ProductList else empty() when pageCount > 10
+  resource p11 = fetchProducts(runNonce, 440, category, q, sort) as shape ProductList else empty() when pageCount > 11
+  resource p12 = fetchProducts(runNonce, 480, category, q, sort) as shape ProductList else empty() when pageCount > 12
+  resource catalog = decorateCatalog(runNonce, p0.total, pageCount, p0.items, p1.items, p2.items, p3.items, p4.items, p5.items, p6.items, p7.items, p8.items, p9.items, p10.items, p11.items, p12.items) as shape Catalog else empty()
+  resource chipBar = chipList(config.categories, category) as shape ChipList else empty()
+  resource summary = cartSummary(cart, appliedCode, config.discountCode, config.discountPct, config.taxRate, runNonce) as shape CartSummary else empty()
+  resource detail = fetchProduct(runNonce, selectedId) as shape Product else empty() when selectedId != ""
+  resource pdp = pdpView(detail, selectedId, selTitle, selBrand, selPrice, galleryIdx, runNonce) as shape Pdp else empty()
+  mutation checkout as shape CheckoutReply
+
+  action setQ(value: string):
+    q = value
+    pageCount = 1
+  action setSort(value: string):
+    sort = value
+    pageCount = 1
+  action pickCategory(name: string):
+    category = name
+    pageCount = 1
+  action loadMore:
+    let next = pageCount + 1
+    pageCount = next
+  action openProduct(c: Card):
+    selectedId = c.id
+    selTitle = c.title
+    selBrand = c.brand
+    selPrice = c.priceCents
+    galleryIdx = 0
+    qty = 1
+    addedMessage = ""
+  action closeProduct:
+    selectedId = ""
+  action selectThumb(i: number):
+    galleryIdx = i
+  action qtyDec:
+    let next = qty > 1 ? qty - 1 : 1
+    qty = next
+  action qtyInc:
+    let next = qty < 99 ? qty + 1 : 99
+    qty = next
+  action quickAdd(c: Card):
+    let found = cart.filter(l => l.id == c.id).length > 0
+    cart = found ? cart.map(l => l.id == c.id ? CartLine(id=l.id, title=l.title, priceCents=l.priceCents, qty=l.qty + 1) : l) : cart.concat([CartLine(id=c.id, title=c.title, priceCents=c.priceCents, qty=1)]).slice(0, 256)
+  action pdpAdd:
+    let found = cart.filter(l => l.id == selectedId).length > 0
+    cart = found ? cart.map(l => l.id == selectedId ? CartLine(id=l.id, title=l.title, priceCents=l.priceCents, qty=l.qty + qty) : l) : cart.concat([CartLine(id=selectedId, title=selTitle, priceCents=selPrice, qty=qty)]).slice(0, 256)
+    addedMessage = `Added ${qty} to cart`
+  action incLine(id: string):
+    cart = cart.map(l => l.id == id ? CartLine(id=l.id, title=l.title, priceCents=l.priceCents, qty=l.qty + 1) : l)
+  action decLine(id: string):
+    cart = cart.map(l => l.id == id ? CartLine(id=l.id, title=l.title, priceCents=l.priceCents, qty=l.qty - 1) : l).filter(l => l.qty > 0)
+  action removeLine(id: string):
+    cart = cart.filter(l => l.id != id)
+  action openCart:
+    cartOpen = true
+  action closeCart:
+    cartOpen = false
+  action setPromo(value: string):
+    promoInput = value
+  action applyPromo:
+    appliedCode = promoInput
+  action doCheckout:
+    send checkout = postCheckout(runNonce, cart.map(l => CheckoutItem(productId=l.id, quantity=l.qty)), summary.promoCode)
+
+  view:
+    column testId="app-root" position="relative" width="100%" height="100vh" overflow="hidden" background-color=bg color=ink:
+      column testId="screen-storefront" display=(selectedId == "" ? "flex" : "none") width="100%" height="100%" overflow-y="auto" box-sizing="border-box":
+        row gap=10 align-items="center" padding=12 width="100%" box-sizing="border-box" background-color=surface:
+          text "EverCart" font-size=22 font-weight=800 color=accent
+          input testId="input-search" value=q input=setQ placeholder="Search products" aria-label="Search products" flex=1 min-width=0 padding=10 border-radius=10 border="none" background-color=bg color=ink font-size=15
+          select testId="select-sort" value=sort change=setSort aria-label="Sort products" padding=10 border-radius=10 border="none" background-color=bg color=ink:
+            option "Featured" value="featured"
+            option "Price: Low→High" value="price-asc"
+            option "Price: High→Low" value="price-desc"
+            option "Rating" value="rating"
+          button testId="btn-open-cart" press=openCart aria-label="Open cart" padding="10px 14px" border-radius=10 border="none" background-color=accent color=onAccent cursor="pointer":
+            row gap=6 align-items="center":
+              text "🛒"
+              text summary.countLabel testId="cart-badge" font-weight=700 text-align="center"
+        column gap=16 padding=16 width="100%" max-width="75rem" margin="0 auto" box-sizing="border-box":
+          column testId="hero-banner" position="relative" width="100%" border-radius=18 overflow="hidden" background-color=placeholder:
+            image `http://127.0.0.1:4747${config.heroBanner.imageUrl}?size=512&nonce=${runNonce}` alt="Featured collection" width="100%" height=200 object-fit="cover"
+            column position="absolute" left=0 right=0 bottom=0 padding=16 gap=4 background-color=heroShade:
+              text config.heroBanner.title font-size=22 font-weight=800 color=heroInk
+              text config.heroBanner.subtitle font-size=14 color=heroInk
+          row gap=8 overflow-x="auto" width="100%" padding-bottom=4:
+            for chip in chipBar.chips key=chip.name:
+              button chip.name testId=chip.testId press=pickCategory(chip.name) padding="8px 16px" border-radius=999 border="none" white-space="nowrap" cursor="pointer" font-weight=600 background-color=(chip.active ? accent : surface) color=(chip.active ? onAccent : ink)
+          text catalog.countLabel font-size=13 color=muted
+          column testId="product-grid" gap=12 width="100%":
+            for gr in catalog.rows key=gr.key:
+              row gap=12 width="100%" align-items="stretch":
+                for c in gr.cards key=c.id:
+                  column testId=c.cardTestId flex=1 min-width=0 background-color=surface border-radius=14 overflow="hidden":
+                    button press=openProduct(c) aria-label=`Open ${c.title}` padding=0 border="none" background-color=surface color=ink text-align="left" width="100%" cursor="pointer":
+                      column width="100%":
+                        column position="relative" width="100%" aspect-ratio="1 / 1" background-color=placeholder:
+                          image c.imageUrl alt=c.title width="100%" height="100%" object-fit="cover"
+                          if c.hasBadge:
+                            text c.badge position="absolute" top=8 left=8 padding="3px 8px" border-radius=999 font-size=11 font-weight=700 background-color=badgeBg color=badgeInk
+                        column gap=4 padding="10px 10px 4px 10px":
+                          text c.brand font-size=11 text-transform="uppercase" color=muted font-weight=600
+                          text c.title font-size=14 font-weight=600 overflow="hidden"
+                          text c.ratingLabel font-size=12 color=muted
+                    row align-items="center" justify-content="space-between" gap=6 padding="4px 10px 10px 10px":
+                      text c.priceLabel font-size=16 font-weight=800
+                      button "Add" testId=c.addTestId press=quickAdd(c) aria-label=`Add ${c.title} to cart` padding="6px 12px" border-radius=8 border="none" background-color=accent color=onAccent font-weight=700 cursor="pointer"
+                if gr.single:
+                  column flex=1 min-width=0
+          if catalog.hasMore:
+            button "Load more" testId="btn-load-more" press=loadMore padding=12 border-radius=10 border="none" background-color=surface color=ink cursor="pointer"
+      if selectedId != "":
+        column testId="screen-pdp" width="100%" height="100%" overflow-y="auto" padding=16 gap=14 box-sizing="border-box":
+          button "← Back" testId="btn-pdp-back" press=closeProduct aria-label="Back to storefront" align-self="flex-start" padding="8px 14px" border-radius=10 border="none" background-color=surface color=ink cursor="pointer"
+          column width="100%" aspect-ratio="1 / 1" border-radius=18 overflow="hidden" background-color=placeholder:
+            image pdp.imageUrl alt=pdp.title width="100%" height="100%" object-fit="cover"
+          row gap=10 justify-content="center":
+            button testId="pdp-thumb-0" press=selectThumb(0) aria-label="Main view" padding=3 width="4.5rem" height="4.5rem" border-radius=12 border="none" overflow="hidden" cursor="pointer" background-color=(galleryIdx == 0 ? accent : line):
+              image pdp.thumb0 alt="Main view" width="100%" height="100%" border-radius=9 object-fit="cover"
+            button testId="pdp-thumb-1" press=selectThumb(1) aria-label="Angle 2" padding=3 width="4.5rem" height="4.5rem" border-radius=12 border="none" overflow="hidden" cursor="pointer" background-color=(galleryIdx == 1 ? accent : line):
+              image pdp.thumb1 alt="Angle 2" width="100%" height="100%" border-radius=9 object-fit="cover"
+            button testId="pdp-thumb-2" press=selectThumb(2) aria-label="Angle 3" padding=3 width="4.5rem" height="4.5rem" border-radius=12 border="none" overflow="hidden" cursor="pointer" background-color=(galleryIdx == 2 ? accent : line):
+              image pdp.thumb2 alt="Angle 3" width="100%" height="100%" border-radius=9 object-fit="cover"
+          text pdp.brand font-size=12 text-transform="uppercase" color=muted font-weight=600
+          text pdp.title font-size=24 font-weight=800
+          text pdp.sku font-size=13 color=muted
+          row gap=12 align-items="center":
+            text pdp.priceLabel font-size=24 font-weight=800 color=accent
+            text pdp.ratingLabel font-size=13 color=muted
+          text pdp.stockLabel font-size=13 font-weight=700 color=(pdp.inStock ? good : bad)
+          text pdp.description font-size=15 line-height=1.5 color=muted
+          column gap=1 border-radius=12 overflow="hidden" background-color=line:
+            for s in pdp.specs key=s.label:
+              row justify-content="space-between" padding="10px 12px" background-color=surface:
+                text s.label font-size=13 color=muted
+                text s.value font-size=13 font-weight=600
+          row gap=12 align-items="center":
+            button "−" testId="pdp-qty-dec" press=qtyDec aria-label="Decrease quantity" padding="8px 14px" border-radius=10 border="none" background-color=surface color=ink cursor="pointer"
+            text `${qty}` testId="pdp-qty-value" font-size=18 font-weight=700 text-align="center"
+            button "+" testId="pdp-qty-inc" press=qtyInc aria-label="Increase quantity" padding="8px 14px" border-radius=10 border="none" background-color=surface color=ink cursor="pointer"
+            button "Add to Cart" testId="btn-pdp-add-cart" press=pdpAdd flex=1 padding=14 border-radius=12 border="none" background-color=accent color=onAccent font-size=16 font-weight=700 cursor="pointer"
+          if addedMessage != "":
+            text addedMessage font-size=13 color=good font-weight=600
+      if cartOpen:
+        column position="absolute" top=0 left=0 right=0 bottom=0 z-index=20 background-color=scrim align-items="flex-end":
+          column testId="drawer-cart" aria-label="Cart" width="100%" max-width="27.5rem" height="100%" overflow-y="auto" padding=16 gap=12 box-sizing="border-box" background-color=surface color=ink:
+            row justify-content="space-between" align-items="center":
+              text "Your Cart" font-size=20 font-weight=800
+              button "✕" testId="btn-close-cart" press=closeCart aria-label="Close cart" padding="6px 12px" border-radius=999 border="none" background-color=bg color=ink cursor="pointer"
+            if summary.isEmpty:
+              text "Your cart is empty." color=muted
+            for r in summary.rows key=r.id:
+              row gap=10 align-items="center" padding=10 border-radius=12 background-color=bg:
+                image r.thumbUrl alt=r.title width="3.5rem" height="3.5rem" border-radius=8 object-fit="cover"
+                column flex=1 gap=2 min-width=0:
+                  text r.title font-size=14 font-weight=600
+                  text r.unitLabel font-size=12 color=muted
+                row gap=6 align-items="center":
+                  button "−" testId=r.decTestId press=decLine(r.id) aria-label="Decrease" padding="4px 10px" border-radius=8 border="none" background-color=surface color=ink cursor="pointer"
+                  text r.qtyLabel text-align="center" font-weight=700
+                  button "+" testId=r.incTestId press=incLine(r.id) aria-label="Increase" padding="4px 10px" border-radius=8 border="none" background-color=surface color=ink cursor="pointer"
+                column align-items="flex-end" gap=2:
+                  text r.lineLabel font-size=14 font-weight=700
+                  button "Remove" testId=r.removeTestId press=removeLine(r.id) border="none" background-color=bg color=bad font-size=12 cursor="pointer"
+            row gap=8:
+              input testId="input-promo" value=promoInput input=setPromo placeholder="Promo code" aria-label="Promo code" flex=1 min-width=0 padding=10 border-radius=10 border="none" background-color=bg color=ink
+              button "Apply" testId="btn-apply-promo" press=applyPromo padding="10px 16px" border-radius=10 border="none" background-color=ink color=surface font-weight=700 cursor="pointer"
+            if summary.hasPromoMessage:
+              text summary.promoMessage font-size=13 font-weight=600 color=(summary.promoApplied ? good : bad)
+            column gap=6 padding=12 border-radius=12 background-color=bg:
+              row justify-content="space-between":
+                text "Subtotal" color=muted
+                text summary.subtotalLabel
+              if summary.promoApplied:
+                row justify-content="space-between":
+                  text summary.discountTitle color=good
+                  text summary.discountLabel color=good
+              row justify-content="space-between":
+                text "Tax" color=muted
+                text summary.taxLabel
+              row justify-content="space-between" padding-top=6:
+                text "Total" font-weight=800
+                text summary.totalLabel testId="cart-total" font-weight=800 font-size=18
+            button "Checkout" testId="btn-checkout" press=doCheckout padding=14 border-radius=12 border="none" background-color=accent color=onAccent font-size=16 font-weight=700 cursor="pointer"
+            match checkout:
+              case some(reply):
+                column gap=4 padding=12 border-radius=12 background-color=okBg color=okInk:
+                  text "Order confirmed!" font-weight=800
+                  text reply.orderId testId="order-confirmation-id" font-weight=700
+              case none:
+                text "" display="none"

@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "react-native-expo",
+  "displayName": "React Native / Expo (New Arch + Hermes)",
+  "category": "cross-platform-established",
+  "admissionState": "tracked",
+  "pilotEligible": true,
+  "multiProcessAccountingRequired": false,
+  "upstreamRepoUrl": "https://github.com/expo/expo",
+  "packageIdentity": "expo",
+  "licenseAudit": {
+    "spdx": "MIT",
+    "allowsBenchmarkPublication": true,
+    "allowsReceiptRedistribution": true,
+    "status": "clear",
+    "notes": "New Architecture + Hermes enabled."
+  },
+  "platforms": [
+    "ios",
+    "android",
+    "web"
+  ],
+  "architecture": "Fabric + JSI + Yoga + Hermes + native platform views",
+  "pinnedRelease": {
+    "version": "58.1.2 (RN 0.88.2 / rnw 0.21.4)",
+    "channel": "tagged-release",
+    "commitSha": null,
+    "verifiedAt": "2026-12-10"
+  },
+  "starter": {
+    "path": "frameworks/react-native-expo/starter",
+    "plumbingOnlyAudited": false,
+    "buildCommands": {
+      "ios": "bunx expo prebuild --platform ios && xcodebuild -configuration Release build",
+      "web": "bunx expo export --platform web"
+    }
+  },
+  "docs": {
+    "sources": [
+      "https://docs.expo.dev",
+      "https://reactnative.dev/docs"
+    ],
+    "skillPath": null
+  }
+}

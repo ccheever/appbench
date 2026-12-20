@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://appbench.dev/schemas/run-receipt.schema.json",
+  "title": "AppBench Run Receipt",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "runId",
+    "seasonId",
+    "cadence",
+    "environmentKind",
+    "timestampUtc",
+    "appId",
+    "frameworkId",
+    "frameworkVersion",
+    "platform",
+    "hardwareClass",
+    "tier",
+    "cacheKey",
+    "qualification",
+    "correctness",
+    "metrics"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "runId": { "type": "string" },
+    "seasonId": { "type": "string" },
+    "cadence": { "type": "string", "enum": ["weekly-public", "dev-diagnostic"] },
+    "environmentKind": {
+      "type": "string",
+      "enum": ["physical-hardware", "dev-diagnostic-simulator"]
+    },
+    "timestampUtc": { "type": "string" },
+    "appId": { "type": "string" },
+    "frameworkId": { "type": "string" },
+    "frameworkVersion": { "type": "string" },
+    "platform": { "type": "string", "enum": ["ios", "android", "macos", "windows", "linux", "web"] },
+    "hardwareClass": { "type": "string" },
+    "deviceMetadata": {
+      "type": "object",
+      "properties": {
+        "sku": { "type": "string" },
+        "osBuild": { "type": "string" },
+        "verifiedRefreshHz": { "type": "number" },
+        "thermalStateAtStart": { "type": "string" }
+      }
+    },
+    "tier": {
+      "type": "string",
+      "enum": ["cheap-oneshot", "good-oneshot", "good-optimized", "maintainer-ref", "community-ref"]
+    },
+    "cacheKey": { "type": "string" },
+    "cacheHit": { "type": "boolean" },
+    "qualification": {
+      "type": "string",
+      "enum": ["QUALIFIED", "PARTIAL", "FAILED", "DNF", "UNSUPPORTED", "LICENSE_BLOCKED", "STALE", "NO_SUBMISSION"]
+    },
+    "correctness": {
+      "type": "object",
+      "required": ["totalPct", "layerAPct", "layerBPct", "p0Passed", "p0Total"],
+      "properties": {
+        "totalPct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "layerAPct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "layerBPct": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+        "judgeSplitPts": { "type": ["number", "null"] },
+        "humanAdjudicated": { "type": "boolean" },
+        "p0Passed": { "type": "integer", "minimum": 0 },
+        "p0Total": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "authoring": {
+      "type": "object",
+      "properties": {
+        "modelSnapshotId": { "type": ["string", "null"] },
+        "loc": { "type": "integer" },
+        "sharedCodePct": { "type": "number" },
+        "turns": { "type": "integer" },
+        "tokensTotal": { "type": "integer" },
+        "costUsd": { "type": "number" },
+        "wallClockSec": { "type": "number" }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "startup": { "type": "object" },
+        "binarySize": { "type": "object" },
+        "network": { "type": "object" },
+        "assets": { "type": "object" },
+        "scrollAndResize": { "type": "object" },
+        "cpuAndEnergy": { "type": "object" },
+        "memory": { "type": "object" }
+      }
+    }
+  }
+}

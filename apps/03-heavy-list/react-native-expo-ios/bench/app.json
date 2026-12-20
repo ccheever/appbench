@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "HeavyListExpo",
+    "slug": "heavylist-expo",
+    "version": "1.0.0",
+    "ios": {
+      "bundleIdentifier": "dev.appbench.heavylist.expo",
+      "supportsTablet": true,
+      "infoPlist": {
+        "CADisableMinimumFrameDurationOnPhone": true
+      }
+    }
+  }
+}

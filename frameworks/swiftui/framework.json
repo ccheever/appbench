@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "swiftui",
+  "displayName": "SwiftUI",
+  "category": "native-baseline",
+  "admissionState": "tracked",
+  "pilotEligible": true,
+  "multiProcessAccountingRequired": false,
+  "upstreamRepoUrl": "https://developer.apple.com/documentation/swiftui",
+  "packageIdentity": "apple-sdk-swiftui",
+  "licenseAudit": {
+    "spdx": "Apple-SDK",
+    "allowsBenchmarkPublication": true,
+    "allowsReceiptRedistribution": true,
+    "status": "clear",
+    "notes": "Standard Apple SDK release build."
+  },
+  "platforms": [
+    "ios",
+    "macos"
+  ],
+  "architecture": "Apple declarative SwiftUI over CoreAnimation / UIKit / AppKit",
+  "pinnedRelease": {
+    "version": "Xcode-27.2",
+    "channel": "os-sdk",
+    "commitSha": null,
+    "verifiedAt": "2026-12-09"
+  },
+  "starter": {
+    "path": "frameworks/swiftui/starter",
+    "plumbingOnlyAudited": false,
+    "buildCommands": {
+      "ios": "xcodegen generate && xcodebuild -scheme AppBenchSwiftUI-iOS -configuration Release build",
+      "macos": "xcodegen generate && xcodebuild -scheme AppBenchSwiftUI-macOS -configuration Release build"
+    }
+  },
+  "docs": {
+    "sources": [
+      "https://developer.apple.com/documentation/swiftui"
+    ],
+    "skillPath": null
+  }
+}

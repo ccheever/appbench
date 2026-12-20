@@ -1,0 +1,92 @@
+{
+  "$schema": "../../schemas/rubric.schema.json",
+  "appId": "01-pocket-launch",
+  "specVersion": "1.0.0",
+  "wave": 1,
+  "layerAWeight": 0.6,
+  "layerBWeight": 0.4,
+  "testIds": [
+    { "id": "app-root", "role": "container", "description": "Root shell container", "required": true },
+    { "id": "tab-overview", "role": "tab", "description": "Overview tab button", "required": true },
+    { "id": "tab-activity", "role": "tab", "description": "Activity tab button", "required": true },
+    { "id": "tab-settings", "role": "tab", "description": "Settings tab button", "required": true },
+    { "id": "kpi-operational", "role": "text", "description": "Operational count KPI", "required": true },
+    { "id": "kpi-degraded", "role": "text", "description": "Degraded count KPI", "required": true },
+    { "id": "kpi-maintenance", "role": "text", "description": "Maintenance count KPI", "required": true },
+    { "id": "filter-region-all", "role": "button", "description": "All regions chip", "required": true },
+    { "id": "filter-region-us-west-2", "role": "button", "description": "us-west-2 filter chip", "required": true },
+    { "id": "service-list", "role": "list", "description": "Service status list", "required": true },
+    { "id": "btn-refresh", "role": "button", "description": "Manual refresh button", "required": true },
+    { "id": "btn-ping-check", "role": "button", "description": "Interactive ping check probe", "required": true },
+    { "id": "ping-count", "role": "text", "description": "Ping check integer counter", "required": true },
+    { "id": "toggle-theme", "role": "switch", "description": "Light/Dark theme toggle", "required": true },
+    { "id": "toggle-density", "role": "switch", "description": "Row density toggle", "required": true },
+    { "id": "about-season", "role": "text", "description": "Season ID from server", "required": true }
+  ],
+  "criteria": [
+    {
+      "id": "PL-A01",
+      "layer": "A",
+      "priority": "P0",
+      "points": 15,
+      "description": "Cold launch succeeds with zero crashes and app-root mounts cleanly.",
+      "verificationHint": "Process exit code clean; app-root queryable."
+    },
+    {
+      "id": "PL-A02",
+      "layer": "A",
+      "priority": "P0",
+      "points": 15,
+      "description": "Fetches GET /api/v1/pocket/status with X-AppBench-Run-Nonce and renders exact KPI counts.",
+      "verificationHint": "Verify audit log contains /api/v1/pocket/status and kpi-* text matches payload."
+    },
+    {
+      "id": "PL-A03",
+      "layer": "A",
+      "priority": "P0",
+      "points": 10,
+      "description": "Region filter chips accurately filter service-list rows and restore full count on All.",
+      "verificationHint": "Tap filter-region-us-west-2 then filter-region-all; assert row count."
+    },
+    {
+      "id": "PL-A04",
+      "layer": "A",
+      "priority": "P0",
+      "points": 10,
+      "description": "Activity tab Ping Check increments ping-count immediately on real input.",
+      "verificationHint": "Navigate to tab-activity, tap btn-ping-check twice, verify ping-count == 2."
+    },
+    {
+      "id": "PL-A05",
+      "layer": "A",
+      "priority": "P0",
+      "points": 10,
+      "description": "Theme toggle switches Light/Dark mode and persists across full process restart.",
+      "verificationHint": "Toggle toggle-theme, terminate app, relaunch, assert dark theme state persisted."
+    },
+    {
+      "id": "PL-B01",
+      "layer": "B",
+      "priority": "P1",
+      "points": 15,
+      "description": "Visual polish, clean KPI/card hierarchy, zero clipping or overflow at 100% and 150% text scale.",
+      "verificationHint": "Inspect Overview & Settings screenshots in light and dark modes."
+    },
+    {
+      "id": "PL-B02",
+      "layer": "B",
+      "priority": "P1",
+      "points": 15,
+      "description": "Dark mode contrast and status pill legibility meet WCAG AA across all three tabs.",
+      "verificationHint": "Check dark-mode screenshots across Overview, Activity, Settings."
+    },
+    {
+      "id": "PL-B03",
+      "layer": "B",
+      "priority": "P1",
+      "points": 10,
+      "description": "Anti-shortcut audit: density toggle visibly adjusts row spacing, About displays live seasonId, no blank placeholders.",
+      "verificationHint": "Compare comfortable vs compact screenshots and verify about-season text."
+    }
+  ]
+}

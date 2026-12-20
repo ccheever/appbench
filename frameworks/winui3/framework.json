@@ -1,0 +1,39 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "winui3",
+  "displayName": "WinUI 3 / Windows App SDK",
+  "category": "native-baseline",
+  "admissionState": "candidate",
+  "pilotEligible": false,
+  "multiProcessAccountingRequired": false,
+  "upstreamRepoUrl": "https://github.com/microsoft/microsoft-ui-xaml",
+  "packageIdentity": "Microsoft.WindowsAppSDK",
+  "licenseAudit": {
+    "spdx": "MIT",
+    "allowsBenchmarkPublication": true,
+    "allowsReceiptRedistribution": true,
+    "status": "clear",
+    "notes": "Phase 4 Windows track."
+  },
+  "platforms": [
+    "windows"
+  ],
+  "architecture": "Windows Composition + WinUI 3 XAML + DirectWrite",
+  "pinnedRelease": {
+    "version": null,
+    "channel": "tagged-release",
+    "commitSha": null,
+    "verifiedAt": null
+  },
+  "starter": {
+    "path": null,
+    "plumbingOnlyAudited": false,
+    "buildCommands": {}
+  },
+  "docs": {
+    "sources": [
+      "https://learn.microsoft.com/en-us/windows/apps/winui/winui3/"
+    ],
+    "skillPath": null
+  }
+}

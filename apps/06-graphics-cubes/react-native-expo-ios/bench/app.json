@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "CubesExpo",
+    "slug": "cubes-expo",
+    "version": "1.0.0",
+    "ios": {
+      "bundleIdentifier": "dev.appbench.cubes.expo",
+      "supportsTablet": true,
+      "infoPlist": {
+        "CADisableMinimumFrameDurationOnPhone": true
+      }
+    }
+  }
+}

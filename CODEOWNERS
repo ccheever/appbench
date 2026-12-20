@@ -1,0 +1,18 @@
+# AppBench CODEOWNERS
+# Opt-in framework maintainers may request ownership of their framework manifest
+# and maintainer-ref directory via PR.
+
+# Core methodology, harnesses, and frozen specs
+*                                      @ccheever
+/METHODOLOGY.md                        @ccheever
+/specs/                                @ccheever
+/fixture-server/                       @ccheever
+/harnesses/                            @ccheever
+
+# Per-framework maintainer ownership slots (populated as maintainers opt in)
+# /frameworks/flutter/                 @<flutter-maintainer>
+# /apps/*/flutter/maintainer-ref/      @<flutter-maintainer>
+# /frameworks/one-v3/                  @<one-maintainer>
+# /apps/*/one-v3/maintainer-ref/       @<one-maintainer>
+# /frameworks/react-native-expo/       @<expo-maintainer>
+# /apps/*/react-native-expo/maintainer-ref/ @<expo-maintainer>

@@ -1,0 +1,24 @@
+// 3D Rotating Cubes Benchmark (06-graphics-cubes) — Exact3 Metal World + Contract HUD.
+type CubesHud = {
+  count: number,
+}
+
+component CubesApp:
+  resource hud = exactSurface("world") as shape CubesHud
+
+  action setCount(cmd: string):
+    postMessage(cmd, "world")
+
+  view:
+    main viewport-fit="cover" width="100%" height="100%" position="relative":
+      canvas surface=world() width="100%" height="100%" position="relative" testId="cubes-canvas":
+        row position="absolute" top=12 left=12 right=12 height=44 padding-left=12 padding-right=12 background-color="#141418D9" border-radius=10 align-items="center" gap=6 pointer-events="auto":
+          text `Exact3 Metal · ${hud.count}` font-size=13 font-weight=700 color="#FFFFFF" width=155
+          button press=setCount("set:1000") flex=1 height=30 background-color="#383842" border-radius=6 align-items="center" justify-content="center":
+            text "1k" font-size=12 font-weight=600 color="#FFFFFF"
+          button press=setCount("set:5000") flex=1 height=30 background-color="#383842" border-radius=6 align-items="center" justify-content="center":
+            text "5k" font-size=12 font-weight=600 color="#FFFFFF"
+          button press=setCount("set:25000") flex=1 height=30 background-color="#383842" border-radius=6 align-items="center" justify-content="center":
+            text "25k" font-size=12 font-weight=600 color="#FFFFFF"
+          button press=setCount("set:50000") flex=1 height=30 background-color="#383842" border-radius=6 align-items="center" justify-content="center":
+            text "50k" font-size=12 font-weight=600 color="#FFFFFF"

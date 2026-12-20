@@ -1,0 +1,40 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "nitroui",
+  "displayName": "Nitro UI",
+  "category": "emerging-direct-rival",
+  "admissionState": "tracked",
+  "pilotEligible": true,
+  "multiProcessAccountingRequired": false,
+  "upstreamRepoUrl": "https://github.com/margelo/nitro-ui",
+  "packageIdentity": "nitro-ui-core@0.5.0",
+  "licenseAudit": {
+    "spdx": "MIT",
+    "allowsBenchmarkPublication": true,
+    "allowsReceiptRedistribution": true,
+    "status": "clear",
+    "notes": "Verified npm packages nitro-ui-core/renderer/navigation/glass/cli 0.5.0 + React 19.3.0 + Static Hermes + Starlight layout."
+  },
+  "platforms": [
+    "ios",
+    "android"
+  ],
+  "architecture": "React 19 + Nitro UI C++/JSI native renderer + Static Hermes + Starlight (nitro-ui 0.5.0)",
+  "pinnedRelease": {
+    "version": "0.5.0",
+    "channel": "tagged-release",
+    "commitSha": null,
+    "verifiedAt": "2026-12-10"
+  },
+  "starter": {
+    "path": "frameworks/nitroui/starter",
+    "plumbingOnlyAudited": true,
+    "buildCommands": {
+      "ios": "bun run ios --build-only --release"
+    }
+  },
+  "docs": {
+    "sources": [],
+    "skillPath": null
+  }
+}

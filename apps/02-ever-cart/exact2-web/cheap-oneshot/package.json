@@ -1,0 +1,9 @@
+{
+  "name": "appbench-exact2",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun exact.mjs web",
+    "build": "bun exact.mjs web-build --out dist"
+  }
+}

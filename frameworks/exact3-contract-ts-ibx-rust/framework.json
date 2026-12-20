@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "exact3-contract-ts-ibx-rust",
+  "displayName": "Exact3 Full Stack (Contract + TS + .ibx.ts + Rust)",
+  "category": "exact3",
+  "admissionState": "tracked",
+  "pilotEligible": true,
+  "multiProcessAccountingRequired": false,
+  "upstreamRepoUrl": "https://github.com/expo/exact3",
+  "packageIdentity": "exact3-full-stack",
+  "licenseAudit": {
+    "spdx": "MIT",
+    "allowsBenchmarkPublication": true,
+    "allowsReceiptRedistribution": true,
+    "status": "clear",
+    "notes": "Full three-language Exact3 ladder (Contract Slate v1 -> TypeScript on browser ESM / ibex3 .ibc bytecode carrier -> Rust engine) from expo/exact3 HEAD (LLP 1208, PRs #325/#326)."
+  },
+  "platforms": [
+    "ios",
+    "android",
+    "macos",
+    "windows",
+    "web"
+  ],
+  "architecture": "Contract Slate v1 UI + TypeScript on ESM / ibex3 (.ibc bytecode carrier) + Rust engine/store + real UIKit / real DOM",
+  "pinnedRelease": {
+    "version": "exact3-full (expo/exact3@dcfd03c5)",
+    "channel": "pinned-commit",
+    "commitSha": "dcfd03c5d",
+    "verifiedAt": "2026-12-11"
+  },
+  "starter": {
+    "path": "frameworks/exact3-contract-ts-ibx-rust/starter",
+    "plumbingOnlyAudited": true,
+    "buildCommands": {
+      "web": "exact --static-web build . --out dist",
+      "ios": "contract build app.contract -o app.plan --target ios (emits app.ibc via exact-ts-build) && exact-apple-tool build simulator --app app.contract"
+    }
+  },
+  "docs": {
+    "sources": [
+      "llp/1208-ibex3-and-the-three-language-data-layer.rfc.md",
+      "js/AUTHORING.md",
+      "contract/cli/src/vocab/card.md"
+    ],
+    "skillPath": null
+  },
+  "notes": "Measured from expo/exact3@6de1dc0c0 with static-web pure app.ts browser ESM (#326) and Apple ibex-carrier .ibc linking (#325)."
+}

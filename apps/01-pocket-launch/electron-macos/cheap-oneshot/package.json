@@ -1,0 +1,23 @@
+{
+  "name": "appbench-electron-starter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Release-plumbing-only Electron + React + Vite starter for AppBench (METHODOLOGY.md §3)",
+  "main": "electron/main.mjs",
+  "scripts": {
+    "dev": "vite",
+    "build:renderer": "vite build",
+    "build:mac": "vite build && electron-builder --mac --dir"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0",
+    "typescript": "^5.8.0",
+    "vite": "^6.2.0"
+  }
+}

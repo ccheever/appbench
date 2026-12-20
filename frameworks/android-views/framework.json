@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "android-views",
+  "displayName": "Android Views (Kotlin + RecyclerView)",
+  "category": "native-baseline",
+  "admissionState": "tracked",
+  "pilotEligible": true,
+  "multiProcessAccountingRequired": false,
+  "upstreamRepoUrl": "https://developer.android.com/develop/ui/views",
+  "packageIdentity": "androidx-views-kotlin",
+  "licenseAudit": {
+    "spdx": "Apache-2.0",
+    "allowsBenchmarkPublication": true,
+    "allowsReceiptRedistribution": true,
+    "status": "clear",
+    "notes": "Android floor pilot baseline."
+  },
+  "platforms": [
+    "android"
+  ],
+  "architecture": "Native Android View hierarchy + XML/ViewBinding + RecyclerView",
+  "pinnedRelease": {
+    "version": "PENDING_PHASE0_PIN",
+    "channel": "os-sdk",
+    "commitSha": null,
+    "verifiedAt": null
+  },
+  "starter": {
+    "path": "frameworks/android-views/starter",
+    "plumbingOnlyAudited": false,
+    "buildCommands": {
+      "android": "./gradlew :app:bundleRelease :app:assembleRelease"
+    }
+  },
+  "docs": {
+    "sources": [
+      "https://developer.android.com/develop/ui/views"
+    ],
+    "skillPath": null
+  }
+}

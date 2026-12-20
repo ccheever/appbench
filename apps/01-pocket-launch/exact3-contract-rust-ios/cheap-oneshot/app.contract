@@ -1,0 +1,166 @@
+routes nav:
+  home "/" render=build
+  notfound render=build
+
+type StatusItem = {
+  id: string,
+  service: string,
+  region: string,
+  state: string,
+  latencyMs: number,
+  uptimePct: number,
+  updatedAt: string,
+}
+
+type StatusSummary = {
+  operational: number,
+  degraded: number,
+  maintenance: number,
+}
+
+type StatusPayload = {
+  generatedAt: string,
+  seasonId: string,
+  summary: StatusSummary,
+  items: StatusItem[],
+}
+
+source fetchStatus(nonce: string, tick: number) -> StatusPayload:
+  url "http://127.0.0.1:4747/api/v1/pocket/status?refresh={tick}"
+  header "X-AppBench-Run-Nonce" "{nonce}"
+
+component App:
+  derive rawNonce = searchParam(top(nav), "runNonce")
+  derive runNonce = rawNonce == "" ? "exact3-native" : rawNonce
+  resource status = fetchStatus(runNonce, refreshTick) as shape StatusPayload else empty()
+  state tab = "overview"
+  state defaultRegion = "All" persist
+  state darkMode = false persist
+  state compact = false
+  state pingCount = 0
+  state refreshTick = 0
+  state logText = "Session started"
+  derive filtered = defaultRegion == "All" ? status.items : status.items.filter(item => item.region == defaultRegion)
+  action selectTab(t: string):
+    let nextLog = `${logText} | Tab ${t}`
+    tab = t
+    logText = nextLog
+  action setRegion(r: string):
+    let nextLog = `${logText} | Filter ${r}`
+    defaultRegion = r
+    logText = nextLog
+  action setDefaultRegion(r: string):
+    let nextLog = `${logText} | Default ${r}`
+    defaultRegion = r
+    logText = nextLog
+  action ping:
+    let next = pingCount + 1
+    let nextLog = `${logText} | Ping ${next}`
+    pingCount = next
+    logText = nextLog
+  action doRefresh:
+    let next = refreshTick + 1
+    let nextLog = `${logText} | Refresh ${next}`
+    refreshTick = next
+    logText = nextLog
+  action toggleTheme:
+    let next = !darkMode
+    let nextLog = `${logText} | Theme`
+    darkMode = next
+    logText = nextLog
+  action toggleDensity:
+    let next = !compact
+    let nextLog = `${logText} | Density`
+    compact = next
+    logText = nextLog
+  view:
+    column testId="app-root" width="100%" min-height="100vh" padding=16 box-sizing="border-box" gap=12 background-color=(darkMode ? "#0f172a" : "#f8fafc") color=(darkMode ? "#f8fafc" : "#0f172a"):
+      row gap=8 align-items="center":
+        text "PocketLaunch" font-size=22 font-weight=700:
+        text status.generatedAt font-size=12:
+      row gap=8:
+        button press=selectTab("overview") testId="tab-overview" padding=12 border-radius=8 background-color=(tab == "overview" ? "#2563eb" : "#e2e8f0") color=(tab == "overview" ? "#ffffff" : "#0f172a"):
+          text "Overview"
+        button press=selectTab("activity") testId="tab-activity" padding=12 border-radius=8 background-color=(tab == "activity" ? "#2563eb" : "#e2e8f0") color=(tab == "activity" ? "#ffffff" : "#0f172a"):
+          text "Activity"
+        button press=selectTab("settings") testId="tab-settings" padding=12 border-radius=8 background-color=(tab == "settings" ? "#2563eb" : "#e2e8f0") color=(tab == "settings" ? "#ffffff" : "#0f172a"):
+          text "Settings"
+      if tab == "overview":
+        column gap=12:
+          row gap=8:
+            column gap=4 padding=12 border-radius=10 background-color=(darkMode ? "#1e293b" : "#ffffff"):
+              text "Operational" font-size=12:
+              text `${status.summary.operational}` testId="kpi-operational" font-size=20 font-weight=700:
+            column gap=4 padding=12 border-radius=10 background-color=(darkMode ? "#1e293b" : "#ffffff"):
+              text "Degraded" font-size=12:
+              text `${status.summary.degraded}` testId="kpi-degraded" font-size=20 font-weight=700:
+            column gap=4 padding=12 border-radius=10 background-color=(darkMode ? "#1e293b" : "#ffffff"):
+              text "Maintenance" font-size=12:
+              text `${status.summary.maintenance}` testId="kpi-maintenance" font-size=20 font-weight=700:
+          row gap=8:
+            button press=setRegion("All") testId="filter-region-all" padding=12 border-radius=16 background-color=(defaultRegion == "All" ? "#0f172a" : "#e2e8f0") color=(defaultRegion == "All" ? "#ffffff" : "#0f172a"):
+              text "All"
+            button press=setRegion("us-west-2") testId="filter-region-us-west-2" padding=12 border-radius=16 background-color=(defaultRegion == "us-west-2" ? "#0f172a" : "#e2e8f0") color=(defaultRegion == "us-west-2" ? "#ffffff" : "#0f172a"):
+              text "us-west-2"
+            button press=setRegion("us-east-1") testId="filter-region-us-east-1" padding=12 border-radius=16 background-color=(defaultRegion == "us-east-1" ? "#0f172a" : "#e2e8f0") color=(defaultRegion == "us-east-1" ? "#ffffff" : "#0f172a"):
+              text "us-east-1"
+            button press=setRegion("eu-central-1") testId="filter-region-eu-central-1" padding=12 border-radius=16 background-color=(defaultRegion == "eu-central-1" ? "#0f172a" : "#e2e8f0") color=(defaultRegion == "eu-central-1" ? "#ffffff" : "#0f172a"):
+              text "eu-central-1"
+            button press=setRegion("ap-northeast-1") testId="filter-region-ap-northeast-1" padding=12 border-radius=16 background-color=(defaultRegion == "ap-northeast-1" ? "#0f172a" : "#e2e8f0") color=(defaultRegion == "ap-northeast-1" ? "#ffffff" : "#0f172a"):
+              text "ap-northeast-1"
+          row gap=8 align-items="center":
+            button press=doRefresh testId="btn-refresh" padding=12 border-radius=8 background-color="#2563eb" color="#ffffff":
+              text "Refresh"
+            text `Refreshes: ${refreshTick}` font-size=12:
+            text "Live status" font-size=12:
+          column testId="service-list" role="list" gap=6:
+            for item in filtered key=item.id:
+              row testId=`service-row-${item.id}` role="listitem" padding=(compact ? 6 : 12) border-radius=10 gap=8 background-color=(darkMode ? "#1e293b" : "#ffffff"):
+                column gap=4 width="100%":
+                  row gap=6 align-items="center":
+                    text item.service font-weight=700:
+                    text item.region font-size=12:
+                    text item.state border-radius=10 padding=4 background-color=(item.state == "operational" ? "#16a34a" : item.state == "degraded" ? "#d97706" : "#dc2626") color="#ffffff" font-size=12:
+                  row gap=8:
+                    text `${item.latencyMs} ms` font-size=12:
+                    text `${item.uptimePct}%` font-size=12:
+                    text item.updatedAt font-size=12:
+      elif tab == "activity":
+        column gap=12:
+          row gap=8 align-items="center":
+            button press=ping testId="btn-ping-check" padding=12 border-radius=8 background-color="#16a34a" color="#ffffff":
+              text "Ping Check"
+            text `${pingCount}` testId="ping-count" font-size=20 font-weight=700:
+          column gap=6 padding=12 border-radius=10 background-color=(darkMode ? "#1e293b" : "#ffffff"):
+            text "Activity Log" font-weight=700:
+            text logText font-size=12:
+            text `Pings: ${pingCount}` font-size=12:
+            text `Refreshes: ${refreshTick}` font-size=12:
+      else:
+        column gap=12:
+          column gap=6 padding=12 border-radius=10 background-color=(darkMode ? "#1e293b" : "#ffffff"):
+            text "Appearance" font-weight=700:
+            button press=toggleTheme testId="toggle-theme" padding=12 border-radius=8 background-color="#2563eb" color="#ffffff":
+              text (darkMode ? "Dark mode: On" : "Dark mode: Off")
+          column gap=6 padding=12 border-radius=10 background-color=(darkMode ? "#1e293b" : "#ffffff"):
+            text "Density" font-weight=700:
+            button press=toggleDensity testId="toggle-density" padding=12 border-radius=8 background-color="#2563eb" color="#ffffff":
+              text (compact ? "Compact: On" : "Compact: Off")
+          column gap=6 padding=12 border-radius=10 background-color=(darkMode ? "#1e293b" : "#ffffff"):
+            text "Default Region" font-weight=700:
+            select value=defaultRegion change=setDefaultRegion testId="select-default-region" aria-label="Default region" padding=12 border-radius=8:
+              option value="All":
+                text "All"
+              option value="us-west-2":
+                text "us-west-2"
+              option value="us-east-1":
+                text "us-east-1"
+              option value="eu-central-1":
+                text "eu-central-1"
+              option value="ap-northeast-1":
+                text "ap-northeast-1"
+          column gap=6 padding=12 border-radius=10 background-color=(darkMode ? "#1e293b" : "#ffffff"):
+            text "About / Build Info" font-weight=700:
+            text status.seasonId testId="about-season":
+            text "http://127.0.0.1:4747" font-size=12:
+            text status.generatedAt font-size=12:

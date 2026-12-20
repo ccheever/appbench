@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "nsh-native-shell",
+  "displayName": "Native Shell (NSH)",
+  "category": "emerging-direct-rival",
+  "admissionState": "tracked",
+  "pilotEligible": true,
+  "multiProcessAccountingRequired": false,
+  "upstreamRepoUrl": "https://nsh.dev",
+  "packageIdentity": "nsh@0.7.2",
+  "licenseAudit": {
+    "spdx": "Apache-2.0",
+    "allowsBenchmarkPublication": true,
+    "allowsReceiptRedistribution": true,
+    "status": "clear",
+    "notes": "Verified Apache-2.0 LICENSE-APACHE in Homebrew Cellar nsh 0.7.2 (0c29b5e)."
+  },
+  "platforms": [
+    "ios",
+    "android",
+    "macos",
+    "windows",
+    "linux",
+    "web"
+  ],
+  "architecture": "Rust native engine + QuickJS bytecode TSX + platform native views (UIKit/AppKit/Android/GTK/Win32/HTML)",
+  "pinnedRelease": {
+    "version": "0.7.2",
+    "channel": "tagged-release",
+    "commitSha": "0c29b5e",
+    "verifiedAt": "2026-12-09"
+  },
+  "starter": {
+    "path": "frameworks/nsh-native-shell/starter",
+    "plumbingOnlyAudited": true,
+    "buildCommands": {
+      "web": "nsh package --target web .",
+      "macos": "nsh package --target macos ."
+    }
+  },
+  "docs": {
+    "sources": [
+      "https://nsh.dev/docs/goals"
+    ],
+    "skillPath": null
+  }
+}

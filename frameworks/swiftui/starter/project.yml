@@ -1,0 +1,42 @@
+name: AppBenchSwiftUI
+options:
+  bundleIdPrefix: dev.appbench
+  deploymentTarget:
+    macOS: "14.0"
+    iOS: "17.0"
+targets:
+  AppBenchSwiftUI-macOS:
+    type: application
+    platform: macOS
+    sources: [Sources]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.appbench.swiftui.macos
+        SWIFT_VERSION: "5.10"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_NSAppTransportSecurity_NSAllowsLocalNetworking: YES
+      configs:
+        Release:
+          SWIFT_OPTIMIZATION_LEVEL: -O
+          SWIFT_COMPILATION_MODE: wholemodule
+          STRIP_INSTALLED_PRODUCT: YES
+  AppBenchSwiftUI-iOS:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    info:
+      path: Sources/Info-iOS.plist
+      properties:
+        UILaunchScreen: {}
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          NSAllowsArbitraryLoads: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.appbench.swiftui.ios
+        SWIFT_VERSION: "5.10"
+      configs:
+        Release:
+          SWIFT_OPTIMIZATION_LEVEL: -O
+          SWIFT_COMPILATION_MODE: wholemodule
+          STRIP_INSTALLED_PRODUCT: YES

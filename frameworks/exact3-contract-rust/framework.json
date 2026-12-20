@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "exact3-contract-rust",
+  "displayName": "Exact3 Native (Contract + Rust)",
+  "category": "exact3",
+  "admissionState": "tracked",
+  "pilotEligible": true,
+  "multiProcessAccountingRequired": false,
+  "upstreamRepoUrl": "https://github.com/expo/exact3",
+  "packageIdentity": "exact3-native",
+  "licenseAudit": {
+    "spdx": "MIT",
+    "allowsBenchmarkPublication": true,
+    "allowsReceiptRedistribution": true,
+    "status": "clear",
+    "notes": "No-JS Rust + Contract Slate v1 native execution tier from expo/exact3 HEAD (zero JS carrier linked, Format-7, P9 pay-for-use)."
+  },
+  "platforms": [
+    "ios",
+    "android",
+    "macos",
+    "windows",
+    "web"
+  ],
+  "architecture": "Pure Contract Slate v1 + Rust engine (zero JS VM) + Format-7 plan + real UIKit / real DOM",
+  "pinnedRelease": {
+    "version": "exact3-rust (expo/exact3@742511da)",
+    "channel": "pinned-commit",
+    "commitSha": "742511da5",
+    "verifiedAt": "2026-12-11"
+  },
+  "starter": {
+    "path": "frameworks/exact3-contract-rust/starter",
+    "plumbingOnlyAudited": true,
+    "buildCommands": {
+      "web": "exact --static-web build . --out dist",
+      "ios": "exact-apple-tool build simulator --app app.contract"
+    }
+  },
+  "docs": {
+    "sources": [
+      "web/AUTHORING.md",
+      "contract/cli/src/vocab/card.md",
+      "llp/1248-contract-slate-and-format7-cutover.rfc.md"
+    ],
+    "skillPath": null
+  }
+}

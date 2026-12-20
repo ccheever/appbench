@@ -1,0 +1,8 @@
+routes nav:
+  home "/" render=build
+  notfound render=build
+
+component App:
+  view:
+    column testId="app-root":
+      text "AppBench Exact3 Native Starter"

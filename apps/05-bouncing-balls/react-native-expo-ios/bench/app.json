@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "BallsExpo",
+    "slug": "balls-expo",
+    "version": "1.0.0",
+    "ios": {
+      "bundleIdentifier": "dev.appbench.balls.expo",
+      "supportsTablet": true,
+      "infoPlist": {
+        "CADisableMinimumFrameDurationOnPhone": true
+      }
+    }
+  }
+}

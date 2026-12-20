@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/rubric.schema.json",
+  "appId": "05-bouncing-balls",
+  "specVersion": "1.0.0",
+  "wave": 2,
+  "layerAWeight": 0.6,
+  "layerBWeight": 0.4,
+  "testIds": [
+    { "id": "arena", "role": "container", "description": "Full-screen bouncing-balls arena container", "required": true },
+    { "id": "ball-0", "role": "container", "description": "First circular ball view", "required": true }
+  ],
+  "criteria": [
+    {
+      "id": "BB-A01",
+      "layer": "A",
+      "priority": "P0",
+      "points": 20,
+      "description": "Renders N individual circular UI views (no single-canvas cheating) with deterministic seed 49975 colors, sizes, and velocities.",
+      "verificationHint": "Each ball is an individual view node inside the arena container."
+    },
+    {
+      "id": "BB-A02",
+      "layer": "A",
+      "priority": "P0",
+      "points": 20,
+      "description": "Supports variable ball count N via BENCH_BALLS env var and interactive preset buttons (100, 250, 500, 1000, 2000).",
+      "verificationHint": "Launching with BENCH_BALLS=100, 250, 500, 1000 updates active ball count without crash."
+    },
+    {
+      "id": "BB-A03",
+      "layer": "A",
+      "priority": "P0",
+      "points": 20,
+      "description": "Sustains continuous wall-bouncing animation across the 10 s probe window with zero crashes or OOM.",
+      "verificationHint": "probe.dylib still scenario completes cleanly with non-zero frame count."
+    },
+    {
+      "id": "BB-B01",
+      "layer": "B",
+      "priority": "P1",
+      "points": 20,
+      "description": "Maintains high frame rate with minimal missed frames as N scales from 100 to 1,000+.",
+      "verificationHint": "Measured FPS and missed frame count from CADisplayLink probe."
+    },
+    {
+      "id": "BB-B02",
+      "layer": "B",
+      "priority": "P1",
+      "points": 20,
+      "description": "Maintains low CPU usage and flat memory footprint during continuous per-frame updates.",
+      "verificationHint": "Measured procCpuPct, mainCpuPct, and peakMemMiB from probe."
+    }
+  ]
+}

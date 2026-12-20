@@ -1,0 +1,9 @@
+{
+  "app": {
+    "id": "dev.appbench.cubes.exact3",
+    "name": "CubesExact3"
+  },
+  "worlds": {
+    "world": "exact-game-cubes-bench"
+  }
+}

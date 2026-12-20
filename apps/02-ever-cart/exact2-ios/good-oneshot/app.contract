@@ -1,0 +1,312 @@
+routes nav
+  home "/"
+
+shape Spec
+  label: string
+  value: string
+
+shape GalleryImage
+  idx: number
+  thumbUrl: string
+  fullUrl: string
+
+shape ProductItem
+  id: string
+  sku: string
+  title: string
+  brand: string
+  category: string
+  priceCents: number
+  rating: number
+  reviewCount: number
+  inStock: bool
+  badge: string
+  summary: string
+  description: string
+  accentHex: string
+  cardUrl: string
+  specs: Spec[]
+  gallery: GalleryImage[]
+
+shape ProductPage
+  total: number
+  hasMore: bool
+  items: ProductItem[]
+
+shape Hero
+  title: string
+  subtitle: string
+  imageUrl: string
+
+shape StoreConfig
+  seasonId: string
+  currency: string
+  taxRate: number
+  discountCode: string
+  discountPct: number
+  featuredCategory: string
+  categories: string[]
+  heroBanner: Hero
+
+shape CartLine
+  productId: string
+  title: string
+  brand: string
+  priceCents: number
+  quantity: number
+  thumbUrl: string
+
+shape OrderReply
+  orderId: string
+  acceptedAt: string
+  promoApplied: bool
+  subtotalCents: number
+  discountCents: number
+  taxCents: number
+  totalCents: number
+
+fn pad2(n: number): string = n < 10 ? `0${n}` : `${n}`
+fn pad3(n: number): string = n < 10 ? `00${n}` : (n < 100 ? `0${n}` : `${n}`)
+fn dollarsText(d: number): string = d >= 1000 ? `${(d - d % 1000) / 1000},${pad3(d % 1000)}` : `${d}`
+fn money(c: number): string = `$${dollarsText((c - c % 100) / 100)}.${pad2(c % 100)}`
+fn roundc(x: number): number = x - x % 1 + (x % 1 >= 0.5 ? 1 : 0)
+fn nextSort(s: string): string = s == "featured" ? "price_asc" : (s == "price_asc" ? "price_desc" : (s == "price_desc" ? "rating" : "featured"))
+fn sortLabel(s: string): string = s == "price_asc" ? "Price: Low→High" : (s == "price_desc" ? "Price: High→Low" : (s == "rating" ? "Rating" : "Featured"))
+fn withQty(l: CartLine, q: number): CartLine = CartLine(productId=l.productId, title=l.title, brand=l.brand, priceCents=l.priceCents, thumbUrl=l.thumbUrl, quantity=q)
+fn addLine(cart: CartLine[], p: ProductItem, q: number): CartLine[] = cart.map(l => l.productId == p.id).includes(true) ? cart.map(l => l.productId == p.id ? withQty(l, l.quantity + q) : l) : cart.concat([CartLine(productId=p.id, title=p.title, brand=p.brand, priceCents=p.priceCents, thumbUrl=p.cardUrl, quantity=q)])
+fn badgeColor(b: string): string = b == "New" ? "#059669" : (b == "Best Seller" ? "#d97706" : "#2563eb")
+
+component App
+  derive baseUrl = searchParam(top(nav), "fixtureBaseUrl")
+  derive runNonce = searchParam(top(nav), "runNonce")
+  state darkMode = false persist
+  state screen = "storefront"
+  state category = "All"
+  state query = ""
+  state sort = "featured"
+  state pages = 3
+  state selectedId = ""
+  state galleryIdx = 0
+  state pdpQty = 1
+  state cartOpen = false
+  state cart: CartLine[] = []
+  state promoInput = ""
+  state promoApplied = false
+  state promoMsg = ""
+  state placed = false
+  resource config = loadConfig(baseUrl, runNonce) as shape StoreConfig else empty()
+  resource products = loadProducts(baseUrl, runNonce, category, query, sort, pages) as shape ProductPage else empty()
+  resource detail = loadProduct(baseUrl, runNonce, selectedId) as shape ProductItem else empty()
+  mutation order as shape OrderReply
+  derive bg = darkMode ? "#0b1120" : "#f4f6fb"
+  derive surface = darkMode ? "#151e32" : "#ffffff"
+  derive fg = darkMode ? "#f1f5f9" : "#0f172a"
+  derive muted = darkMode ? "#94a3b8" : "#64748b"
+  derive line = darkMode ? "#273449" : "#e2e8f0"
+  derive placeholder = darkMode ? "#1e293b" : "#e9edf5"
+  derive accent = "#2563eb"
+  derive cartCount = sum(cart.map(l => l.quantity))
+  derive subtotal = sum(cart.map(l => l.priceCents * l.quantity))
+  derive discount = promoApplied ? roundc(subtotal * config.discountPct / 100) : 0
+  derive tax = roundc((subtotal - discount) * config.taxRate)
+  derive total = subtotal - discount + tax
+  action toggleTheme
+    darkMode = not darkMode
+  action setQuery(v: string)
+    query = v
+    pages = 3
+  action cycleSort
+    sort = nextSort(sort)
+    pages = 3
+  action selectCategory(c: string)
+    category = c
+    pages = 3
+  action loadMore
+    pages = pages + 1
+  action openProduct(id: string)
+    selectedId = id
+    galleryIdx = 0
+    pdpQty = 1
+    screen = "pdp"
+  action back
+    screen = "storefront"
+  action selectThumb(i: number)
+    galleryIdx = i
+  action incPdp
+    pdpQty = pdpQty + 1
+  action decPdp
+    pdpQty = pdpQty > 1 ? pdpQty - 1 : 1
+  action quickAdd(p: ProductItem)
+    cart = addLine(cart, p, 1)
+    placed = false
+  action pdpAdd
+    cart = addLine(cart, detail, pdpQty)
+    placed = false
+  action incLine(id: string)
+    cart = cart.map(l => l.productId == id ? withQty(l, l.quantity + 1) : l)
+  action decLine(id: string)
+    cart = cart.map(l => l.productId == id ? withQty(l, l.quantity - 1) : l).filter(l => l.quantity > 0)
+  action removeLine(id: string)
+    cart = cart.filter(l => l.productId != id)
+  action openCart
+    cartOpen = true
+  action closeCart
+    cartOpen = false
+  action setPromo(v: string)
+    promoInput = v
+  action applyPromo
+    promoApplied = promoInput.trim().toUpperCase() == config.discountCode
+    promoMsg = promoInput.trim().toUpperCase() == config.discountCode ? `${config.discountPct}% discount applied` : "Invalid promo code"
+  action doCheckout
+    send order = submitCheckout(baseUrl, runNonce, cart, promoApplied ? config.discountCode : "")
+    placed = true
+  action finishOrder
+    cart = []
+    placed = false
+    promoApplied = false
+    promoInput = ""
+    promoMsg = ""
+    cartOpen = false
+  view
+    main testId="app-root" navigationKey=`${top(nav).id}` width="100%" height="100%"
+      for e in stack(nav) key=e.id
+        column navigationKey=`${e.id}` navigationScroll="content" position="absolute" inset=0 display="flex" flex-direction="column" background-color=bg color=fg
+          column testId="screen-storefront" flex=1 min-height=0 display="flex" flex-direction="column"
+            column padding=16 gap=10 background-color=surface border-bottom-width=1 border-color=line
+              row align-items="center" justify-content="space-between"
+                text "EverCart" font-size=24 font-weight=800 color=fg
+                row gap=8 align-items="center"
+                  button press=toggleTheme testId="btn-theme" padding=8 border-radius=10 background-color=placeholder aria-label="Toggle dark mode"
+                    text (darkMode ? "☀︎" : "☾") color=fg font-size=16
+                  button press=openCart testId="btn-open-cart" padding-left=12 padding-right=12 padding-top=8 padding-bottom=8 border-radius=10 background-color=accent aria-label="Open cart"
+                    row gap=6 align-items="center"
+                      text "Cart" color="#ffffff" font-weight=700
+                      text `${cartCount}` testId="cart-badge" color=accent background-color="#ffffff" border-radius=9 padding-left=7 padding-right=7 font-size=12 font-weight=800
+              row gap=8 align-items="center"
+                input value=query input=setQuery change=setQuery placeholder="Search products" testId="input-search" flex=1 padding=10 border-radius=10 border-width=1 border-color=line background-color=bg color=fg
+                button press=cycleSort testId="select-sort" padding=10 border-radius=10 border-width=1 border-color=line background-color=bg aria-label="Sort"
+                  text `↕ ${sortLabel(sort)}` color=fg font-size=13 font-weight=600
+            scroll id="content" flex=1 min-height=0
+              column padding=16 gap=14
+                column testId="hero-banner" border-radius=16 overflow="hidden" background-color="#0f172a"
+                  if config.heroBanner.imageUrl != ""
+                    image src=config.heroBanner.imageUrl alt=config.heroBanner.title width="100%" height=170 object-fit="cover" background-color=placeholder
+                  column padding=14 gap=4
+                    text config.heroBanner.title color="#ffffff" font-size=20 font-weight=800
+                    text config.heroBanner.subtitle color="#cbd5e1" font-size=13
+                row gap=8 flex-wrap="wrap"
+                  for c in config.categories key=c
+                    button press=selectCategory(c) testId=`cat-chip-${c.toLowerCase()}` padding-left=14 padding-right=14 padding-top=8 padding-bottom=8 border-radius=18 border-width=1 border-color=(category == c ? accent : line) background-color=(category == c ? accent : surface)
+                      text c color=(category == c ? "#ffffff" : fg) font-size=13 font-weight=600
+                text `${products.total} products · ${category}` color=muted font-size=12
+                row testId="product-grid" role="list" flex-wrap="wrap" justify-content="space-between" row-gap=12
+                  for item in products.items key=item.id
+                    column testId=`product-card-${item.id}` role="listitem" width="48.5%" background-color=surface border-radius=14 border-width=1 border-color=line overflow="hidden"
+                      button press=openProduct(item.id) aria-label=item.title
+                        column
+                          column position="relative" background-color=placeholder
+                            image src=item.cardUrl alt=item.title width="100%" aspect-ratio=1 object-fit="cover" background-color=placeholder
+                            if item.badge != ""
+                              text item.badge position="absolute" top=8 left=8 padding-left=8 padding-right=8 padding-top=3 padding-bottom=3 border-radius=8 background-color=badgeColor(item.badge) color="#ffffff" font-size=11 font-weight=700
+                          column padding=10 gap=3
+                            text item.brand color=muted font-size=11 font-weight=600
+                            text item.title color=fg font-size=14 font-weight=600
+                            text `★ ${item.rating.toFixed(1)} (${item.reviewCount})` color="#f59e0b" font-size=12
+                      row padding-left=10 padding-right=10 padding-bottom=10 align-items="center" justify-content="space-between"
+                        text money(item.priceCents) color=fg font-size=15 font-weight=800
+                        button press=quickAdd(item) testId=`btn-quick-add-${item.id}` padding-left=12 padding-right=12 padding-top=6 padding-bottom=6 border-radius=8 background-color=accent aria-label=`Add ${item.title}`
+                          text "Add" color="#ffffff" font-size=13 font-weight=700
+                if products.items.length == 0
+                  text "No products found" color=muted padding=24
+                if products.hasMore
+                  button press=loadMore testId="btn-load-more" padding=12 border-radius=10 border-width=1 border-color=line background-color=surface
+                    text "Load more" color=accent font-weight=700
+          if screen == "pdp"
+            column testId="screen-pdp" position="absolute" inset=0 background-color=bg display="flex" flex-direction="column"
+              row padding=12 align-items="center" gap=10 background-color=surface border-bottom-width=1 border-color=line
+                button press=back testId="btn-pdp-back" padding=8 border-radius=10 background-color=placeholder aria-label="Back"
+                  text "‹ Back" color=fg font-weight=700
+                text detail.brand color=muted font-weight=600
+              scroll id="pdp-scroll" flex=1 min-height=0
+                column padding=16 gap=12
+                  for g in detail.gallery key=g.idx
+                    if g.idx == galleryIdx
+                      image src=g.fullUrl alt=detail.title width="100%" aspect-ratio=1 object-fit="cover" border-radius=16 background-color=placeholder
+                  row gap=10
+                    for g in detail.gallery key=g.idx
+                      button press=selectThumb(g.idx) testId=`pdp-thumb-${g.idx}` border-radius=10 border-width=2 border-color=(galleryIdx == g.idx ? accent : line) overflow="hidden" aria-label=`View ${g.idx + 1}`
+                        image src=g.thumbUrl alt=`Angle ${g.idx + 1}` width=72 height=72 object-fit="cover" background-color=placeholder
+                  text detail.title color=fg font-size=22 font-weight=800
+                  text `SKU ${detail.sku}` color=muted font-size=12
+                  row align-items="center" justify-content="space-between"
+                    text money(detail.priceCents) color=fg font-size=24 font-weight=800
+                    text (detail.inStock ? "● In stock" : "● Out of stock") color=(detail.inStock ? "#16a34a" : "#dc2626") font-weight=700
+                  text `★ ${detail.rating} · ${detail.reviewCount} reviews` color="#f59e0b"
+                  text detail.description color=fg font-size=14 line-height=20
+                  column border-radius=12 border-width=1 border-color=line background-color=surface
+                    for s in detail.specs key=s.label
+                      row padding=10 justify-content="space-between" border-bottom-width=1 border-color=line
+                        text s.label color=muted font-size=13
+                        text s.value color=fg font-size=13 font-weight=600
+                  row gap=12 align-items="center"
+                    row align-items="center" border-radius=10 border-width=1 border-color=line background-color=surface
+                      button press=decPdp testId="pdp-qty-dec" padding=12 aria-label="Decrease quantity"
+                        text "−" color=fg font-size=18
+                      text `${pdpQty}` testId="pdp-qty-value" color=fg font-size=16 font-weight=700 padding-left=8 padding-right=8
+                      button press=incPdp testId="pdp-qty-inc" padding=12 aria-label="Increase quantity"
+                        text "+" color=fg font-size=18
+                    button press=pdpAdd testId="btn-pdp-add-cart" flex=1 padding=14 border-radius=12 background-color=accent align-items="center"
+                      text "Add to Cart" color="#ffffff" font-weight=800 font-size=16
+          if cartOpen
+            column position="absolute" inset=0 background-color="rgba(2,6,23,0.55)" display="flex" flex-direction="column" justify-content="flex-end"
+              column testId="drawer-cart" role="dialog" background-color=surface border-top-left-radius=20 border-top-right-radius=20 padding=16 gap=12 max-height="85%"
+                row align-items="center" justify-content="space-between"
+                  text `Your Cart (${cartCount})` color=fg font-size=20 font-weight=800
+                  button press=closeCart testId="btn-close-cart" padding=8 border-radius=10 background-color=placeholder aria-label="Close cart"
+                    text "✕" color=fg
+                scroll flex-shrink=1 min-height=0
+                  column gap=10
+                    if cart.length == 0
+                      text "Your cart is empty" color=muted padding=12
+                    for l in cart key=l.productId
+                      row gap=10 align-items="center" testId=`cart-line-${l.productId}`
+                        image src=l.thumbUrl alt=l.title width=56 height=56 border-radius=10 object-fit="cover" background-color=placeholder
+                        column flex=1 gap=2
+                          text l.title color=fg font-size=14 font-weight=600
+                          text money(l.priceCents) color=muted font-size=12
+                        button press=decLine(l.productId) testId=`cart-dec-${l.productId}` padding=8 border-radius=8 background-color=placeholder aria-label="Decrease"
+                          text "−" color=fg
+                        text `${l.quantity}` color=fg font-weight=700
+                        button press=incLine(l.productId) testId=`cart-inc-${l.productId}` padding=8 border-radius=8 background-color=placeholder aria-label="Increase"
+                          text "+" color=fg
+                        button press=removeLine(l.productId) testId=`cart-remove-${l.productId}` padding=8 aria-label="Remove"
+                          text "Remove" color="#dc2626" font-size=12
+                row gap=8
+                  input value=promoInput input=setPromo change=setPromo placeholder="Promo code" testId="input-promo" flex=1 padding=10 border-radius=10 border-width=1 border-color=line background-color=bg color=fg
+                  button press=applyPromo testId="btn-apply-promo" padding-left=16 padding-right=16 border-radius=10 background-color=fg justify-content="center"
+                    text "Apply" color=surface font-weight=700
+                if promoMsg != ""
+                  text promoMsg color=(promoApplied ? "#16a34a" : "#dc2626") font-size=12
+                column gap=4
+                  row justify-content="space-between"
+                    text "Subtotal" color=muted
+                    text money(subtotal) color=fg
+                  if promoApplied
+                    row justify-content="space-between"
+                      text `Discount (${config.discountCode})` color="#16a34a"
+                      text `−${money(discount)}` color="#16a34a"
+                  row justify-content="space-between"
+                    text `Tax (${(config.taxRate * 100).toFixed(2)}%)` color=muted
+                    text money(tax) color=fg
+                  row justify-content="space-between" padding-top=6
+                    text "Total" color=fg font-size=18 font-weight=800
+                    text money(total) testId="cart-total" color=fg font-size=18 font-weight=800
+                button press=doCheckout testId="btn-checkout" padding=14 border-radius=12 background-color=(cart.length == 0 ? muted : accent) align-items="center"
+                  text "Checkout" color="#ffffff" font-weight=800 font-size=16
+                if placed
+                  column padding=12 gap=4 border-radius=12 background-color=(darkMode ? "#052e1a" : "#dcfce7")
+                    text "Order confirmed" color="#16a34a" font-weight=800
+                    text order.orderId testId="order-confirmation-id" color=fg font-weight=700
+                    text `Charged ${money(order.totalCents)}` color=muted font-size=12
+                    button press=finishOrder testId="btn-continue" padding=8
+                      text "Continue shopping" color=accent font-weight=700

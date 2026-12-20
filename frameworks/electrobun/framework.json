@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "electrobun",
+  "displayName": "Electrobun",
+  "category": "desktop-web-shell",
+  "admissionState": "candidate",
+  "pilotEligible": false,
+  "multiProcessAccountingRequired": true,
+  "upstreamRepoUrl": "https://github.com/blackboardsh/electrobun",
+  "packageIdentity": "electrobun",
+  "licenseAudit": {
+    "spdx": "MIT",
+    "allowsBenchmarkPublication": true,
+    "allowsReceiptRedistribution": true,
+    "status": "clear",
+    "notes": "Phase 2 desktop onboarding."
+  },
+  "platforms": [
+    "macos",
+    "windows",
+    "linux"
+  ],
+  "architecture": "Bun runtime + Zig/native bindings + system WebView / CEF",
+  "pinnedRelease": {
+    "version": null,
+    "channel": "tagged-release",
+    "commitSha": null,
+    "verifiedAt": null
+  },
+  "starter": {
+    "path": null,
+    "plumbingOnlyAudited": false,
+    "buildCommands": {}
+  },
+  "docs": {
+    "sources": [
+      "https://electrobun.dev"
+    ],
+    "skillPath": null
+  }
+}

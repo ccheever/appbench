@@ -1,0 +1,40 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "skip-ui",
+  "displayName": "Skip (SkipUI)",
+  "category": "emerging-direct-rival",
+  "admissionState": "candidate",
+  "pilotEligible": false,
+  "multiProcessAccountingRequired": false,
+  "upstreamRepoUrl": "https://github.com/skiptools/skip",
+  "packageIdentity": "skip",
+  "licenseAudit": {
+    "spdx": "PENDING_PHASE0_VERIFY",
+    "allowsBenchmarkPublication": null,
+    "allowsReceiptRedistribution": null,
+    "status": "pending",
+    "notes": "Check Skip CLI license & commercial tiers."
+  },
+  "platforms": [
+    "ios",
+    "android"
+  ],
+  "architecture": "Native SwiftUI on iOS + transpiled Kotlin/Jetpack Compose on Android",
+  "pinnedRelease": {
+    "version": null,
+    "channel": "tagged-release",
+    "commitSha": null,
+    "verifiedAt": null
+  },
+  "starter": {
+    "path": null,
+    "plumbingOnlyAudited": false,
+    "buildCommands": {}
+  },
+  "docs": {
+    "sources": [
+      "https://skip.tools/docs/"
+    ],
+    "skillPath": null
+  }
+}

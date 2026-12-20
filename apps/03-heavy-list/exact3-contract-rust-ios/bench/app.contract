@@ -1,0 +1,116 @@
+shape Quote
+  author: string
+  excerpt: string
+
+shape Photos
+  n: number
+  ratio: number
+  a: string
+  b: string
+  c: string
+  d: string
+
+shape LinkCard
+  site: string
+  title: string
+  description: string
+  thumb: string
+
+shape Reaction
+  emoji: string
+  count: number
+
+shape Message
+  id: string
+  author: string
+  avatar: string
+  minutesAgo: number
+  body: string
+  quote: option<Quote>
+  photos: option<Photos>
+  link: option<LinkCard>
+  reactions: Reaction[]
+
+shape Chunk
+  rows: Message[625]
+
+source loadChunk(n: number) as shape Chunk
+  url "https://bench.local/heavy-full/{n}"
+
+fn ago(minutes: number): string = minutes < 60 ? `${floor(minutes)}m ago` : minutes < 1440 ? `${floor(minutes / 60)}h ago` : `${floor(minutes / 1440)}d ago`
+
+component App
+  state secs = 0
+  state bumpKey = ""
+  state bumpCount = 0
+  resource c0 = loadChunk(0) as shape Chunk else empty()
+  resource c1 = loadChunk(1) as shape Chunk else empty()
+  resource c2 = loadChunk(2) as shape Chunk else empty()
+  resource c3 = loadChunk(3) as shape Chunk else empty()
+  resource c4 = loadChunk(4) as shape Chunk else empty()
+  resource c5 = loadChunk(5) as shape Chunk else empty()
+  resource c6 = loadChunk(6) as shape Chunk else empty()
+  resource c7 = loadChunk(7) as shape Chunk else empty()
+  resource c8 = loadChunk(8) as shape Chunk else empty()
+  resource c9 = loadChunk(9) as shape Chunk else empty()
+  resource c10 = loadChunk(10) as shape Chunk else empty()
+  resource c11 = loadChunk(11) as shape Chunk else empty()
+  resource c12 = loadChunk(12) as shape Chunk else empty()
+  resource c13 = loadChunk(13) as shape Chunk else empty()
+  resource c14 = loadChunk(14) as shape Chunk else empty()
+  resource c15 = loadChunk(15) as shape Chunk else empty()
+  derive rows = c0.rows.concat(c1.rows).concat(c2.rows).concat(c3.rows).concat(c4.rows).concat(c5.rows).concat(c6.rows).concat(c7.rows).concat(c8.rows).concat(c9.rows).concat(c10.rows).concat(c11.rows).concat(c12.rows).concat(c13.rows).concat(c14.rows).concat(c15.rows)
+  action react(mid: string, emoji: string)
+    let k = `${mid}:${emoji}`
+    if bumpKey == k
+      bumpCount = bumpCount + 1
+    else
+      bumpKey = k
+      bumpCount = 1
+  view
+    column width="100%" height="100%" background-color="#ffffff"
+      row height=48 padding-left=16 padding-right=16 align-items="center" border-bottom-style="solid" border-bottom-width=0.5 border-bottom-color="#E5E5EA"
+        text "Heavy list (full)" flex=1 font-size=17 font-weight=600 color="#000000"
+        text `${rows.length} messages` font-size=13 color="#8E8E93"
+      list id="messages" virtualized=true listStyle="none" estimated-item-height=220 testId="messages" flex=1 min-height=0 width="100%" background-color="#ffffff"
+        for m in rows key=m.id
+          column testId=`row-${m.id}` width="100%" background-color="#ffffff"
+            row width="100%" box-sizing="border-box" padding-top=12 padding-bottom=12 padding-left=16 padding-right=16 gap=12 align-items="flex-start"
+              image m.avatar width=40 height=40 flex-shrink=0 border-radius=20 object-fit="cover" background-color="#E5E5EA" alt=""
+              column flex=1 min-width=0
+                row width="100%" align-items="baseline" gap=6
+                  text m.author min-width=0 white-space="nowrap" overflow="hidden" text-overflow="ellipsis" font-size=15 font-weight=600 color="#000000"
+                  text ago(m.minutesAgo + secs / 60) flex-shrink=0 white-space="nowrap" font-size=13 color="#8E8E93"
+                match m.quote
+                  case some(q)
+                    column margin-top=6 width="100%" box-sizing="border-box" padding=8 border-left-style="solid" border-left-width=3 border-left-color="#C7C7CC" border-radius=8 background-color="#F2F2F7"
+                      text q.author font-size=13 font-weight=600 color="#3C3C43"
+                      text q.excerpt font-size=13 color="#3C3C43" line-clamp=2 text-overflow="ellipsis"
+                  case none
+                text m.body margin-top=6 font-size=16 color="#000000"
+                match m.photos
+                  case some(ph)
+                    column margin-top=8 width="100%" border-radius=12 overflow="hidden"
+                      if ph.n == 1
+                        image ph.a width="100%" height=200 object-fit="cover" background-color="#E5E5EA" alt=""
+                      else
+                        row width="100%" gap=4
+                          image ph.a flex=1 min-width=0 height=160 object-fit="cover" background-color="#E5E5EA" alt=""
+                          image ph.b flex=1 min-width=0 height=160 object-fit="cover" background-color="#E5E5EA" alt=""
+                  case none
+                match m.link
+                  case some(l)
+                    column margin-top=8 width="100%" box-sizing="border-box" border-style="solid" border-width=0.5 border-color="#D1D1D6" border-radius=12 overflow="hidden"
+                      image l.thumb width="100%" height=140 object-fit="cover" background-color="#E5E5EA" alt=""
+                      column padding=10
+                        text l.site font-size=12 color="#8E8E93"
+                        text l.title font-size=15 font-weight=600 color="#000000" line-clamp=2 text-overflow="ellipsis"
+                        text l.description font-size=13 color="#3C3C43" line-clamp=2 text-overflow="ellipsis"
+                  case none
+                if not m.reactions.isEmpty()
+                  row margin-top=8 flex-wrap="wrap" gap=6
+                    for r in m.reactions key=r.emoji
+                      button press=react(m.id, r.emoji) testId=`react-${m.id}-${r.emoji}` display="flex" flex-direction="row" align-items="center" gap=4 height=28 box-sizing="border-box" padding-top=0 padding-bottom=0 padding-left=10 padding-right=10 border-width=0 border-radius=14 background-color="#F2F2F7"
+                        text r.emoji font-size=14
+                        text `${r.count + (bumpKey == `${m.id}:${r.emoji}` ? bumpCount : 0)}` font-size=13 font-weight=600 color="#3C3C43"
+            view height=0.5 margin-left=68 background-color="#E5E5EA"

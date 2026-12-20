@@ -1,0 +1,35 @@
+{
+  "name": "AppBench Exact2",
+  "short_name": "AppBench",
+  "id": "dev.appbench.exact2",
+  "start_url": "/",
+  "display": "standalone",
+  "app": {
+    "id": "dev.appbench.exact2",
+    "name": "AppBench Exact2"
+  },
+  "host": {
+    "web": {},
+    "ios": {
+      "minimumOS": "17.0",
+      "deviceFamily": ["iphone"],
+      "localNetworking": "AppBench loopback fixture-server (127.0.0.1:4747)."
+    },
+    "macos": {
+      "minimumOS": "14.0",
+      "window": {
+        "width": 1080,
+        "height": 720,
+        "minWidth": 360,
+        "minHeight": 480
+      }
+    }
+  },
+  "deploy": {
+    "store": {
+      "web": "0",
+      "ios": "0",
+      "macos": "0"
+    }
+  }
+}

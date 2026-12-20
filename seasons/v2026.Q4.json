@@ -1,0 +1,186 @@
+{
+  "$schema": "../schemas/season.schema.json",
+  "seasonId": "v2026.Q4",
+  "status": "pilot-v1-active",
+  "openedDate": "2026-12-09",
+  "methodologyVersion": "0.1",
+  "models": {
+    "tier1Cheap": {
+      "label": "Muse Spark 1.3 Contributor",
+      "provider": "meta",
+      "snapshotId": "meta/muse-spark-1.3",
+      "maxCompileRepairTurns": 3,
+      "anchorSamples": 5,
+      "secondaryCheck": {
+        "label": "Secondary Mini-Class Check (Wave 1 anchors)",
+        "provider": "anthropic",
+        "snapshotId": "anthropic/claude-haiku-5.5"
+      }
+    },
+    "tier2Frontier": {
+      "label": "Claude Opus 5.5",
+      "provider": "anthropic",
+      "snapshotId": "anthropic/claude-opus-5.5",
+      "maxTurns": 35,
+      "maxMinutes": 25,
+      "anchorSamples": 3,
+      "monthlySecondaryCheck": {
+        "label": "Secondary Frontier Check (Wave 1 anchors)",
+        "provider": "openai",
+        "snapshotId": "openai/gpt-6.2-sol"
+      }
+    },
+    "tier3Optimized": {
+      "label": "Claude Opus 5.5",
+      "provider": "anthropic",
+      "snapshotId": "anthropic/claude-opus-5.5",
+      "maxOptimizationRounds": 10,
+      "maxMinutes": 60,
+      "maxCorrectnessDropPct": 2
+    },
+    "evaluatorPanel": {
+      "layerAWeight": 0.6,
+      "layerBWeight": 0.4,
+      "qualificationMinScore": 90,
+      "requireAllP0": true,
+      "maxJudgeSplitPoints": 15,
+      "minHumanCalibrationKappa": 0.8,
+      "judges": [
+        {
+          "label": "OpenAI GPT-6.2-Sol Vision Judge",
+          "provider": "openai",
+          "snapshotId": "openai/gpt-6.2-sol"
+        },
+        {
+          "label": "Google Gemini-4-Neon Vision Judge",
+          "provider": "google",
+          "snapshotId": "google/gemini-4-neon"
+        }
+      ]
+    }
+  },
+  "budget": {
+    "weeklySoftCapUsd": 500,
+    "weeklyHardCapUsd": 1500,
+    "alertThresholdPct": 80,
+    "seasonStartRegenBudgetUsd": 15000,
+    "sheddingOrder": [
+      "defer-wave2-competitor-regens",
+      "defer-tier1-secondary-regens",
+      "reduce-tier3-rounds-to-6"
+    ]
+  },
+  "statistics": {
+    "runtimeIterationsMin": 10,
+    "coldRebootIterationsMin": 7,
+    "warmupIterations": 2,
+    "bootstrapResamples": 10000,
+    "confidenceLevel": 0.95,
+    "practicalRelativeMargin": 0.05,
+    "metricFloors": {
+      "startupMs": 5,
+      "frameTimeMs": 0.5,
+      "binarySizeMb": 0.5,
+      "memoryMb": 1
+    }
+  },
+  "hardwareClasses": {
+    "ios-flagship-120hz": {
+      "platform": "ios",
+      "role": "flagship",
+      "targetHz": 120,
+      "targetDeviceSku": "iPhone 16 Pro / iPhone 17 Pro",
+      "pinnedOsVersion": "PENDING_PHASE0_FREEZE",
+      "phase": 1
+    },
+    "ios-floor-60hz": {
+      "platform": "ios",
+      "role": "floor",
+      "targetHz": 60,
+      "targetDeviceSku": "iPhone 13 (4 GB RAM, 6.1-inch — SE excluded)",
+      "pinnedOsVersion": "PENDING_PHASE0_FREEZE",
+      "phase": 2
+    },
+    "android-flagship-120hz": {
+      "platform": "android",
+      "role": "flagship",
+      "targetHz": 120,
+      "targetDeviceSku": "Pixel 9 Pro / Pixel 10 Pro",
+      "pinnedOsVersion": "PENDING_PHASE0_FREEZE",
+      "phase": 2
+    },
+    "android-floor": {
+      "platform": "android",
+      "role": "floor",
+      "targetHz": 60,
+      "targetDeviceSku": "Pixel 8a (primary controlled floor; Samsung A3x non-gating OEM row in Phase 2/3)",
+      "pinnedOsVersion": "PENDING_PHASE0_FREEZE",
+      "phase": 1
+    },
+    "macos-desktop": {
+      "platform": "macos",
+      "role": "desktop-dut",
+      "targetHz": 120,
+      "targetDeviceSku": "MacBookPro18,2 (Apple M1 Max, 64 GB RAM, macOS 27.2.1)",
+      "pinnedOsVersion": "macOS 27.2.1 (26B131)",
+      "phase": 1
+    },
+    "windows-desktop": {
+      "platform": "windows",
+      "role": "desktop-dut",
+      "targetHz": 60,
+      "targetDeviceSku": "nucbox_evo-x2 with physical monitor or fixed-refresh EDID plug",
+      "pinnedOsVersion": "PENDING_PHASE0_FREEZE",
+      "phase": 4
+    },
+    "web": {
+      "platform": "web",
+      "role": "browser",
+      "targetHz": 60,
+      "targetDeviceSku": "Chromium Headless Shell 1255 (macOS arm64, CDP Performance.getMetrics)",
+      "pinnedOsVersion": "macOS 27.2.1 (26B131)",
+      "phase": 1
+    }
+  },
+  "rotatedParameters": {
+    "catalogSeed": "appbench-v2026q4-seed-91f3a8c2",
+    "fixedClockIso": "2026-12-01T18:00:00Z",
+    "everCart": {
+      "productCount": 500,
+      "currency": "USD",
+      "taxRate": 0.0825,
+      "featuredCategory": "Audio",
+      "discountCode": "WINTER15",
+      "discountPct": 15
+    },
+    "pocketLaunch": {
+      "defaultTab": "overview",
+      "initialTheme": "light",
+      "statusItemsCount": 12
+    }
+  },
+  "pilotScope": {
+    "apps": [
+      "01-pocket-launch",
+      "02-ever-cart"
+    ],
+    "platforms": {
+      "01-pocket-launch": [
+        "ios",
+        "macos",
+        "android",
+        "web"
+      ],
+      "02-ever-cart": [
+        "ios",
+        "macos",
+        "web"
+      ]
+    },
+    "androidPilotFrameworks": [
+      "exact3-contract-ts-ibx-rust",
+      "exact3-contract-rust",
+      "android-views"
+    ]
+  }
+}

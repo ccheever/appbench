@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "nilk",
+  "displayName": "Nilk (Rust Native UIKit / Android Views)",
+  "category": "emerging-direct-rival",
+  "admissionState": "tracked",
+  "pilotEligible": true,
+  "multiProcessAccountingRequired": false,
+  "upstreamRepoUrl": "https://github.com/Nilk-Framework/nilk",
+  "packageIdentity": "nilk@0.0.12",
+  "licenseAudit": {
+    "spdx": "MIT OR Apache-2.0",
+    "allowsBenchmarkPublication": true,
+    "allowsReceiptRedistribution": true,
+    "status": "clear",
+    "notes": "Verified Rust framework Nilk 0.0.12 (commit da3f81b) rendering native UIKit views via objc2 + Taffy 0.16 + Tokio async pool + nilk-http/nilk-storage plugins."
+  },
+  "platforms": [
+    "ios",
+    "android"
+  ],
+  "architecture": "Pure Rust reactive virtual tree + Taffy 0.16 layout + native UIKit (objc2) / Android Views (JNI)",
+  "pinnedRelease": {
+    "version": "0.0.12 (main@da3f81b)",
+    "channel": "pinned-commit",
+    "commitSha": "da3f81b",
+    "verifiedAt": "2026-12-10"
+  },
+  "starter": {
+    "path": "frameworks/nilk/starter",
+    "plumbingOnlyAudited": true,
+    "buildCommands": {
+      "ios": "cargo nilk build ios --release && xcodebuild -configuration Release -sdk iphonesimulator build"
+    }
+  },
+  "docs": {
+    "sources": [
+      "https://github.com/Nilk-Framework/nilk",
+      "https://docs.nilk.dev"
+    ],
+    "skillPath": null
+  }
+}

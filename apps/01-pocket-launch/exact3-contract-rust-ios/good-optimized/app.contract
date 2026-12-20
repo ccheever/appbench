@@ -1,0 +1,213 @@
+routes nav:
+  home "/" render=build
+  notfound render=build
+
+type StatusItem = {
+  id: string,
+  service: string,
+  region: string,
+  state: string,
+  latencyMs: number,
+  uptimePct: number,
+  updatedAt: string,
+}
+
+type StatusSummary = {
+  operational: number,
+  degraded: number,
+  maintenance: number,
+}
+
+type StatusPayload = {
+  generatedAt: string,
+  seasonId: string,
+  summary: StatusSummary,
+  items: StatusItem[],
+}
+
+type LogEntry = {
+  id: string,
+  label: string,
+}
+
+source fetchStatus(nonce: string, tick: number) -> StatusPayload:
+  url "http://127.0.0.1:4747/api/v1/pocket/status?refresh={tick}"
+  header "X-AppBench-Run-Nonce" "{nonce}"
+
+component App:
+  derive rawNonce = searchParam(top(nav), "runNonce")
+  derive runNonce = rawNonce == "" ? "exact3-native" : rawNonce
+  state tick = 0
+  resource status = fetchStatus(runNonce, tick) as shape StatusPayload else empty()
+  state tab = "overview"
+  state region = "All" persist
+  state defaultRegion = "All" persist
+  state darkMode = false persist
+  state compact = false
+  state pingCount = 0
+  state seq = 0
+  state log: LogEntry[] = []
+  derive filtered = region == "All" ? status.items : status.items.filter(item => item.region == region)
+  derive loading = status.items.length == 0
+  derive bg = darkMode ? "#0f172a" : "#f1f5f9"
+  derive card = darkMode ? "#1e293b" : "#ffffff"
+  derive fg = darkMode ? "#f8fafc" : "#0f172a"
+  derive muted = darkMode ? "#cbd5e1" : "#475569"
+  derive borderC = darkMode ? "#334155" : "#e2e8f0"
+  derive accent = "#2563eb"
+  derive badgeBg = darkMode ? "#334155" : "#e2e8f0"
+  derive okBg = darkMode ? "#14532d" : "#dcfce7"
+  derive okFg = darkMode ? "#bbf7d0" : "#166534"
+  derive warnBg = darkMode ? "#78350f" : "#fef3c7"
+  derive warnFg = darkMode ? "#fde68a" : "#92400e"
+  derive infoBg = darkMode ? "#1e3a8a" : "#dbeafe"
+  derive infoFg = darkMode ? "#bfdbfe" : "#1e40af"
+  derive rowPad = compact ? 8 : 16
+  derive rowGap = compact ? 4 : 8
+  derive listGap = compact ? 6 : 10
+  action selectTab(t: string):
+    let n = seq + 1
+    seq = n
+    tab = t
+    log = log.concat([LogEntry(id=`e${n}`, label=`#${n} Switched to ${t} tab`)])
+  action setRegion(r: string):
+    let n = seq + 1
+    seq = n
+    region = r
+    log = log.concat([LogEntry(id=`e${n}`, label=`#${n} Region filter set to ${r}`)])
+  action setDefaultRegion(r: string):
+    let n = seq + 1
+    seq = n
+    defaultRegion = r
+    region = r
+    log = log.concat([LogEntry(id=`e${n}`, label=`#${n} Default region set to ${r}`)])
+  action refresh:
+    let n = seq + 1
+    let t = tick + 1
+    seq = n
+    tick = t
+    log = log.concat([LogEntry(id=`e${n}`, label=`#${n} Manual refresh requested`)])
+  action ping:
+    let n = seq + 1
+    let p = pingCount + 1
+    seq = n
+    pingCount = p
+    log = log.concat([LogEntry(id=`e${n}`, label=`#${n} Ping check ${p}`)])
+  action toggleTheme:
+    let n = seq + 1
+    let next = !darkMode
+    seq = n
+    darkMode = next
+    log = log.concat([LogEntry(id=`e${n}`, label=(next ? `#${n} Theme set to Dark` : `#${n} Theme set to Light`))])
+  action toggleDensity:
+    let n = seq + 1
+    let next = !compact
+    seq = n
+    compact = next
+    log = log.concat([LogEntry(id=`e${n}`, label=(next ? `#${n} Density set to Compact` : `#${n} Density set to Comfortable`))])
+  view:
+    column testId="app-root" width="100%" height="100vh" box-sizing="border-box" background-color=bg color=fg:
+      column flex=1 overflow-y="auto" width="100%" padding=16 box-sizing="border-box" gap=14:
+        if tab == "overview":
+          row gap=8 align-items="center" justify-content="space-between" width="100%":
+            column gap=2:
+              text "PocketLaunch" role="heading" font-size=26 font-weight=800
+              text `Generated ${status.generatedAt}` font-size=12 color=muted
+            button press=refresh testId="btn-refresh" aria-label="Refresh status" min-height=44 min-width=44 padding-left=14 padding-right=14 border-radius=10 border-width=0 background-color=accent color="#ffffff" font-weight=700 cursor="pointer":
+              text (loading ? "Loading…" : "Refresh")
+          if loading:
+            row testId="loading-indicator" padding=10 border-radius=10 background-color=card color=muted:
+              text "Loading live status…"
+          row gap=8 width="100%":
+            column flex=1 padding=12 gap=4 border-radius=12 background-color=card border-width=1 border-style="solid" border-color=borderC box-sizing="border-box":
+              text `${status.summary.operational}` testId="kpi-operational" font-size=26 font-weight=800 color=(darkMode ? "#86efac" : "#166534")
+              text "Operational" font-size=12 color=muted
+            column flex=1 padding=12 gap=4 border-radius=12 background-color=card border-width=1 border-style="solid" border-color=borderC box-sizing="border-box":
+              text `${status.summary.degraded}` testId="kpi-degraded" font-size=26 font-weight=800 color=(darkMode ? "#fcd34d" : "#92400e")
+              text "Degraded" font-size=12 color=muted
+            column flex=1 padding=12 gap=4 border-radius=12 background-color=card border-width=1 border-style="solid" border-color=borderC box-sizing="border-box":
+              text `${status.summary.maintenance}` testId="kpi-maintenance" font-size=26 font-weight=800 color=(darkMode ? "#93c5fd" : "#1e40af")
+              text "Maintenance" font-size=12 color=muted
+          row gap=6 flex-wrap="wrap" role="group" aria-label="Region filter":
+            button press=setRegion("All") testId="filter-region-all" min-height=44 padding-left=14 padding-right=14 border-radius=22 border-width=1 border-style="solid" border-color=borderC background-color=(region == "All" ? accent : card) color=(region == "All" ? "#ffffff" : fg) cursor="pointer":
+              text "All"
+            button press=setRegion("us-west-2") testId="filter-region-us-west-2" min-height=44 padding-left=14 padding-right=14 border-radius=22 border-width=1 border-style="solid" border-color=borderC background-color=(region == "us-west-2" ? accent : card) color=(region == "us-west-2" ? "#ffffff" : fg) cursor="pointer":
+              text "us-west-2"
+            button press=setRegion("us-east-1") testId="filter-region-us-east-1" min-height=44 padding-left=14 padding-right=14 border-radius=22 border-width=1 border-style="solid" border-color=borderC background-color=(region == "us-east-1" ? accent : card) color=(region == "us-east-1" ? "#ffffff" : fg) cursor="pointer":
+              text "us-east-1"
+            button press=setRegion("eu-central-1") testId="filter-region-eu-central-1" min-height=44 padding-left=14 padding-right=14 border-radius=22 border-width=1 border-style="solid" border-color=borderC background-color=(region == "eu-central-1" ? accent : card) color=(region == "eu-central-1" ? "#ffffff" : fg) cursor="pointer":
+              text "eu-central-1"
+            button press=setRegion("ap-northeast-1") testId="filter-region-ap-northeast-1" min-height=44 padding-left=14 padding-right=14 border-radius=22 border-width=1 border-style="solid" border-color=borderC background-color=(region == "ap-northeast-1" ? accent : card) color=(region == "ap-northeast-1" ? "#ffffff" : fg) cursor="pointer":
+              text "ap-northeast-1"
+          column testId="service-list" role="list" gap=listGap width="100%":
+            for item in filtered key=item.id:
+              column testId=`service-row-${item.id}` role="listitem" padding=rowPad gap=rowGap border-radius=12 background-color=card border-width=1 border-style="solid" border-color=borderC width="100%" box-sizing="border-box":
+                row gap=8 align-items="center" justify-content="space-between" flex-wrap="wrap":
+                  text item.service font-size=16 font-weight=700
+                  text item.state padding-left=10 padding-right=10 padding-top=3 padding-bottom=3 border-radius=12 font-size=12 font-weight=700 text-transform="capitalize" background-color=(item.state == "operational" ? okBg : (item.state == "degraded" ? warnBg : infoBg)) color=(item.state == "operational" ? okFg : (item.state == "degraded" ? warnFg : infoFg))
+                row gap=10 align-items="center" flex-wrap="wrap":
+                  text item.region padding-left=8 padding-right=8 padding-top=2 padding-bottom=2 border-radius=6 font-size=12 background-color=badgeBg color=fg
+                  text `${item.latencyMs} ms` font-size=13 color=muted
+                  text `${item.uptimePct}%` font-size=13 color=muted
+                if !compact:
+                  text `Updated ${item.updatedAt}` font-size=12 color=muted
+        elif tab == "activity":
+          text "Activity" role="heading" font-size=26 font-weight=800
+          column padding=16 gap=10 border-radius=12 background-color=card border-width=1 border-style="solid" border-color=borderC width="100%" box-sizing="border-box":
+            text "Ping checks" font-size=13 color=muted
+            text `${pingCount}` testId="ping-count" font-size=34 font-weight=800
+            button press=ping testId="btn-ping-check" aria-label="Ping Check" min-height=44 padding-left=16 padding-right=16 border-radius=10 border-width=0 background-color=accent color="#ffffff" font-weight=700 cursor="pointer":
+              text "Ping Check"
+          text "Session log" font-size=16 font-weight=700
+          column testId="activity-log" role="list" gap=6 width="100%":
+            if log.length == 0:
+              text "No activity yet — interact with the app to record events." color=muted font-size=14
+            for entry in log key=entry.id:
+              row role="listitem" padding=10 border-radius=8 background-color=card border-width=1 border-style="solid" border-color=borderC width="100%" box-sizing="border-box":
+                text entry.label font-size=14
+        else:
+          text "Settings" role="heading" font-size=26 font-weight=800
+          column padding=16 gap=12 border-radius=12 background-color=card border-width=1 border-style="solid" border-color=borderC width="100%" box-sizing="border-box":
+            row justify-content="space-between" align-items="center" gap=8:
+              column gap=2:
+                text "Theme" font-weight=700
+                text (darkMode ? "Dark" : "Light") font-size=13 color=muted
+              button press=toggleTheme testId="toggle-theme" role="switch" aria-checked=darkMode aria-label="Dark theme" min-height=44 min-width=88 border-radius=22 border-width=0 background-color=(darkMode ? accent : badgeBg) color=(darkMode ? "#ffffff" : fg) font-weight=700 cursor="pointer":
+                text (darkMode ? "Dark" : "Light")
+            row justify-content="space-between" align-items="center" gap=8:
+              column gap=2:
+                text "Density" font-weight=700
+                text (compact ? "Compact" : "Comfortable") font-size=13 color=muted
+              button press=toggleDensity testId="toggle-density" role="switch" aria-checked=compact aria-label="Compact density" min-height=44 min-width=88 border-radius=22 border-width=0 background-color=(compact ? accent : badgeBg) color=(compact ? "#ffffff" : fg) font-weight=700 cursor="pointer":
+                text (compact ? "Compact" : "Comfortable")
+          column padding=16 gap=10 border-radius=12 background-color=card border-width=1 border-style="solid" border-color=borderC width="100%" box-sizing="border-box":
+            text "Default region" font-weight=700
+            row testId="select-default-region" role="radiogroup" aria-label="Default region" gap=6 flex-wrap="wrap":
+              button press=setDefaultRegion("All") testId="default-region-all" min-height=44 padding-left=12 padding-right=12 border-radius=10 border-width=0 background-color=(defaultRegion == "All" ? accent : badgeBg) color=(defaultRegion == "All" ? "#ffffff" : fg) cursor="pointer":
+                text "All"
+              button press=setDefaultRegion("us-west-2") testId="default-region-us-west-2" min-height=44 padding-left=12 padding-right=12 border-radius=10 border-width=0 background-color=(defaultRegion == "us-west-2" ? accent : badgeBg) color=(defaultRegion == "us-west-2" ? "#ffffff" : fg) cursor="pointer":
+                text "us-west-2"
+              button press=setDefaultRegion("us-east-1") testId="default-region-us-east-1" min-height=44 padding-left=12 padding-right=12 border-radius=10 border-width=0 background-color=(defaultRegion == "us-east-1" ? accent : badgeBg) color=(defaultRegion == "us-east-1" ? "#ffffff" : fg) cursor="pointer":
+                text "us-east-1"
+              button press=setDefaultRegion("eu-central-1") testId="default-region-eu-central-1" min-height=44 padding-left=12 padding-right=12 border-radius=10 border-width=0 background-color=(defaultRegion == "eu-central-1" ? accent : badgeBg) color=(defaultRegion == "eu-central-1" ? "#ffffff" : fg) cursor="pointer":
+                text "eu-central-1"
+              button press=setDefaultRegion("ap-northeast-1") testId="default-region-ap-northeast-1" min-height=44 padding-left=12 padding-right=12 border-radius=10 border-width=0 background-color=(defaultRegion == "ap-northeast-1" ? accent : badgeBg) color=(defaultRegion == "ap-northeast-1" ? "#ffffff" : fg) cursor="pointer":
+                text "ap-northeast-1"
+          column padding=16 gap=8 border-radius=12 background-color=card border-width=1 border-style="solid" border-color=borderC width="100%" box-sizing="border-box":
+            text "About / Build Info" font-weight=700
+            row gap=8 justify-content="space-between" flex-wrap="wrap":
+              text "AppBench Season" color=muted font-size=14
+              text status.seasonId testId="about-season" font-weight=700 font-size=14
+            row gap=8 justify-content="space-between" flex-wrap="wrap":
+              text "Fixture URL" color=muted font-size=14
+              text "http://127.0.0.1:4747" testId="about-fixture-url" font-size=14
+            row gap=8 justify-content="space-between" flex-wrap="wrap":
+              text "Run nonce" color=muted font-size=14
+              text runNonce font-size=14
+      row role="tablist" width="100%" padding=6 gap=6 box-sizing="border-box" background-color=card border-top-width=1 border-top-style="solid" border-top-color=borderC:
+        button press=selectTab("overview") testId="tab-overview" role="tab" aria-selected=(tab == "overview") flex=1 min-height=48 border-radius=10 border-width=0 background-color=(tab == "overview" ? accent : card) color=(tab == "overview" ? "#ffffff" : fg) font-weight=700 cursor="pointer":
+          text "Overview"
+        button press=selectTab("activity") testId="tab-activity" role="tab" aria-selected=(tab == "activity") flex=1 min-height=48 border-radius=10 border-width=0 background-color=(tab == "activity" ? accent : card) color=(tab == "activity" ? "#ffffff" : fg) font-weight=700 cursor="pointer":
+          text "Activity"
+        button press=selectTab("settings") testId="tab-settings" role="tab" aria-selected=(tab == "settings") flex=1 min-height=48 border-radius=10 border-width=0 background-color=(tab == "settings" ? accent : card) color=(tab == "settings" ? "#ffffff" : fg) font-weight=700 cursor="pointer":
+          text "Settings"

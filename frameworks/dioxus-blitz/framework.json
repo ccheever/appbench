@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "dioxus-blitz",
+  "displayName": "Dioxus Desktop (Blitz)",
+  "category": "desktop-native-gpu",
+  "admissionState": "tracked",
+  "pilotEligible": true,
+  "multiProcessAccountingRequired": false,
+  "upstreamRepoUrl": "https://github.com/DioxusLabs/dioxus",
+  "packageIdentity": "dioxus@0.7.10",
+  "licenseAudit": {
+    "spdx": "MIT OR Apache-2.0",
+    "allowsBenchmarkPublication": true,
+    "allowsReceiptRedistribution": true,
+    "status": "clear",
+    "notes": "Native Rust HTML/CSS + Taffy + Stylo + Vello (dioxus-native 0.7.10) + wasm32 Web (dioxus-web 0.7.10)."
+  },
+  "platforms": [
+    "macos",
+    "web",
+    "windows",
+    "linux"
+  ],
+  "architecture": "Rust reactive RSX + Blitz (Stylo CSS + Taffy + Vello GPU) on macOS / wasm32 DOM on Web",
+  "pinnedRelease": {
+    "version": "0.7.10 (dioxus-native 0.7.10)",
+    "channel": "tagged-release",
+    "commitSha": null,
+    "verifiedAt": "2026-12-10"
+  },
+  "starter": {
+    "path": "frameworks/dioxus-blitz/starter-macos",
+    "plumbingOnlyAudited": true,
+    "buildCommands": {
+      "macos": "cargo build --release",
+      "web": "cargo build --release --target wasm32-unknown-unknown && wasm-bindgen --target web"
+    }
+  },
+  "docs": {
+    "sources": [
+      "https://dioxuslabs.com/learn/0.6/"
+    ],
+    "skillPath": null
+  }
+}

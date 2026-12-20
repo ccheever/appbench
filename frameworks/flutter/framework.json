@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "flutter",
+  "displayName": "Flutter (Impeller)",
+  "category": "cross-platform-established",
+  "admissionState": "tracked",
+  "pilotEligible": true,
+  "multiProcessAccountingRequired": false,
+  "upstreamRepoUrl": "https://github.com/flutter/flutter",
+  "packageIdentity": "flutter",
+  "licenseAudit": {
+    "spdx": "BSD-3-Clause",
+    "allowsBenchmarkPublication": true,
+    "allowsReceiptRedistribution": true,
+    "status": "clear",
+    "notes": "Impeller enabled on iOS/Android."
+  },
+  "platforms": [
+    "ios",
+    "android",
+    "macos",
+    "windows",
+    "linux",
+    "web"
+  ],
+  "architecture": "Dart AOT + Impeller / Skia custom GPU renderer",
+  "pinnedRelease": {
+    "version": "3.50.1",
+    "channel": "tagged-release",
+    "commitSha": "ae9b586f34",
+    "verifiedAt": "2026-12-09"
+  },
+  "starter": {
+    "path": "frameworks/flutter/starter",
+    "plumbingOnlyAudited": false,
+    "buildCommands": {
+      "ios": "flutter build ipa --release",
+      "macos": "flutter build macos --release",
+      "android": "flutter build appbundle --release",
+      "web": "flutter build web --release"
+    }
+  },
+  "docs": {
+    "sources": [
+      "https://docs.flutter.dev"
+    ],
+    "skillPath": null
+  }
+}

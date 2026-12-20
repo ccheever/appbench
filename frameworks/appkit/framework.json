@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "appkit",
+  "displayName": "AppKit (Swift)",
+  "category": "native-baseline",
+  "admissionState": "tracked",
+  "pilotEligible": true,
+  "multiProcessAccountingRequired": false,
+  "upstreamRepoUrl": "https://developer.apple.com/documentation/appkit",
+  "packageIdentity": "apple-macos-sdk-appkit",
+  "licenseAudit": {
+    "spdx": "Apple-SDK",
+    "allowsBenchmarkPublication": true,
+    "allowsReceiptRedistribution": true,
+    "status": "clear",
+    "notes": "Native macOS baseline."
+  },
+  "platforms": [
+    "macos"
+  ],
+  "architecture": "Native Swift + AppKit + CoreAnimation + NSTableView/NSCollectionView",
+  "pinnedRelease": {
+    "version": "Xcode-27.2",
+    "channel": "os-sdk",
+    "commitSha": null,
+    "verifiedAt": "2026-12-09"
+  },
+  "starter": {
+    "path": "frameworks/appkit/starter",
+    "plumbingOnlyAudited": false,
+    "buildCommands": {
+      "macos": "xcodegen generate && xcodebuild -project AppBenchAppKit.xcodeproj -scheme AppBenchAppKit -configuration Release build"
+    }
+  },
+  "docs": {
+    "sources": [
+      "https://developer.apple.com/documentation/appkit"
+    ],
+    "skillPath": null
+  }
+}

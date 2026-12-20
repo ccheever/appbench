@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "whisker",
+  "displayName": "Whisker",
+  "category": "emerging-direct-rival",
+  "admissionState": "tracked",
+  "pilotEligible": true,
+  "multiProcessAccountingRequired": false,
+  "upstreamRepoUrl": "https://github.com/whiskerrs/whisker",
+  "packageIdentity": "whisker@0.19.3",
+  "licenseAudit": {
+    "spdx": "MIT OR Apache-2.0",
+    "allowsBenchmarkPublication": true,
+    "allowsReceiptRedistribution": true,
+    "status": "clear",
+    "notes": "Verified Rust crate whisker 0.19.3 on Air toolchain (Web wasm32 + macOS native .app + iOS)."
+  },
+  "platforms": [
+    "ios",
+    "android",
+    "macos",
+    "web"
+  ],
+  "architecture": "Pure Rust macro UI (render!/css!) targeting native iOS/macOS/Android views and wasm32 Web",
+  "pinnedRelease": {
+    "version": "0.19.3",
+    "channel": "tagged-release",
+    "commitSha": null,
+    "verifiedAt": "2026-12-10"
+  },
+  "starter": {
+    "path": "frameworks/whisker/starter",
+    "plumbingOnlyAudited": true,
+    "buildCommands": {
+      "ios": "whisker build ipa",
+      "macos": "whisker build macos",
+      "web": "whisker build web",
+      "android": "whisker build apk"
+    }
+  },
+  "docs": {
+    "sources": [
+      "https://github.com/whiskerrs/whisker"
+    ],
+    "skillPath": null
+  }
+}

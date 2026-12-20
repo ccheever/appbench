@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "capacitor",
+  "displayName": "Capacitor (WebView Baseline)",
+  "category": "desktop-web-shell",
+  "admissionState": "candidate",
+  "pilotEligible": false,
+  "multiProcessAccountingRequired": true,
+  "upstreamRepoUrl": "https://github.com/ionic-team/capacitor",
+  "packageIdentity": "@capacitor/core",
+  "licenseAudit": {
+    "spdx": "MIT",
+    "allowsBenchmarkPublication": true,
+    "allowsReceiptRedistribution": true,
+    "status": "clear",
+    "notes": "Mobile WebView reference baseline."
+  },
+  "platforms": [
+    "ios",
+    "android",
+    "web"
+  ],
+  "architecture": "System WebView (WKWebView / Android WebView) + web bundle",
+  "pinnedRelease": {
+    "version": null,
+    "channel": "tagged-release",
+    "commitSha": null,
+    "verifiedAt": null
+  },
+  "starter": {
+    "path": null,
+    "plumbingOnlyAudited": false,
+    "buildCommands": {}
+  },
+  "docs": {
+    "sources": [
+      "https://capacitorjs.com/docs"
+    ],
+    "skillPath": null
+  }
+}

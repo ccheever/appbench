@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "avalonia",
+  "displayName": "Avalonia UI",
+  "category": "desktop-native-gpu",
+  "admissionState": "candidate",
+  "pilotEligible": false,
+  "multiProcessAccountingRequired": false,
+  "upstreamRepoUrl": "https://github.com/AvaloniaUI/Avalonia",
+  "packageIdentity": "Avalonia",
+  "licenseAudit": {
+    "spdx": "MIT",
+    "allowsBenchmarkPublication": true,
+    "allowsReceiptRedistribution": true,
+    "status": "clear",
+    "notes": "Phase 4 / Wave 2 onboarding."
+  },
+  "platforms": [
+    "macos",
+    "windows",
+    "linux",
+    "ios",
+    "android",
+    "web"
+  ],
+  "architecture": ".NET / C# + Skia custom renderer",
+  "pinnedRelease": {
+    "version": null,
+    "channel": "tagged-release",
+    "commitSha": null,
+    "verifiedAt": null
+  },
+  "starter": {
+    "path": null,
+    "plumbingOnlyAudited": false,
+    "buildCommands": {}
+  },
+  "docs": {
+    "sources": [
+      "https://docs.avaloniaui.net"
+    ],
+    "skillPath": null
+  }
+}

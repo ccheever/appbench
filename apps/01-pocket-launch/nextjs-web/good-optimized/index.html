@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>PocketLaunch</title>
+    <script>
+      (function () {
+        try {
+          var t = window.localStorage.getItem("pocketlaunch.theme");
+          var theme = t === "dark" ? "dark" : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+          document.documentElement.style.colorScheme = theme;
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+        try {
+          var p = new URLSearchParams(window.location.search);
+          var base = (p.get("fixtureBaseUrl") || "http://127.0.0.1:4747").replace(/\/+$/, "");
+          var nonce = p.get("runNonce") || "dev-local";
+          try {
+            var l = document.createElement("link");
+            l.rel = "preconnect";
+            l.href = new URL(base).origin;
+            l.crossOrigin = "anonymous";
+            document.head.appendChild(l);
+          } catch (e) {}
+          var pr = fetch(base + "/api/v1/pocket/status", {
+            method: "GET",
+            headers: { "X-AppBench-Run-Nonce": nonce, Accept: "application/json" },
+            cache: "no-store"
+          }).then(function (r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          });
+          pr.catch(function () {});
+          window.__plStatus = pr;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

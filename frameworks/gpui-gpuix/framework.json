@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "gpui-gpuix",
+  "displayName": "GPUI (Rust) / gpuix",
+  "category": "desktop-native-gpu",
+  "admissionState": "tracked",
+  "pilotEligible": true,
+  "multiProcessAccountingRequired": false,
+  "upstreamRepoUrl": "https://github.com/zed-industries/zed",
+  "packageIdentity": "gpui@0.2.2",
+  "licenseAudit": {
+    "spdx": "Apache-2.0",
+    "allowsBenchmarkPublication": true,
+    "allowsReceiptRedistribution": true,
+    "status": "clear",
+    "notes": "Verified native Rust GPUI 0.2.2 Metal macOS Release build."
+  },
+  "platforms": [
+    "macos",
+    "linux",
+    "windows"
+  ],
+  "architecture": "Rust GPU UI (Metal/Vulkan/DirectX) + Taffy layout",
+  "pinnedRelease": {
+    "version": "0.2.2",
+    "channel": "tagged-release",
+    "commitSha": null,
+    "verifiedAt": "2026-12-10"
+  },
+  "starter": {
+    "path": "frameworks/gpui-gpuix/starter",
+    "plumbingOnlyAudited": true,
+    "buildCommands": {
+      "macos": "cargo build --release"
+    }
+  },
+  "docs": {
+    "sources": [
+      "https://www.gpui.rs"
+    ],
+    "skillPath": null
+  }
+}

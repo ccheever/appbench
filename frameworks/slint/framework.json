@@ -1,0 +1,43 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "slint",
+  "displayName": "Slint",
+  "category": "desktop-native-gpu",
+  "admissionState": "candidate",
+  "pilotEligible": false,
+  "multiProcessAccountingRequired": false,
+  "upstreamRepoUrl": "https://github.com/slint-ui/slint",
+  "packageIdentity": "slint",
+  "licenseAudit": {
+    "spdx": "GPL-3.0-only OR Royalty-free-Desktop",
+    "allowsBenchmarkPublication": null,
+    "allowsReceiptRedistribution": null,
+    "status": "pending",
+    "notes": "Verify GPL-3.0 public repo compatibility for AppBench receipts."
+  },
+  "platforms": [
+    "macos",
+    "windows",
+    "linux",
+    "android",
+    "ios"
+  ],
+  "architecture": "Declarative .slint DSL compiled to Rust/C++ + FemtoVG/Skia renderer",
+  "pinnedRelease": {
+    "version": null,
+    "channel": "tagged-release",
+    "commitSha": null,
+    "verifiedAt": null
+  },
+  "starter": {
+    "path": null,
+    "plumbingOnlyAudited": false,
+    "buildCommands": {}
+  },
+  "docs": {
+    "sources": [
+      "https://docs.slint.dev"
+    ],
+    "skillPath": null
+  }
+}

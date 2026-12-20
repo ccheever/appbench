@@ -1,0 +1,1048 @@
+{
+  "benchmark": "05-bouncing-balls",
+  "date": "2026-12-10",
+  "devices": {
+    "ipad": {
+      "device": "iPad Pro 12.9\" M1 (120 Hz)",
+      "maxHz": 120,
+      "frameworks": {
+        "uikit": {
+          "displayName": "UIKit",
+          "version": "iOS 26 (UIKit)",
+          "sweeps": {
+            "100": {
+              "fps": 120.0,
+              "rawFrames": 1561,
+              "missedFrames": 0,
+              "busyMsPerFrame": 1.3,
+              "procCpuPct": 16.3,
+              "mainCpuPct": 16.0,
+              "peakMemMiB": 9.4,
+              "endMemMiB": 9.4
+            },
+            "250": {
+              "fps": 120.0,
+              "rawFrames": 1561,
+              "missedFrames": 0,
+              "busyMsPerFrame": 1.87,
+              "procCpuPct": 23.0,
+              "mainCpuPct": 22.7,
+              "peakMemMiB": 9.9,
+              "endMemMiB": 9.9
+            },
+            "500": {
+              "fps": 120.0,
+              "rawFrames": 1561,
+              "missedFrames": 0,
+              "busyMsPerFrame": 2.66,
+              "procCpuPct": 32.5,
+              "mainCpuPct": 32.2,
+              "peakMemMiB": 11.0,
+              "endMemMiB": 11.0
+            },
+            "1000": {
+              "fps": 120.0,
+              "rawFrames": 1561,
+              "missedFrames": 0,
+              "busyMsPerFrame": 3.37,
+              "procCpuPct": 40.7,
+              "mainCpuPct": 40.5,
+              "peakMemMiB": 13.2,
+              "endMemMiB": 12.9
+            },
+            "2000": {
+              "fps": 120.0,
+              "rawFrames": 1561,
+              "missedFrames": 0,
+              "busyMsPerFrame": 3.66,
+              "procCpuPct": 43.9,
+              "mainCpuPct": 43.8,
+              "peakMemMiB": 16.5,
+              "endMemMiB": 16.5
+            },
+            "4000": {
+              "fps": 101.9,
+              "rawFrames": 1325,
+              "missedFrames": 235,
+              "busyMsPerFrame": 5.59,
+              "procCpuPct": 57.2,
+              "mainCpuPct": 57.0,
+              "peakMemMiB": 25.0,
+              "endMemMiB": 23.8
+            },
+            "6000": {
+              "fps": 52.5,
+              "rawFrames": 682,
+              "missedFrames": 878,
+              "busyMsPerFrame": 16.98,
+              "procCpuPct": 89.4,
+              "mainCpuPct": 89.2,
+              "peakMemMiB": 32.1,
+              "endMemMiB": 30.6
+            }
+          }
+        },
+        "exact3": {
+          "displayName": "Exact3",
+          "version": "PR #390 (worker + compositor translate)",
+          "sweeps": {
+            "100": {
+              "fps": 120.0,
+              "frames": 1561,
+              "seconds": 13.0,
+              "busyMsPerFrame": 1.66,
+              "procCpuPct": 48.7,
+              "mainCpuPct": 23.0,
+              "peakMemMiB": 10.7,
+              "droppedFrames": 0,
+              "thermalEnd": 0
+            },
+            "250": {
+              "fps": 120.0,
+              "frames": 1561,
+              "seconds": 13.0,
+              "busyMsPerFrame": 1.81,
+              "procCpuPct": 63.0,
+              "mainCpuPct": 25.9,
+              "peakMemMiB": 12.7,
+              "droppedFrames": 0,
+              "thermalEnd": 0
+            },
+            "500": {
+              "fps": 120.0,
+              "frames": 1561,
+              "seconds": 13.0,
+              "busyMsPerFrame": 2.02,
+              "procCpuPct": 66.0,
+              "mainCpuPct": 28.5,
+              "peakMemMiB": 16.0,
+              "droppedFrames": 0,
+              "thermalEnd": 0
+            },
+            "1000": {
+              "fps": 120.0,
+              "frames": 1561,
+              "seconds": 13.0,
+              "busyMsPerFrame": 3.32,
+              "procCpuPct": 102.0,
+              "mainCpuPct": 45.0,
+              "peakMemMiB": 22.7,
+              "droppedFrames": 0,
+              "thermalEnd": 0
+            },
+            "2000": {
+              "fps": 120.0,
+              "frames": 1561,
+              "seconds": 13.0,
+              "busyMsPerFrame": 5.42,
+              "procCpuPct": 170.7,
+              "mainCpuPct": 71.3,
+              "peakMemMiB": 35.5,
+              "droppedFrames": 0,
+              "thermalEnd": 0
+            },
+            "4000": {
+              "fps": 119.5,
+              "frames": 1555,
+              "seconds": 13.0,
+              "busyMsPerFrame": 5.64,
+              "procCpuPct": 176.7,
+              "mainCpuPct": 72.4,
+              "peakMemMiB": 61.9,
+              "droppedFrames": 0,
+              "thermalEnd": 0
+            }
+          },
+          "notes": "Exact3 Contract (Slate v1) compositor-only `translate` (Table::Transform + TransformHost batched CATransaction + LeafBindingPlan direct reactive updates + zero-heap eval) on N individual circular box views updated every 8 ms; visually verified on Simulator."
+        },
+        "nsh": {
+          "displayName": "NSH",
+          "version": "0.9.0",
+          "sweeps": {
+            "100": {
+              "fps": 120.0,
+              "rawFrames": 1561,
+              "missedFrames": 0,
+              "busyMsPerFrame": 0.38,
+              "procCpuPct": 15.2,
+              "mainCpuPct": 5.1,
+              "peakMemMiB": 14.9,
+              "endMemMiB": 14.7
+            },
+            "250": {
+              "fps": 120.0,
+              "rawFrames": 1561,
+              "missedFrames": 0,
+              "busyMsPerFrame": 0.38,
+              "procCpuPct": 15.2,
+              "mainCpuPct": 5.1,
+              "peakMemMiB": 14.6,
+              "endMemMiB": 14.6
+            },
+            "500": {
+              "fps": 120.0,
+              "rawFrames": 1561,
+              "missedFrames": 0,
+              "busyMsPerFrame": 0.43,
+              "procCpuPct": 15.9,
+              "mainCpuPct": 5.7,
+              "peakMemMiB": 14.7,
+              "endMemMiB": 14.7
+            },
+            "1000": {
+              "fps": 120.0,
+              "rawFrames": 1561,
+              "missedFrames": 0,
+              "busyMsPerFrame": 0.44,
+              "procCpuPct": 16.1,
+              "mainCpuPct": 5.9,
+              "peakMemMiB": 14.8,
+              "endMemMiB": 14.6
+            },
+            "2000": {
+              "fps": 120.0,
+              "rawFrames": 1561,
+              "missedFrames": 0,
+              "busyMsPerFrame": 0.44,
+              "procCpuPct": 16.1,
+              "mainCpuPct": 5.8,
+              "peakMemMiB": 14.6,
+              "endMemMiB": 14.5
+            },
+            "4000": {
+              "fps": 120.0,
+              "rawFrames": 1561,
+              "missedFrames": 0,
+              "busyMsPerFrame": 0.44,
+              "procCpuPct": 16.2,
+              "mainCpuPct": 5.9,
+              "peakMemMiB": 14.6,
+              "endMemMiB": 14.5
+            }
+          }
+        },
+        "nitroui": {
+          "displayName": "NitroUI",
+          "version": "0.5.0",
+          "sweeps": {
+            "100": {
+              "fps": 120.0,
+              "rawFrames": 1561,
+              "missedFrames": 0,
+              "busyMsPerFrame": 2.94,
+              "procCpuPct": 35.7,
+              "mainCpuPct": 35.2,
+              "peakMemMiB": 18.9,
+              "endMemMiB": 18.9
+            },
+            "250": {
+              "fps": 120.0,
+              "rawFrames": 1561,
+              "missedFrames": 0,
+              "busyMsPerFrame": 3.72,
+              "procCpuPct": 45.0,
+              "mainCpuPct": 44.6,
+              "peakMemMiB": 36.1,
+              "endMemMiB": 36.1
+            },
+            "500": {
+              "fps": 120.0,
+              "rawFrames": 1561,
+              "missedFrames": 0,
+              "busyMsPerFrame": 4.07,
+              "procCpuPct": 49.3,
+              "mainCpuPct": 49.0,
+              "peakMemMiB": 41.2,
+              "endMemMiB": 21.2
+            },
+            "1000": {
+              "fps": 118.0,
+              "rawFrames": 1534,
+              "missedFrames": 26,
+              "busyMsPerFrame": 6.13,
+              "procCpuPct": 73.2,
+              "mainCpuPct": 72.5,
+              "peakMemMiB": 28.1,
+              "endMemMiB": 28.0
+            },
+            "2000": {
+              "fps": 93.3,
+              "rawFrames": 1213,
+              "missedFrames": 347,
+              "busyMsPerFrame": 10.63,
+              "procCpuPct": 100.7,
+              "mainCpuPct": 99.2,
+              "peakMemMiB": 41.9,
+              "endMemMiB": 41.1
+            },
+            "4000": {
+              "fps": 50.6,
+              "rawFrames": 658,
+              "missedFrames": 902,
+              "busyMsPerFrame": 19.69,
+              "procCpuPct": 102.1,
+              "mainCpuPct": 99.6,
+              "peakMemMiB": 61.3,
+              "endMemMiB": 57.3
+            }
+          }
+        },
+        "one": {
+          "displayName": "One",
+          "version": "3.2.4",
+          "sweeps": {
+            "100": {
+              "fps": 120.0,
+              "rawFrames": 1561,
+              "missedFrames": 0,
+              "busyMsPerFrame": 2.87,
+              "procCpuPct": 34.6,
+              "mainCpuPct": 34.6,
+              "peakMemMiB": 28.8,
+              "endMemMiB": 25.3
+            },
+            "250": {
+              "fps": 120.0,
+              "rawFrames": 1561,
+              "missedFrames": 0,
+              "busyMsPerFrame": 3.26,
+              "procCpuPct": 39.4,
+              "mainCpuPct": 39.3,
+              "peakMemMiB": 33.6,
+              "endMemMiB": 30.0
+            },
+            "500": {
+              "fps": 120.0,
+              "rawFrames": 1561,
+              "missedFrames": 0,
+              "busyMsPerFrame": 3.81,
+              "procCpuPct": 46.0,
+              "mainCpuPct": 45.9,
+              "peakMemMiB": 42.3,
+              "endMemMiB": 38.5
+            },
+            "1000": {
+              "fps": 114.0,
+              "rawFrames": 1482,
+              "missedFrames": 78,
+              "busyMsPerFrame": 7.45,
+              "procCpuPct": 85.2,
+              "mainCpuPct": 84.9,
+              "peakMemMiB": 62.0,
+              "endMemMiB": 55.0
+            },
+            "2000": {
+              "fps": 40.2,
+              "rawFrames": 522,
+              "missedFrames": 1038,
+              "busyMsPerFrame": 19.2,
+              "procCpuPct": 77.7,
+              "mainCpuPct": 77.2,
+              "peakMemMiB": 87.9,
+              "endMemMiB": 80.5
+            },
+            "4000": {
+              "fps": 18.4,
+              "rawFrames": 239,
+              "missedFrames": 1321,
+              "busyMsPerFrame": 49.86,
+              "procCpuPct": 92.4,
+              "mainCpuPct": 91.7,
+              "peakMemMiB": 132.2,
+              "endMemMiB": 115.2
+            },
+            "6000": {
+              "fps": 9.9,
+              "rawFrames": 129,
+              "missedFrames": 1431,
+              "busyMsPerFrame": 97.74,
+              "procCpuPct": 97.5,
+              "mainCpuPct": 96.7,
+              "peakMemMiB": 199.7,
+              "endMemMiB": 164.2
+            }
+          }
+        },
+        "expo": {
+          "displayName": "Expo (RN)",
+          "version": "58.1.2 / RN 0.88.2",
+          "sweeps": {
+            "100": {
+              "fps": 120.0,
+              "rawFrames": 1561,
+              "missedFrames": 0,
+              "busyMsPerFrame": 0.42,
+              "procCpuPct": 47.2,
+              "mainCpuPct": 5.2,
+              "peakMemMiB": 68.6,
+              "endMemMiB": 49.6
+            },
+            "250": {
+              "fps": 120.0,
+              "rawFrames": 1561,
+              "missedFrames": 0,
+              "busyMsPerFrame": 0.79,
+              "procCpuPct": 59.2,
+              "mainCpuPct": 9.7,
+              "peakMemMiB": 36.7,
+              "endMemMiB": 30.2
+            },
+            "500": {
+              "fps": 120.0,
+              "rawFrames": 1561,
+              "missedFrames": 0,
+              "busyMsPerFrame": 1.15,
+              "procCpuPct": 116.7,
+              "mainCpuPct": 13.9,
+              "peakMemMiB": 56.0,
+              "endMemMiB": 55.7
+            },
+            "1000": {
+              "fps": 120.0,
+              "rawFrames": 1561,
+              "missedFrames": 0,
+              "busyMsPerFrame": 1.39,
+              "procCpuPct": 120.8,
+              "mainCpuPct": 16.9,
+              "peakMemMiB": 62.3,
+              "endMemMiB": 61.8
+            },
+            "2000": {
+              "fps": 120.0,
+              "rawFrames": 1561,
+              "missedFrames": 0,
+              "busyMsPerFrame": 0.91,
+              "procCpuPct": 114.7,
+              "mainCpuPct": 11.0,
+              "peakMemMiB": 83.2,
+              "endMemMiB": 75.7
+            },
+            "4000": {
+              "fps": 120.0,
+              "rawFrames": 1561,
+              "missedFrames": 0,
+              "busyMsPerFrame": 0.91,
+              "procCpuPct": 115.2,
+              "mainCpuPct": 11.0,
+              "peakMemMiB": 135.9,
+              "endMemMiB": 112.8
+            }
+          }
+        },
+        "swiftui": {
+          "displayName": "SwiftUI",
+          "version": "iOS 26 (SwiftUI)",
+          "sweeps": {
+            "100": {
+              "fps": 120.0,
+              "rawFrames": 1561,
+              "missedFrames": 0,
+              "busyMsPerFrame": 3.54,
+              "procCpuPct": 42.8,
+              "mainCpuPct": 42.7,
+              "peakMemMiB": 13.2,
+              "endMemMiB": 13.2
+            },
+            "250": {
+              "fps": 120.0,
+              "rawFrames": 1561,
+              "missedFrames": 0,
+              "busyMsPerFrame": 3.71,
+              "procCpuPct": 44.8,
+              "mainCpuPct": 44.7,
+              "peakMemMiB": 15.7,
+              "endMemMiB": 15.6
+            },
+            "500": {
+              "fps": 118.6,
+              "rawFrames": 1542,
+              "missedFrames": 18,
+              "busyMsPerFrame": 6.41,
+              "procCpuPct": 76.2,
+              "mainCpuPct": 76.1,
+              "peakMemMiB": 17.8,
+              "endMemMiB": 17.7
+            },
+            "1000": {
+              "fps": 20.8,
+              "rawFrames": 270,
+              "missedFrames": 1290,
+              "busyMsPerFrame": 45.39,
+              "procCpuPct": 94.5,
+              "mainCpuPct": 94.4,
+              "peakMemMiB": 22.4,
+              "endMemMiB": 22.1
+            }
+          }
+        },
+        "whisker": {
+          "displayName": "Whisker",
+          "version": "0.18.1",
+          "sweeps": {
+            "100": {
+              "fps": 120.0,
+              "rawFrames": 1561,
+              "missedFrames": 0,
+              "busyMsPerFrame": 3.21,
+              "procCpuPct": 39.0,
+              "mainCpuPct": 38.7,
+              "peakMemMiB": 13.3,
+              "endMemMiB": 13.2
+            },
+            "250": {
+              "fps": 60.2,
+              "rawFrames": 782,
+              "missedFrames": 778,
+              "busyMsPerFrame": 14.17,
+              "procCpuPct": 85.6,
+              "mainCpuPct": 85.4,
+              "peakMemMiB": 19.6,
+              "endMemMiB": 18.7
+            },
+            "500": {
+              "fps": 20.2,
+              "rawFrames": 262,
+              "missedFrames": 1298,
+              "busyMsPerFrame": 44.95,
+              "procCpuPct": 91.0,
+              "mainCpuPct": 90.8,
+              "peakMemMiB": 28.5,
+              "endMemMiB": 27.9
+            },
+            "1000": {
+              "fps": 6.8,
+              "rawFrames": 88,
+              "missedFrames": 1472,
+              "busyMsPerFrame": 146.29,
+              "procCpuPct": 99.5,
+              "mainCpuPct": 99.5,
+              "peakMemMiB": 49.4,
+              "endMemMiB": 48.1
+            }
+          }
+        }
+      }
+    },
+    "se": {
+      "device": "iPhone SE 2nd gen Red A13 (60 Hz)",
+      "maxHz": 60,
+      "frameworks": {
+        "uikit": {
+          "displayName": "UIKit",
+          "version": "iOS 26 (UIKit)",
+          "sweeps": {
+            "100": {
+              "fps": 60.0,
+              "rawFrames": 781,
+              "missedFrames": 0,
+              "busyMsPerFrame": 1.84,
+              "procCpuPct": 11.5,
+              "mainCpuPct": 11.2,
+              "peakMemMiB": 6.9,
+              "endMemMiB": 6.9
+            },
+            "250": {
+              "fps": 60.0,
+              "rawFrames": 781,
+              "missedFrames": 0,
+              "busyMsPerFrame": 3.28,
+              "procCpuPct": 20.2,
+              "mainCpuPct": 19.8,
+              "peakMemMiB": 7.6,
+              "endMemMiB": 7.5
+            },
+            "500": {
+              "fps": 60.0,
+              "rawFrames": 781,
+              "missedFrames": 0,
+              "busyMsPerFrame": 5.48,
+              "procCpuPct": 33.4,
+              "mainCpuPct": 33.0,
+              "peakMemMiB": 8.4,
+              "endMemMiB": 8.4
+            },
+            "1000": {
+              "fps": 60.0,
+              "rawFrames": 781,
+              "missedFrames": 0,
+              "busyMsPerFrame": 5.92,
+              "procCpuPct": 35.9,
+              "mainCpuPct": 35.7,
+              "peakMemMiB": 10.3,
+              "endMemMiB": 10.3
+            },
+            "2000": {
+              "fps": 60.0,
+              "rawFrames": 781,
+              "missedFrames": 0,
+              "busyMsPerFrame": 6.4,
+              "procCpuPct": 38.4,
+              "mainCpuPct": 38.2,
+              "peakMemMiB": 14.3,
+              "endMemMiB": 14.3
+            },
+            "4000": {
+              "fps": 60.0,
+              "rawFrames": 781,
+              "missedFrames": 0,
+              "busyMsPerFrame": 6.33,
+              "procCpuPct": 37.7,
+              "mainCpuPct": 37.5,
+              "peakMemMiB": 21.2,
+              "endMemMiB": 21.1
+            },
+            "6000": {
+              "fps": 60.0,
+              "rawFrames": 781,
+              "missedFrames": 0,
+              "busyMsPerFrame": 9.94,
+              "procCpuPct": 58.8,
+              "mainCpuPct": 58.5,
+              "peakMemMiB": 28.3,
+              "endMemMiB": 28.2
+            }
+          }
+        },
+        "exact3": {
+          "displayName": "Exact3",
+          "version": "PR #390 (worker + compositor translate)",
+          "sweeps": {
+            "100": {
+              "fps": 60.0,
+              "frames": 781,
+              "seconds": 13.0,
+              "busyMsPerFrame": 3.99,
+              "procCpuPct": 58.8,
+              "mainCpuPct": 27.3,
+              "peakMemMiB": 8.0,
+              "droppedFrames": 0,
+              "thermalEnd": 0
+            },
+            "250": {
+              "fps": 60.0,
+              "frames": 781,
+              "seconds": 13.0,
+              "busyMsPerFrame": 3.27,
+              "procCpuPct": 61.6,
+              "mainCpuPct": 23.0,
+              "peakMemMiB": 9.5,
+              "droppedFrames": 0,
+              "thermalEnd": 0
+            },
+            "500": {
+              "fps": 60.0,
+              "frames": 781,
+              "seconds": 13.0,
+              "busyMsPerFrame": 3.17,
+              "procCpuPct": 61.9,
+              "mainCpuPct": 22.6,
+              "peakMemMiB": 11.8,
+              "droppedFrames": 0,
+              "thermalEnd": 0
+            },
+            "1000": {
+              "fps": 60.0,
+              "frames": 781,
+              "seconds": 13.0,
+              "busyMsPerFrame": 6.91,
+              "procCpuPct": 132.1,
+              "mainCpuPct": 47.8,
+              "peakMemMiB": 17.6,
+              "droppedFrames": 0,
+              "thermalEnd": 0
+            },
+            "2000": {
+              "fps": 60.0,
+              "frames": 781,
+              "seconds": 13.0,
+              "busyMsPerFrame": 9.86,
+              "procCpuPct": 163.8,
+              "mainCpuPct": 64.0,
+              "peakMemMiB": 28.0,
+              "droppedFrames": 0,
+              "thermalEnd": 0
+            },
+            "4000": {
+              "fps": 58.7,
+              "frames": 765,
+              "seconds": 13.0,
+              "busyMsPerFrame": 13.12,
+              "procCpuPct": 193.2,
+              "mainCpuPct": 82.4,
+              "peakMemMiB": 50.8,
+              "droppedFrames": 0,
+              "thermalEnd": 1
+            }
+          },
+          "notes": "Exact3 Contract (Slate v1) compositor-only `translate` (Table::Transform + TransformHost batched CATransaction + LeafBindingPlan direct reactive updates + zero-heap eval) on N individual circular box views updated every 8 ms; visually verified on Simulator."
+        },
+        "nsh": {
+          "displayName": "NSH",
+          "version": "0.9.0",
+          "sweeps": {
+            "100": {
+              "fps": 60.0,
+              "rawFrames": 781,
+              "missedFrames": 0,
+              "busyMsPerFrame": 0.65,
+              "procCpuPct": 9.6,
+              "mainCpuPct": 4.3,
+              "peakMemMiB": 10.6,
+              "endMemMiB": 10.6
+            },
+            "250": {
+              "fps": 60.0,
+              "rawFrames": 781,
+              "missedFrames": 0,
+              "busyMsPerFrame": 0.66,
+              "procCpuPct": 9.7,
+              "mainCpuPct": 4.3,
+              "peakMemMiB": 10.6,
+              "endMemMiB": 10.5
+            },
+            "500": {
+              "fps": 60.0,
+              "rawFrames": 781,
+              "missedFrames": 0,
+              "busyMsPerFrame": 0.69,
+              "procCpuPct": 10.3,
+              "mainCpuPct": 4.5,
+              "peakMemMiB": 10.8,
+              "endMemMiB": 10.8
+            },
+            "1000": {
+              "fps": 60.0,
+              "rawFrames": 781,
+              "missedFrames": 0,
+              "busyMsPerFrame": 0.69,
+              "procCpuPct": 10.1,
+              "mainCpuPct": 4.6,
+              "peakMemMiB": 10.1,
+              "endMemMiB": 10.0
+            },
+            "2000": {
+              "fps": 60.0,
+              "rawFrames": 781,
+              "missedFrames": 0,
+              "busyMsPerFrame": 0.66,
+              "procCpuPct": 9.6,
+              "mainCpuPct": 4.3,
+              "peakMemMiB": 10.3,
+              "endMemMiB": 10.2
+            },
+            "4000": {
+              "fps": 60.0,
+              "rawFrames": 781,
+              "missedFrames": 0,
+              "busyMsPerFrame": 0.7,
+              "procCpuPct": 10.1,
+              "mainCpuPct": 4.6,
+              "peakMemMiB": 10.7,
+              "endMemMiB": 10.6
+            }
+          }
+        },
+        "nitroui": {
+          "displayName": "NitroUI",
+          "version": "0.5.0",
+          "sweeps": {
+            "100": {
+              "fps": 60.0,
+              "rawFrames": 781,
+              "missedFrames": 0,
+              "busyMsPerFrame": 6.55,
+              "procCpuPct": 40.3,
+              "mainCpuPct": 39.6,
+              "peakMemMiB": 14.6,
+              "endMemMiB": 14.6
+            },
+            "250": {
+              "fps": 60.0,
+              "rawFrames": 781,
+              "missedFrames": 0,
+              "busyMsPerFrame": 6.62,
+              "procCpuPct": 40.4,
+              "mainCpuPct": 40.0,
+              "peakMemMiB": 23.5,
+              "endMemMiB": 23.5
+            },
+            "500": {
+              "fps": 60.0,
+              "rawFrames": 781,
+              "missedFrames": 0,
+              "busyMsPerFrame": 6.48,
+              "procCpuPct": 39.7,
+              "mainCpuPct": 39.1,
+              "peakMemMiB": 38.4,
+              "endMemMiB": 30.3
+            },
+            "1000": {
+              "fps": 60.0,
+              "rawFrames": 781,
+              "missedFrames": 0,
+              "busyMsPerFrame": 6.88,
+              "procCpuPct": 41.9,
+              "mainCpuPct": 41.2,
+              "peakMemMiB": 25.0,
+              "endMemMiB": 25.0
+            },
+            "2000": {
+              "fps": 60.0,
+              "rawFrames": 781,
+              "missedFrames": 0,
+              "busyMsPerFrame": 14.41,
+              "procCpuPct": 89.1,
+              "mainCpuPct": 85.7,
+              "peakMemMiB": 37.9,
+              "endMemMiB": 34.3
+            },
+            "4000": {
+              "fps": 34.2,
+              "rawFrames": 444,
+              "missedFrames": 336,
+              "busyMsPerFrame": 29.24,
+              "procCpuPct": 103.1,
+              "mainCpuPct": 99.2,
+              "peakMemMiB": 57.3,
+              "endMemMiB": 53.2
+            }
+          }
+        },
+        "one": {
+          "displayName": "One",
+          "version": "3.2.4",
+          "sweeps": {
+            "100": {
+              "fps": 60.0,
+              "rawFrames": 781,
+              "missedFrames": 0,
+              "busyMsPerFrame": 6.06,
+              "procCpuPct": 36.7,
+              "mainCpuPct": 36.6,
+              "peakMemMiB": 19.5,
+              "endMemMiB": 19.5
+            },
+            "250": {
+              "fps": 60.0,
+              "rawFrames": 781,
+              "missedFrames": 0,
+              "busyMsPerFrame": 6.01,
+              "procCpuPct": 36.2,
+              "mainCpuPct": 36.1,
+              "peakMemMiB": 26.7,
+              "endMemMiB": 23.4
+            },
+            "500": {
+              "fps": 60.0,
+              "rawFrames": 781,
+              "missedFrames": 0,
+              "busyMsPerFrame": 6.07,
+              "procCpuPct": 36.5,
+              "mainCpuPct": 36.4,
+              "peakMemMiB": 35.6,
+              "endMemMiB": 35.1
+            },
+            "1000": {
+              "fps": 60.0,
+              "rawFrames": 781,
+              "missedFrames": 0,
+              "busyMsPerFrame": 9.6,
+              "procCpuPct": 58.0,
+              "mainCpuPct": 57.7,
+              "peakMemMiB": 44.6,
+              "endMemMiB": 42.7
+            },
+            "2000": {
+              "fps": 30.1,
+              "rawFrames": 391,
+              "missedFrames": 389,
+              "busyMsPerFrame": 21.95,
+              "procCpuPct": 66.7,
+              "mainCpuPct": 66.1,
+              "peakMemMiB": 63.3,
+              "endMemMiB": 62.5
+            },
+            "4000": {
+              "fps": 15.2,
+              "rawFrames": 197,
+              "missedFrames": 583,
+              "busyMsPerFrame": 57.62,
+              "procCpuPct": 88.2,
+              "mainCpuPct": 87.4,
+              "peakMemMiB": 117.8,
+              "endMemMiB": 103.1
+            },
+            "6000": {
+              "fps": 5.6,
+              "rawFrames": 73,
+              "missedFrames": 707,
+              "busyMsPerFrame": 169.99,
+              "procCpuPct": 95.3,
+              "mainCpuPct": 94.9,
+              "peakMemMiB": 183.9,
+              "endMemMiB": 153.6
+            }
+          }
+        },
+        "expo": {
+          "displayName": "Expo (RN)",
+          "version": "58.1.2 / RN 0.88.2",
+          "sweeps": {
+            "100": {
+              "fps": 60.0,
+              "rawFrames": 781,
+              "missedFrames": 0,
+              "busyMsPerFrame": 0.97,
+              "procCpuPct": 41.3,
+              "mainCpuPct": 6.1,
+              "peakMemMiB": 63.8,
+              "endMemMiB": 42.5
+            },
+            "250": {
+              "fps": 60.0,
+              "rawFrames": 781,
+              "missedFrames": 0,
+              "busyMsPerFrame": 1.23,
+              "procCpuPct": 43.6,
+              "mainCpuPct": 7.6,
+              "peakMemMiB": 34.4,
+              "endMemMiB": 22.3
+            },
+            "500": {
+              "fps": 60.0,
+              "rawFrames": 781,
+              "missedFrames": 0,
+              "busyMsPerFrame": 1.89,
+              "procCpuPct": 104.8,
+              "mainCpuPct": 11.4,
+              "peakMemMiB": 46.9,
+              "endMemMiB": 46.9
+            },
+            "1000": {
+              "fps": 60.0,
+              "rawFrames": 781,
+              "missedFrames": 0,
+              "busyMsPerFrame": 2.14,
+              "procCpuPct": 118.9,
+              "mainCpuPct": 12.9,
+              "peakMemMiB": 53.1,
+              "endMemMiB": 53.1
+            },
+            "2000": {
+              "fps": 60.0,
+              "rawFrames": 781,
+              "missedFrames": 0,
+              "busyMsPerFrame": 2.02,
+              "procCpuPct": 117.8,
+              "mainCpuPct": 12.2,
+              "peakMemMiB": 67.7,
+              "endMemMiB": 64.6
+            },
+            "4000": {
+              "fps": 60.0,
+              "rawFrames": 781,
+              "missedFrames": 0,
+              "busyMsPerFrame": 2.16,
+              "procCpuPct": 119.3,
+              "mainCpuPct": 13.1,
+              "peakMemMiB": 99.1,
+              "endMemMiB": 88.3
+            }
+          }
+        },
+        "swiftui": {
+          "displayName": "SwiftUI",
+          "version": "iOS 26 (SwiftUI)",
+          "sweeps": {
+            "100": {
+              "fps": 60.0,
+              "rawFrames": 781,
+              "missedFrames": 0,
+              "busyMsPerFrame": 6.39,
+              "procCpuPct": 38.8,
+              "mainCpuPct": 38.5,
+              "peakMemMiB": 10.3,
+              "endMemMiB": 10.3
+            },
+            "250": {
+              "fps": 60.0,
+              "rawFrames": 781,
+              "missedFrames": 0,
+              "busyMsPerFrame": 6.6,
+              "procCpuPct": 40.1,
+              "mainCpuPct": 39.9,
+              "peakMemMiB": 11.4,
+              "endMemMiB": 11.4
+            },
+            "500": {
+              "fps": 39.2,
+              "rawFrames": 510,
+              "missedFrames": 270,
+              "busyMsPerFrame": 20.98,
+              "procCpuPct": 82.2,
+              "mainCpuPct": 81.9,
+              "peakMemMiB": 14.4,
+              "endMemMiB": 14.3
+            },
+            "1000": {
+              "fps": 9.8,
+              "rawFrames": 128,
+              "missedFrames": 652,
+              "busyMsPerFrame": 100.04,
+              "procCpuPct": 98.0,
+              "mainCpuPct": 97.8,
+              "peakMemMiB": 18.3,
+              "endMemMiB": 18.3
+            }
+          }
+        },
+        "whisker": {
+          "displayName": "Whisker",
+          "version": "0.18.1",
+          "sweeps": {
+            "100": {
+              "fps": 60.0,
+              "rawFrames": 781,
+              "missedFrames": 0,
+              "busyMsPerFrame": 6.61,
+              "procCpuPct": 40.0,
+              "mainCpuPct": 39.2,
+              "peakMemMiB": 10.8,
+              "endMemMiB": 10.8
+            },
+            "250": {
+              "fps": 57.5,
+              "rawFrames": 747,
+              "missedFrames": 33,
+              "busyMsPerFrame": 17.39,
+              "procCpuPct": 100.3,
+              "mainCpuPct": 99.3,
+              "peakMemMiB": 11.7,
+              "endMemMiB": 11.1
+            },
+            "500": {
+              "fps": 17.3,
+              "rawFrames": 225,
+              "missedFrames": 555,
+              "busyMsPerFrame": 53.3,
+              "procCpuPct": 92.4,
+              "mainCpuPct": 92.0,
+              "peakMemMiB": 17.0,
+              "endMemMiB": 17.0
+            },
+            "1000": {
+              "fps": 5.4,
+              "rawFrames": 70,
+              "missedFrames": 710,
+              "busyMsPerFrame": 180.66,
+              "procCpuPct": 97.4,
+              "mainCpuPct": 97.3,
+              "peakMemMiB": 29.8,
+              "endMemMiB": 27.1
+            }
+          }
+        }
+      }
+    }
+  }
+}

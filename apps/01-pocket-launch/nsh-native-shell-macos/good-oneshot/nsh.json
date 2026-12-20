@@ -1,0 +1,8 @@
+{
+  "name": "PocketLaunch",
+  "id": "dev.appbench.nsh.pocketlaunch",
+  "version": "1.0.0",
+  "build": 1,
+  "ios": { "infoPlist": { "NSAppTransportSecurity": { "NSAllowsLocalNetworking": true } } },
+  "android": { "usesCleartextTraffic": true }
+}

@@ -1,0 +1,342 @@
+routes nav:
+  home "/" render=build
+  notfound render=build
+
+type HeroBanner = {
+  title: string,
+  subtitle: string,
+  imageUrl: string,
+  svgUrl: string,
+}
+
+type EverConfig = {
+  seasonId: string,
+  fixedClockIso: string,
+  productCount: number,
+  currency: string,
+  taxRate: number,
+  featuredCategory: string,
+  discountCode: string,
+  discountPct: number,
+  categories: string[],
+  heroBanner: HeroBanner,
+}
+
+type SpecEntry = {
+  label: string,
+  value: string,
+}
+
+type ProductItem = {
+  id: string,
+  sku: string,
+  title: string,
+  brand: string,
+  category: string,
+  priceCents: number,
+  rating: number,
+  reviewCount: number,
+  inStock: bool,
+  badge: string?,
+  summary: string,
+  description: string,
+  specs: SpecEntry[],
+  imageUrl: string,
+  galleryUrls: string[],
+  accentHex: string,
+}
+
+type ProductList = {
+  total: number,
+  offset: number,
+  limit: number,
+  hasMore: bool,
+  items: ProductItem[],
+}
+
+type CheckoutLine = {
+  productId: string,
+  quantity: number,
+}
+
+type CheckoutReply = {
+  orderId: string,
+  acceptedAt: string,
+  promoApplied: bool,
+  subtotalCents: number,
+  discountCents: number,
+  taxCents: number,
+  totalCents: number,
+}
+
+source fetchConfig(nonce: string) -> EverConfig:
+  url "http://127.0.0.1:4747/api/v1/evercart/config"
+  header "X-AppBench-Run-Nonce" "{nonce}"
+
+source fetchProducts(nonce: string, offset: number, limit: number, category: string, q: string, sort: string) -> ProductList:
+  url "http://127.0.0.1:4747/api/v1/evercart/products?offset={offset}&limit={limit}&category={category}&q={q}&sort={sort}"
+  header "X-AppBench-Run-Nonce" "{nonce}"
+
+source fetchProduct(nonce: string, pid: string) -> ProductItem:
+  url "http://127.0.0.1:4747/api/v1/evercart/products/{pid}"
+  header "X-AppBench-Run-Nonce" "{nonce}"
+
+source postCheckout(nonce: string, items: CheckoutLine[], promoCode: string) -> CheckoutReply:
+  url "http://127.0.0.1:4747/api/v1/evercart/checkout"
+  method "POST"
+  header "X-AppBench-Run-Nonce" "{nonce}"
+  body json
+
+component App:
+  derive rawNonce = searchParam(top(nav), "runNonce")
+  derive runNonce = rawNonce == "" ? "exact3-native" : rawNonce
+  resource cfg = fetchConfig(runNonce) as shape EverConfig else empty()
+  resource p0 = fetchProducts(runNonce, 0, 40, apiCat, query, sort) as shape ProductList else empty()
+  resource p1 = fetchProducts(runNonce, 40, 40, apiCat, query, sort) as shape ProductList else empty()
+  resource p2 = fetchProducts(runNonce, 80, 40, apiCat, query, sort) as shape ProductList else empty()
+  resource p3 = fetchProducts(runNonce, 120, 40, apiCat, query, sort) as shape ProductList else empty()
+  resource detail = fetchProduct(runNonce, selectedId) as shape ProductItem else empty() when showPdp
+  mutation co as shape CheckoutReply
+  state category = "All"
+  state query = ""
+  state sort = "Featured"
+  state selectedId = "prod_0001"
+  state showPdp = false
+  state galleryIdx = 0
+  state pdpQty = 1
+  state cartId = ""
+  state cartTitle = ""
+  state cartPrice = 0
+  state cartQty = 0
+  state cartOpen = false
+  state promo = ""
+  state promoApplied = false
+  derive apiCat = category == "All" ? "" : category
+  derive cartSubtotal = cartPrice * cartQty
+  derive discountCents = promoApplied ? cartSubtotal * cfg.discountPct / 100 : 0
+  derive taxCents = (cartSubtotal - discountCents) * cfg.taxRate
+  derive cartTotal = cartSubtotal - discountCents + taxCents
+  derive checkoutPromo = promoApplied ? promo : ""
+  derive checkoutItems = [CheckoutLine(productId=cartId, quantity=cartQty)]
+  derive heroImg = `http://127.0.0.1:4747${cfg.heroBanner.imageUrl}?size=512&nonce=${runNonce}`
+  action setQuery(q: string):
+    query = q
+  action setSort(s: string):
+    sort = s
+  action setPromo(p: string):
+    promo = p
+  action selectCat(c: string):
+    category = c
+  action openPdp(pid: string):
+    selectedId = pid
+    showPdp = true
+    pdpQty = 1
+    galleryIdx = 0
+  action closePdp:
+    showPdp = false
+  action setGallery(i: number):
+    galleryIdx = i
+  action incQty:
+    let n = pdpQty + 1
+    pdpQty = n
+  action decQty:
+    let n = pdpQty <= 1 ? 1 : pdpQty - 1
+    pdpQty = n
+  action quickAdd(pid: string, pprice: number, ptitle: string):
+    let n = cartQty + 1
+    cartId = pid
+    cartPrice = pprice
+    cartTitle = ptitle
+    cartQty = n
+  action addPdp:
+    let n = cartQty + pdpQty
+    cartId = selectedId
+    cartTitle = detail.title
+    cartPrice = detail.priceCents
+    cartQty = n
+  action openCart:
+    cartOpen = true
+  action closeCart:
+    cartOpen = false
+  action cartInc:
+    let n = cartQty + 1
+    cartQty = n
+  action cartDec:
+    let n = cartQty <= 1 ? 1 : cartQty - 1
+    cartQty = n
+  action cartRemove:
+    cartId = ""
+    cartTitle = ""
+    cartPrice = 0
+    cartQty = 0
+    promoApplied = false
+  action applyPromo:
+    promoApplied = promo == cfg.discountCode
+  action doCheckout:
+    send co = postCheckout(runNonce, checkoutItems, checkoutPromo)
+  view:
+    column testId="app-root" width="100%" min-height="100vh" padding=12 box-sizing="border-box" gap=12 background-color="#f8fafc" color="#0f172a":
+      if showPdp:
+        column testId="screen-pdp" width="100%" gap=10 box-sizing="border-box":
+          button press=closePdp() testId="btn-pdp-back":
+            text "Back"
+          text detail.title font-size=20 font-weight=700
+          text detail.sku font-size=12 color="#64748b"
+          text `$${detail.priceCents / 100}` font-size=18 font-weight=700
+          text detail.inStock ? "In Stock" : "Out of Stock" font-size=13 color="#16a34a"
+          if galleryIdx == 0:
+            image `http://127.0.0.1:4747/assets/product/${selectedId}/main.bmp?size=512&nonce=${runNonce}` alt="Main view" width=512 height=512
+          elif galleryIdx == 1:
+            image `http://127.0.0.1:4747/assets/product/${selectedId}/angle-2.bmp?size=512&nonce=${runNonce}` alt="Angle 2 view" width=512 height=512
+          else:
+            image `http://127.0.0.1:4747/assets/product/${selectedId}/angle-3.bmp?size=512&nonce=${runNonce}` alt="Angle 3 view" width=512 height=512
+          row gap=8:
+            button press=setGallery(0) testId="pdp-thumb-0":
+              text "1"
+            button press=setGallery(1) testId="pdp-thumb-1":
+              text "2"
+            button press=setGallery(2) testId="pdp-thumb-2":
+              text "3"
+          text detail.description font-size=14
+          row gap=8:
+            button press=decQty() testId="pdp-qty-dec":
+              text "-"
+            text `${pdpQty}` testId="pdp-qty-value"
+            button press=incQty() testId="pdp-qty-inc":
+              text "+"
+          button press=addPdp() testId="btn-pdp-add-cart":
+            text "Add to Cart"
+      else:
+        column testId="screen-storefront" width="100%" gap=10 box-sizing="border-box":
+          row gap=8:
+            text "EverCart" font-size=22 font-weight=800
+            input value=query input=setQuery testId="input-search" aria-label="Search products" placeholder="Search products"
+            select value=sort change=setSort testId="select-sort" aria-label="Sort products":
+              option value="Featured":
+                text "Featured"
+              option value="price-asc":
+                text "Price: Low to High"
+              option value="price-desc":
+                text "Price: High to Low"
+              option value="rating":
+                text "Rating"
+            button press=openCart() testId="btn-open-cart":
+              text "Cart"
+            text `${cartQty}` testId="cart-badge"
+          column testId="hero-banner" width="100%" gap=6 padding=12 box-sizing="border-box" background-color="#e2e8f0" border-radius=8:
+            text cfg.heroBanner.title font-size=20 font-weight=800
+            text cfg.heroBanner.subtitle font-size=14
+            image heroImg alt="Featured collection" width=512 height=256
+          row gap=6:
+            button press=selectCat("All") testId="cat-chip-all":
+              text "All"
+            button press=selectCat("Audio") testId="cat-chip-audio":
+              text "Audio"
+            button press=selectCat("Keyboards") testId="cat-chip-keyboards":
+              text "Keyboards"
+            button press=selectCat("Displays") testId="cat-chip-displays":
+              text "Displays"
+            button press=selectCat("Lighting") testId="cat-chip-lighting":
+              text "Lighting"
+            button press=selectCat("Travel") testId="cat-chip-travel":
+              text "Travel"
+            button press=selectCat("Wearables") testId="cat-chip-wearables":
+              text "Wearables"
+          column testId="product-grid" role="list" width="100%" gap=10 box-sizing="border-box":
+            for item in p0.items key=item.id:
+              column gap=4:
+                button press=openPdp(item.id) testId=`product-card-${item.id}`:
+                  text `${item.brand} ${item.title}`
+                image `http://127.0.0.1:4747/assets/product/${item.id}/main.bmp?size=256&nonce=${runNonce}` alt=item.title width=256 height=256
+                if item.badge == some("Featured"):
+                  text "Featured" font-size=12 font-weight=700
+                elif item.badge == some("New"):
+                  text "New" font-size=12 font-weight=700
+                elif item.badge == some("Best Seller"):
+                  text "Best Seller" font-size=12 font-weight=700
+                text `$${item.priceCents / 100}` font-size=15 font-weight=700
+                text `★ ${item.rating} (${item.reviewCount})` font-size=12
+                button press=quickAdd(item.id, item.priceCents, item.title) testId=`btn-quick-add-${item.id}`:
+                  text "Add"
+            for item in p1.items key=item.id:
+              column gap=4:
+                button press=openPdp(item.id) testId=`product-card-${item.id}`:
+                  text `${item.brand} ${item.title}`
+                image `http://127.0.0.1:4747/assets/product/${item.id}/main.bmp?size=256&nonce=${runNonce}` alt=item.title width=256 height=256
+                if item.badge == some("Featured"):
+                  text "Featured" font-size=12 font-weight=700
+                elif item.badge == some("New"):
+                  text "New" font-size=12 font-weight=700
+                elif item.badge == some("Best Seller"):
+                  text "Best Seller" font-size=12 font-weight=700
+                text `$${item.priceCents / 100}` font-size=15 font-weight=700
+                text `★ ${item.rating} (${item.reviewCount})` font-size=12
+                button press=quickAdd(item.id, item.priceCents, item.title) testId=`btn-quick-add-${item.id}`:
+                  text "Add"
+            for item in p2.items key=item.id:
+              column gap=4:
+                button press=openPdp(item.id) testId=`product-card-${item.id}`:
+                  text `${item.brand} ${item.title}`
+                image `http://127.0.0.1:4747/assets/product/${item.id}/main.bmp?size=256&nonce=${runNonce}` alt=item.title width=256 height=256
+                if item.badge == some("Featured"):
+                  text "Featured" font-size=12 font-weight=700
+                elif item.badge == some("New"):
+                  text "New" font-size=12 font-weight=700
+                elif item.badge == some("Best Seller"):
+                  text "Best Seller" font-size=12 font-weight=700
+                text `$${item.priceCents / 100}` font-size=15 font-weight=700
+                text `★ ${item.rating} (${item.reviewCount})` font-size=12
+                button press=quickAdd(item.id, item.priceCents, item.title) testId=`btn-quick-add-${item.id}`:
+                  text "Add"
+            for item in p3.items key=item.id:
+              column gap=4:
+                button press=openPdp(item.id) testId=`product-card-${item.id}`:
+                  text `${item.brand} ${item.title}`
+                image `http://127.0.0.1:4747/assets/product/${item.id}/main.bmp?size=256&nonce=${runNonce}` alt=item.title width=256 height=256
+                if item.badge == some("Featured"):
+                  text "Featured" font-size=12 font-weight=700
+                elif item.badge == some("New"):
+                  text "New" font-size=12 font-weight=700
+                elif item.badge == some("Best Seller"):
+                  text "Best Seller" font-size=12 font-weight=700
+                text `$${item.priceCents / 100}` font-size=15 font-weight=700
+                text `★ ${item.rating} (${item.reviewCount})` font-size=12
+                button press=quickAdd(item.id, item.priceCents, item.title) testId=`btn-quick-add-${item.id}`:
+                  text "Add"
+      if cartOpen:
+        column testId="drawer-cart" role="dialog" width="100%" gap=10 padding=12 box-sizing="border-box" background-color="#ffffff" border-radius=8:
+          row gap=8:
+            text "Cart" font-size=18 font-weight=800
+            button press=closeCart() testId="btn-close-cart":
+              text "Close"
+          if cartQty == 0:
+            text "Cart is empty" font-size=14
+          else:
+            column gap=6:
+              text cartTitle font-size=14 font-weight=700
+              text `$${cartPrice / 100}` font-size=14
+              row gap=8:
+                button press=cartDec() testId="cart-dec":
+                  text "-"
+                text `${cartQty}` font-size=14
+                button press=cartInc() testId="cart-inc":
+                  text "+"
+                button press=cartRemove() testId="cart-remove":
+                  text "Remove"
+          row gap=8:
+            input value=promo input=setPromo testId="input-promo" aria-label="Promo code" placeholder="Promo code"
+            button press=applyPromo() testId="btn-apply-promo":
+              text "Apply"
+          if promoApplied:
+            text `Discount applied: ${promo}` font-size=13 color="#16a34a"
+          text `Subtotal: $${cartSubtotal / 100}` font-size=14
+          text `Discount: $${discountCents / 100}` font-size=14
+          text `Tax: $${taxCents / 100}` font-size=14
+          text `$${cartTotal / 100}` testId="cart-total" font-size=18 font-weight=800
+          button press=doCheckout() testId="btn-checkout":
+            text "Checkout"
+          match co:
+            case some(o):
+              text `${o.orderId}` testId="order-confirmation-id"
+            case none:
+              text "No order yet" font-size=12 color="#64748b"

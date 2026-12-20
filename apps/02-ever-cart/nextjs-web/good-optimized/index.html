@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AppBench Web</title>
+    <script>
+      (function () {
+        try {
+          var p = new URLSearchParams(location.search);
+          var base = (p.get("fixtureBaseUrl") || "http://127.0.0.1:4747").replace(/\/$/, "");
+          var l = document.createElement("link");
+          l.rel = "preconnect"; l.href = new URL(base).origin; l.crossOrigin = "anonymous";
+          document.head.appendChild(l);
+          var l2 = document.createElement("link");
+          l2.rel = "preconnect"; l2.href = new URL(base).origin;
+          document.head.appendChild(l2);
+          var t = localStorage.getItem("evercart.theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

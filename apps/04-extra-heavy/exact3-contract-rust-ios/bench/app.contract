@@ -1,0 +1,114 @@
+// Extra Heavy Feed Benchmark (04-extra-heavy) — Exact3 Contract (Slate v1).
+// 3,000 heterogeneous rows across all 19 row kinds.
+
+type XRow = {
+  id: string,
+  index: number,
+  kind: string,
+  badge: string,
+  author: string,
+  handle: string,
+  avatar: string,
+  minutesAgo: number,
+  title: string,
+  body: string,
+  sub: string,
+  img1: string,
+  img2: string,
+  img3: string,
+  img4: string,
+  ratio: number,
+}
+
+type XChunk = {
+  rows: XRow[500],
+}
+
+source loadChunk(n: number) -> XChunk:
+  url "https://bench.local/xheavy/{n}"
+
+fn ago(minutes: number) -> string =
+  minutes < 60 ? `${floor(minutes)}m` : (minutes < 1440 ? `${floor(minutes / 60)}h` : `${floor(minutes / 1440)}d`)
+
+component App:
+  state secs = 0
+
+  resource c0 = loadChunk(0)
+  resource c1 = loadChunk(1)
+  resource c2 = loadChunk(2)
+  resource c3 = loadChunk(3)
+  resource c4 = loadChunk(4)
+  resource c5 = loadChunk(5)
+
+  derive allRows = c0.rows.concat(c1.rows).concat(c2.rows).concat(c3.rows).concat(c4.rows).concat(c5.rows)
+
+  task liveClock mount:
+    every(1000, tick)
+
+  action tick():
+    secs = secs + 1
+
+  view:
+    column width="100%" height="100%" background-color="#FFFFFF":
+      row height=44 padding-left=16 padding-right=16 align-items="center" justify-content="space-between" border-bottom="1px solid #E5E5EA":
+        text "Extra Heavy" font-size=17 font-weight=600 color="#000000"
+        text `Live: on · ${secs}s` font-size=13 color="#8E8E93"
+
+      list id="xheavy-feed" virtualized=true listStyle="none" estimated-item-height=260 testId="xheavy-feed" flex=1 min-height=0 width="100%" background-color="#FFFFFF":
+        for item in allRows key=item.id:
+          column width="100%" box-sizing="border-box" padding-top=14 padding-bottom=14 padding-left=16 padding-right=16 border-bottom="1px solid #E5E5EA" background-color="#FFFFFF" gap=10:
+            row align-items="center" gap=10:
+              image item.avatar width=36 height=36 flex-shrink=0 border-radius=18 object-fit="cover" background-color="#F2F2F7" alt=""
+              column flex=1 min-width=0 gap=2:
+                text item.author font-size=15 font-weight=600 color="#000000"
+                text `${item.handle} · ${ago(item.minutesAgo)}` font-size=13 color="#8E8E93"
+              text item.badge font-size=11 font-weight=600 color="#8E8E93"
+
+            if item.title != "":
+              text item.title font-size=15 font-weight=600 color="#000000"
+
+            if item.kind == "photo" || item.kind == "shader" || item.kind == "glass" || item.kind == "video" || item.kind == "map" || item.kind == "canvas":
+              column position="relative" border-radius=12 overflow="hidden" background-color="#F2F2F7":
+                image item.img1 width="100%" height=260 object-fit="cover" alt=""
+                if item.kind == "glass" || item.kind == "shader" || item.kind == "video":
+                  row position="absolute" left=10 right=10 bottom=10 padding-top=8 padding-bottom=8 padding-left=12 padding-right=12 border-radius=10 background-color="#111827B8":
+                    text (item.sub != "" ? item.sub : item.title) font-size=13 font-weight=600 color="#FFFFFF"
+
+            if item.kind == "thumbs" || item.kind == "carousel" || item.kind == "filmstrip" || item.kind == "motion":
+              row gap=6:
+                if item.img1 != "":
+                  image item.img1 flex=1 height=110 border-radius=8 object-fit="cover" background-color="#F2F2F7" alt=""
+                if item.img2 != "":
+                  image item.img2 flex=1 height=110 border-radius=8 object-fit="cover" background-color="#F2F2F7" alt=""
+                if item.img3 != "":
+                  image item.img3 flex=1 height=110 border-radius=8 object-fit="cover" background-color="#F2F2F7" alt=""
+                if item.img4 != "":
+                  image item.img4 flex=1 height=110 border-radius=8 object-fit="cover" background-color="#F2F2F7" alt=""
+
+            if item.kind == "code":
+              column padding-top=10 padding-bottom=10 padding-left=12 padding-right=12 border-radius=10 background-color="#111827":
+                text item.body font-size=12 color="#E5E7EB" font-family="monospace"
+
+            if item.kind == "markdown":
+              text item.body markup="markdown" font-size=14 color="#1C1C1E"
+
+            if item.kind == "typeface":
+              column padding-top=16 padding-bottom=16 padding-left=16 padding-right=16 border-radius=12 background-color="#F2F2F7" gap=6:
+                text item.body font-size=20 font-weight=700 color="#000000"
+                text item.sub font-size=12 color="#636366"
+
+            if item.kind == "live":
+              column padding-top=12 padding-bottom=12 padding-left=14 padding-right=14 border-radius=12 background-color="#EFF6FF" gap=4:
+                text `${item.body} · live +${secs}s` font-size=14 font-weight=600 color="#1D4ED8"
+                text item.sub font-size=12 color="#3B82F6"
+
+            if item.kind == "inbox":
+              column padding-top=10 padding-bottom=10 padding-left=12 padding-right=12 border-radius=12 background-color="#F2F2F7" gap=6:
+                text item.sub font-size=12 font-weight=600 color="#636366"
+                text item.body font-size=13 color="#1C1C1E"
+
+            if item.kind != "code" && item.kind != "markdown" && item.kind != "typeface" && item.kind != "live" && item.kind != "inbox" && item.body != "":
+              text item.body font-size=14 color="#3C3C43"
+
+            if item.sub != "" && item.kind != "code" && item.kind != "glass" && item.kind != "shader" && item.kind != "video" && item.kind != "typeface" && item.kind != "live" && item.kind != "inbox":
+              text item.sub font-size=12 color="#8E8E93"

@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "jetpack-compose",
+  "displayName": "Jetpack Compose (Kotlin)",
+  "category": "native-baseline",
+  "admissionState": "tracked",
+  "pilotEligible": false,
+  "multiProcessAccountingRequired": false,
+  "upstreamRepoUrl": "https://developer.android.com/compose",
+  "packageIdentity": "androidx.compose",
+  "licenseAudit": {
+    "spdx": "Apache-2.0",
+    "allowsBenchmarkPublication": true,
+    "allowsReceiptRedistribution": true,
+    "status": "clear",
+    "notes": "Phase 2 Android first exit gate."
+  },
+  "platforms": [
+    "android"
+  ],
+  "architecture": "Kotlin compiler plugin + Compose runtime + Android HWUI/Skia",
+  "pinnedRelease": {
+    "version": "PENDING_PHASE0_PIN",
+    "channel": "tagged-release",
+    "commitSha": null,
+    "verifiedAt": null
+  },
+  "starter": {
+    "path": "frameworks/jetpack-compose/starter",
+    "plumbingOnlyAudited": false,
+    "buildCommands": {
+      "android": "./gradlew :app:bundleRelease"
+    }
+  },
+  "docs": {
+    "sources": [
+      "https://developer.android.com/compose"
+    ],
+    "skillPath": null
+  }
+}

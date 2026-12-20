@@ -1,0 +1,6 @@
+// Release-plumbing-only Exact3 Native starter (Contract + Rust, no-JS tier — LLP 0328)
+// Zero pre-wired UI idioms, caches, or lists (METHODOLOGY.md §3).
+component App
+  view
+    column testId="app-root" padding=16
+      text "AppBench Native Starter"

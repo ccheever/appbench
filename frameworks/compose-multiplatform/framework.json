@@ -1,0 +1,44 @@
+{
+  "$schema": "../../schemas/framework.schema.json",
+  "id": "compose-multiplatform",
+  "displayName": "Compose Multiplatform (KMP)",
+  "category": "cross-platform-established",
+  "admissionState": "candidate",
+  "pilotEligible": false,
+  "multiProcessAccountingRequired": false,
+  "upstreamRepoUrl": "https://github.com/JetBrains/compose-multiplatform",
+  "packageIdentity": "org.jetbrains.compose",
+  "licenseAudit": {
+    "spdx": "Apache-2.0",
+    "allowsBenchmarkPublication": true,
+    "allowsReceiptRedistribution": true,
+    "status": "clear",
+    "notes": "Phase 2 onboarding."
+  },
+  "platforms": [
+    "ios",
+    "android",
+    "macos",
+    "windows",
+    "linux",
+    "web"
+  ],
+  "architecture": "Kotlin Native / JVM + Compose + Skiko/Skia",
+  "pinnedRelease": {
+    "version": null,
+    "channel": "tagged-release",
+    "commitSha": null,
+    "verifiedAt": null
+  },
+  "starter": {
+    "path": null,
+    "plumbingOnlyAudited": false,
+    "buildCommands": {}
+  },
+  "docs": {
+    "sources": [
+      "https://www.jetbrains.com/help/kotlin-multiplatform-dev/compose-multiplatform-getting-started.html"
+    ],
+    "skillPath": null
+  }
+}

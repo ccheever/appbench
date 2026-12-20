@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schemas/rubric.schema.json",
+  "appId": "06-graphics-cubes",
+  "specVersion": "1.0.0",
+  "wave": 2,
+  "layerAWeight": 0.6,
+  "layerBWeight": 0.4,
+  "testIds": [
+    { "id": "cubes-canvas", "role": "container", "description": "3D rotating cubes viewport surface", "required": true }
+  ],
+  "criteria": [
+    {
+      "id": "GC-A01",
+      "layer": "A",
+      "priority": "P0",
+      "points": 20,
+      "description": "Renders N rotating, perspective-projected, directional-lit 3D cubes in a deterministic 3D lattice.",
+      "verificationHint": "Surface renders continuously rotating shaded cubes with depth ordering."
+    },
+    {
+      "id": "GC-A02",
+      "layer": "A",
+      "priority": "P0",
+      "points": 20,
+      "description": "Supports variable cube count N via BENCH_CUBES env var and HUD presets (250, 1000, 2500, 5000).",
+      "verificationHint": "Launching with BENCH_CUBES=250, 1000, 2500, 5000 updates instance count cleanly."
+    },
+    {
+      "id": "GC-A03",
+      "layer": "A",
+      "priority": "P0",
+      "points": 20,
+      "description": "Completes 10 s probe capture at all cube counts without GPU timeout, crash, or OOM.",
+      "verificationHint": "probe.dylib still scenario exits cleanly with thermal=0."
+    },
+    {
+      "id": "GC-B01",
+      "layer": "B",
+      "priority": "P1",
+      "points": 20,
+      "description": "Sustains locked 120 fps (iPad Pro) / 60 fps (iPhone SE) at high cube counts (2,500–5,000).",
+      "verificationHint": "Measured FPS and missed frames across N=250..5000."
+    },
+    {
+      "id": "GC-B02",
+      "layer": "B",
+      "priority": "P1",
+      "points": 20,
+      "description": "Maintains low CPU overhead and bounded GPU/system memory footprint.",
+      "verificationHint": "Measured procCpuPct, mainCpuPct, and peakMemMiB."
+    }
+  ]
+}

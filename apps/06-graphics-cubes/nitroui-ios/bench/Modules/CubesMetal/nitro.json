@@ -1,0 +1,22 @@
+{
+  "environment": "bare",
+  "cxxNamespace": [
+    "app",
+    "cubesmetal"
+  ],
+  "apple": {
+    "moduleName": "CubesMetal"
+  },
+  "android": {
+    "namespace": [
+      "app",
+      "cubesmetal"
+    ],
+    "cxxLibName": "CubesMetal"
+  },
+  "ignorePaths": [
+    "**/node_modules",
+    "**/.build",
+    "**/.swiftpm"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "$schema": "../../schemas/rubric.schema.json",
+  "appId": "02-ever-cart",
+  "specVersion": "1.0.0",
+  "wave": 1,
+  "layerAWeight": 0.6,
+  "layerBWeight": 0.4,
+  "testIds": [
+    { "id": "screen-storefront", "role": "container", "description": "Main storefront screen", "required": true },
+    { "id": "hero-banner", "role": "container", "description": "Featured hero banner", "required": true },
+    { "id": "input-search", "role": "textbox", "description": "Catalog search field", "required": true },
+    { "id": "select-sort", "role": "button", "description": "Sort picker", "required": true },
+    { "id": "cat-chip-all", "role": "button", "description": "All category chip", "required": true },
+    { "id": "cat-chip-audio", "role": "button", "description": "Audio category chip", "required": true },
+    { "id": "product-grid", "role": "list", "description": "Virtualized product grid", "required": true },
+    { "id": "btn-open-cart", "role": "button", "description": "Open cart drawer button", "required": true },
+    { "id": "cart-badge", "role": "text", "description": "Cart item count badge", "required": true },
+    { "id": "screen-pdp", "role": "container", "description": "Product detail screen", "required": true },
+    { "id": "pdp-thumb-1", "role": "button", "description": "Gallery angle-2 thumbnail", "required": true },
+    { "id": "btn-pdp-add-cart", "role": "button", "description": "Add to cart from PDP", "required": true },
+    { "id": "btn-pdp-back", "role": "button", "description": "Back to storefront", "required": true },
+    { "id": "drawer-cart", "role": "dialog", "description": "Cart sheet/drawer", "required": true },
+    { "id": "input-promo", "role": "textbox", "description": "Promo code input", "required": true },
+    { "id": "btn-apply-promo", "role": "button", "description": "Apply promo button", "required": true },
+    { "id": "cart-total", "role": "text", "description": "Formatted cart grand total", "required": true },
+    { "id": "btn-checkout", "role": "button", "description": "Checkout submit button", "required": true },
+    { "id": "order-confirmation-id", "role": "text", "description": "Returned order ID", "required": true }
+  ],
+  "criteria": [
+    {
+      "id": "EC-A01",
+      "layer": "A",
+      "priority": "P0",
+      "points": 12,
+      "description": "Cold launch fetches /api/v1/evercart/config, first page of products, and hero/first-viewport raster assets via fixture-server.",
+      "verificationHint": "Audit log shows config, products, and >= 4 /assets/product/.../main.bmp fetches."
+    },
+    {
+      "id": "EC-A02",
+      "layer": "A",
+      "priority": "P0",
+      "points": 12,
+      "description": "Category filter (Audio) and search query filter grid items accurately via API.",
+      "verificationHint": "Tap cat-chip-audio; verify visible cards match Audio category and API log records category=Audio."
+    },
+    {
+      "id": "EC-A03",
+      "layer": "A",
+      "priority": "P0",
+      "points": 12,
+      "description": "Infinite scroll paginates past initial 40 items cleanly without duplicate IDs or crash.",
+      "verificationHint": "Scroll down product-grid; verify audit log records offset=40 and offset=80."
+    },
+    {
+      "id": "EC-A04",
+      "layer": "A",
+      "priority": "P0",
+      "points": 12,
+      "description": "Opening a product renders PDP, switches gallery angle-2 image, adds to cart, and preserves storefront scroll on Back.",
+      "verificationHint": "Tap product-card-prod_0001, tap pdp-thumb-1, tap btn-pdp-add-cart, tap btn-pdp-back, check cart-badge == 1."
+    },
+    {
+      "id": "EC-A05",
+      "layer": "A",
+      "priority": "P0",
+      "points": 12,
+      "description": "Cart drawer applies Season promo code, calculates exact discounted tax+total, and completes POST /api/v1/evercart/checkout.",
+      "verificationHint": "Open drawer-cart, enter WINTER15, tap btn-apply-promo, tap btn-checkout, assert order-confirmation-id matches server ORD-*."
+    },
+    {
+      "id": "EC-B01",
+      "layer": "B",
+      "priority": "P1",
+      "points": 15,
+      "description": "First-viewport and mid-scroll product images render crisply with 1:1 aspect ratio and zero stuck placeholders.",
+      "verificationHint": "Inspect initial, mid-scroll, and PDP gallery screenshots."
+    },
+    {
+      "id": "EC-B02",
+      "layer": "B",
+      "priority": "P1",
+      "points": 15,
+      "description": "Grid alignment, price/rating typography, badge readability, and responsive desktop column layout match spec.",
+      "verificationHint": "Inspect mobile 2-col and desktop 3-4-col storefront + cart sheet screenshots."
+    },
+    {
+      "id": "EC-B03",
+      "layer": "B",
+      "priority": "P1",
+      "points": 10,
+      "description": "Anti-shortcut audit: Tier 3/4 retains full styling, full image resolution, and real server checkout without bundled mock data.",
+      "verificationHint": "Compare Tier 2 vs Tier 3/4 screenshots and cross-check audit log byte totals."
+    }
+  ]
+}

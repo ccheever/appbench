@@ -1,0 +1,50 @@
+[
+  {
+    "id": "exact3",
+    "name": "Exact3",
+    "meta": "Contract / Rust + RowRaster + Worker",
+    "color": "#2563EB"
+  },
+  {
+    "id": "uikit",
+    "name": "UIKit",
+    "meta": "iOS 26 native baseline",
+    "color": "#0F172A"
+  },
+  {
+    "id": "nsh",
+    "name": "NSH 0.9.0",
+    "meta": "QuickJS + Rust native host",
+    "color": "#059669"
+  },
+  {
+    "id": "nitroui",
+    "name": "NitroUI 0.5.0",
+    "meta": "React 19 + Static Hermes + Starlight",
+    "color": "#7C3AED"
+  },
+  {
+    "id": "one",
+    "name": "One 3.2.4",
+    "meta": "React + Native compiler + one/game",
+    "color": "#D97706"
+  },
+  {
+    "id": "expo",
+    "name": "Expo 58.1.2",
+    "meta": "React Native 0.88.2 + LegendList",
+    "color": "#0284C7"
+  },
+  {
+    "id": "swiftui",
+    "name": "SwiftUI",
+    "meta": "iOS 26 declarative baseline",
+    "color": "#DC2626"
+  },
+  {
+    "id": "whisker",
+    "name": "Whisker 0.18.1",
+    "meta": "Rust reactive native UI",
+    "color": "#DB2777"
+  }
+]
