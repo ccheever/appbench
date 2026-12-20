@@ -4,7 +4,7 @@ Reactive per-frame UI view-tree mutation stress test across **8 iOS frameworks**
 - **120 Hz M1 iPad Pro 12.9" (5th gen)**
 - **60 Hz A13 iPhone SE (2nd gen Red)**
 
-Every framework renders `N` individual circular UI views (no single-canvas cheating) with deterministic seed `49975`, swept up to **6,000 balls** to expose breaking points, measured via the shared `probe.dylib` (`BENCH_SCENARIO=still`, 3 s warm-up + 10 s `CADisplayLink` capture, `thermal = 0`).
+The probe counts display callbacks while the app updates individual views. The sweep uses seed `49975` and goes up to 6,000 views. The Exact3 sample at 4,000 views on iPhone SE ended at thermal state 1 (fair).
 
 Raw receipt JSON: [05-bouncing-balls-physical-ios.json](../../results/2026-12-10/05-bouncing-balls-physical-ios.json)
 

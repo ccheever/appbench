@@ -135,7 +135,7 @@
   <div id="sources"></div>
 
   <footer>
-    Exact sponsors and operates AppBench. These exploratory runs include development builds. Measurements used a physical M1 iPad Pro 12.9&quot; (120 Hz) and A13 iPhone SE 2nd Gen Red (60 Hz), thermal state 0, deterministic seed <code>49975</code>.
+    Exact sponsors and operates AppBench. These exploratory runs include development builds. Measurements used a physical M1 iPad Pro 12.9&quot; (120 Hz) and A13 iPhone SE (60 Hz) with seed <code>49975</code>.
   </footer>
 </div>
 
@@ -294,7 +294,7 @@ function renderB05() {
     const fmt = (n) => s[n] ? `${fpsPill(s[n].fps)}${star}<span class="sub">${s[n].procCpuPct}% · ${s[n].peakMemMiB} MiB</span>` : "—";
     const s1k = s["1000"];
     return `<tr>
-      <td>${fwCell(f.id)}${star}</td>
+      <td>${fwCell(f.id)}</td>
       <td>${fmt("100")}</td>
       <td>${fmt("250")}</td>
       <td>${fmt("500")}</td>
@@ -319,6 +319,9 @@ function renderB05() {
   return `<div class="card">
     <h2>05 · Bouncing Balls — Updating individual views</h2>
     <p class="desc">Each ball has its own view. Cells show display callbacks per second, process CPU and peak memory. * For Expo and NSH, updates on another thread can lag the main display callback. A high callback rate alone does not establish smooth motion.</p>
+    ${dev === "se" && fws.exact3.sweeps["4000"]?.thermalEnd === 1
+      ? '<p class="desc">The Exact3 run at 4,000 views ended at thermal state 1 (fair). Consider that when comparing this sample.</p>'
+      : ""}
     <table>
       <thead><tr><th>Framework</th><th>N = 100</th><th>N = 250</th><th>N = 500</th><th>N = 1,000</th><th>N = 2,000</th><th>N = 4,000</th><th>N = 6,000</th><th>1k Main CPU</th></tr></thead>
       <tbody>${rows}</tbody>
